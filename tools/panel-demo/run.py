@@ -31,6 +31,10 @@ fake.patch()
 fake_llm.patch()
 fake_dec.patch()
 fake_sec.patch()
+# 23.11.2026: motyw panelu idzie z wyboru właściciela na tej maszynie (rdzeń tone.get); demo «nie wybierano» = jak w systemie,
+# więc kontekst DARK z rolik_common znów daje ciemne kadry
+from gitcloud_core import tone as _tone
+_tone.get = lambda key=None, path=None: {}
 # DEMO_LANG=pl (tools/pulpit): język bez ciasteczka — okna pulpitu mają własne magazyny ciasteczek
 if (_dl := os.environ.get("DEMO_LANG")):
     from gitcloud_core import i18n

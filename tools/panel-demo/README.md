@@ -64,3 +64,9 @@ przebiegu 20.11 (bez prywatnej usługi finansów). Zrzut rozwiniętej sekcji w j
 27.11.2026: zakładka «Ćwiczenia» agentów (`/agenty`, klucz `e`): `fake.py` podaje prawdziwy plan i dziennik ćwiczeń serwera Sally
 bez usługi finansów. Zrzuty: `python final.py http://my.gitcloud.pl:18932 <katalog> cwiczenia` (jasny ton; do posta — wersja telefonu,
 na komputerze siatka dwóch kolumn zostawia lukę).
+
+Film „Tarcza GitCloud” (`/img/projekty/tarcza.mp4`, 1280×720, ok. 20 s): `python rolik_tarcza.py <katalog>`. Scenariusz: ocena
+i licznik tarczy → taśma zdarzeń (#2061) z rozwiniętym mailem „dopłata do przesyłki” i czatem „własny kurier” → tarcza wiadomości
+z listami phishingu. 23.11.2026: taśma zbiera też prawdziwe wejścia twarzą (`vhod`) i stan okna/kamery, więc `fake_sec.patch()`
+daje je puste i zdrowe; ochrona mieszkania i sekcja „Wejście i ochrona” ukryte w kadrze. Motyw panelu idzie z wyboru właściciela
+na maszynie (`tone.get`), `run.py` go zeruje, żeby `DARK` dawał ciemne kadry. Bez cyrylicy i błędów w kadrze skrypt nie koduje.
