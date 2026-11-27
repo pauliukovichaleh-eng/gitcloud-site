@@ -384,6 +384,63 @@
         {
           "href": "/projekty/agenci-ai/",
           "label": "Agenci AI: nocne alarmy i przeglądy"
+        },
+        {
+          "href": "/projekty/odpornosc-serwera/",
+          "label": "Odporność serwera: nocne ćwiczenia awarii"
+        }
+      ]
+    },
+    {
+      "slug": "odpornosc-serwera",
+      "category": "wlasne",
+      "title": "Odporność serwera: nocne ćwiczenia awarii i odtwarzania",
+      "lead": "Serwer sam ćwiczy awarie: co noc zabija własne usługi i sprawdza, czy wracają, psuje testową maszynę, którą naprawia agent AI, a raz w miesiącu odtwarza maszyny z kopii w izolacji.",
+      "year": "2026",
+      "status": "Co noc na własnym serwerze od 20.11.2026",
+      "image": "/img/projekty/odpornosc-okladka.webp",
+      "image_alt": "Sześć stopni ćwiczeń z czasami z prawdziwych przebiegów: od usług, które wracają w 4 do 30 s, do odtworzenia maszyn z kopii w 69 min",
+      "gallery": [
+        {
+          "src": "/img/projekty/odpornosc-plan.webp",
+          "alt": "Zakładka «Ćwiczenia»: ostatni przebieg, plan sześciu stopni, wykres czasu odtwarzania i tabela czasów z celem"
+        },
+        {
+          "src": "/img/projekty/odpornosc-uslugi.webp",
+          "alt": "Ćwiczenie „żywe awarie”: każda usługa po zabiciu procesu wstała sama, czas powrotu od 4 do 30 s"
+        },
+        {
+          "src": "/img/projekty/odpornosc-tel.webp",
+          "alt": "Ta sama zakładka na telefonie"
+        }
+      ],
+      "gallery_note": "Zrzuty panelu uruchomionego na stanowisku demonstracyjnym: plan, dziennik i czasy z prawdziwych przebiegów od 20.11 do 27.11.2026, bez usługi finansów; bez połączenia z bazą i siecią.",
+      "problem": "Kopia, której nikt nie odtwarzał, i usługa, która po awarii nie wstaje sama, wychodzą na jaw dopiero przy prawdziwej awarii. Na starcie ćwiczeń trzy usługi serwera (serwer WWW, baza danych, nginx) w ogóle nie miały automatycznego restartu.",
+      "solution": "Ćwiczenia ułożone w sześć stopni, od jednej zabitej usługi do odtworzenia maszyn z kopii. Lekkie scenariusze idą co noc na serwerze produkcyjnym: główny proces usługi dostaje SIGKILL i musi wrócić sam w 90 s, a strażnik w chmurze musi zauważyć ciszę serwera. Cięższe psują testową maszynę wirtualną (pełny dysk, DNS, sieć, zepsuty plik konfiguracji ssh), a agent AI rozpoznaje usterkę po objawach i naprawia ją sam. Raz w miesiącu maszyny serwera podnoszą się z kopii w zagnieżdżonej VM: obrazy z tygodniowej kopii, router z nocnej konfiguracji, baza z archiwum z punktem w czasie, reszta z kodu. Każdy przebieg trafia do dziennika; scenariusz jest opanowany po trzech udanych przebiegach z rzędu, a nocny plan bierze najpierw nieopanowane. Porażka to alarm dla agenta dyżurnego.",
+      "stack": [
+        "Python",
+        "Proxmox VE",
+        "restic",
+        "pgBackRest",
+        "Ansible",
+        "systemd",
+        "PostgreSQL"
+      ],
+      "role": "Plan ćwiczeń, skrypty awarii i odtwarzania, naprawy wykonywane przez agenta, dziennik i widok w panelu.",
+      "results": [
+        "9 usług produkcyjnych po zabiciu procesu wraca samo w 4 do 30 s (cel 90 s)",
+        "Testowa maszyna: agent naprawia pełny dysk, DNS, sieć i konfigurację ssh w 18 s do 10 min",
+        "8 z 8 maszyn i kontenerów serwera odtworzonych z kopii w izolacji w 69 min",
+        "3 usługi bez automatycznego restartu wykryte i poprawione w rolach Ansible"
+      ],
+      "links": [
+        {
+          "href": "/projekty/platforma-danych/",
+          "label": "Platforma danych: kopie w trzech miejscach i nocna próba odtworzenia"
+        },
+        {
+          "href": "/projekty/agenci-ai/",
+          "label": "Agenci AI: dyżurny, który naprawia usterki"
         }
       ]
     },

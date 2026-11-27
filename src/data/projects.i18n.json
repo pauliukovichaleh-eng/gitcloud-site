@@ -88,7 +88,7 @@
       "role": "Architecture, database schema and migrations, scheduling, backups and their verification.",
       "results": ["Every night a restore test of random files and the database, the whole backup checked within a week", "On Sunday a full restore drill in isolation", "Backups in three places, database archive with point-in-time recovery", "Night maintenance without manual confirmation, the first error stops the rest", "On Sunday the jobs container is built from scratch from code in isolation, the first time in 5 minutes"],
       "gallery_alt": ["Night steps from backups at 00:05 to the summary at 7:00", "The night plan from the schedule: from the database dump at 00:05 to a single summary at 7:00", "Backups in three places: database archive in the cloud, off-site copy, external disk, plus a restore check", "Restore check report from the night of 9 November 2026: all items passed in 17 minutes"],
-      "links_label": ["AI agents: night alarms and reviews"]
+      "links_label": ["AI agents: night alarms and reviews", "Server resilience: nightly failure drills"]
     },
     "koszyk-sklep-5-domen": {
       "title": "A cart that rejected orders from abroad",
@@ -197,6 +197,19 @@
       "gallery_alt": ["Security centre: score out of 100, what to fix, log of caught messages with channel and reason, server protection", "Message shield: checked in the last day, dangerous in 7 days and phishing lists with domain counts, including the list in the DNS block", "The same centre on a phone"],
       "gallery_note": "Screenshots of the panel running on sample data: made-up senders (.example domains, hidden numbers), made-up numbers, no database or network connection; missing Polish UI labels translated, the home protection part hidden.",
       "links_label": ["The shield in the Dyżurny admin subscription", "Agents that only get safe tasks"]
+    },
+    "odpornosc-serwera": {
+      "title": "Server resilience: nightly failure and recovery drills",
+      "lead": "The server drills its own failures: every night it kills its own services and checks that they come back, breaks a test machine that an AI agent repairs, and once a month restores its machines from backup in isolation.",
+      "status": "Every night on my own server since 20.11.2026",
+      "image_alt": "Six drill levels with times from real runs: from services that come back in 4 to 30 s to restoring the machines from backup in 69 min",
+      "gallery_alt": ["The «Drills» tab: last run, the six-level plan, a recovery time chart and a table of times against the goal", "The \"live failures\" drill: every service came back on its own after its process was killed, in 4 to 30 s", "The same tab on a phone"],
+      "gallery_note": "Screenshots of the panel running on a demo stand: plan, log and times from real runs from 20.11 to 27.11.2026, without the finance service; no connection to the database or network.",
+      "problem": "A backup nobody has restored and a service that does not restart after a crash only show up during a real outage. When the drills started, three server services (web server, database, nginx) had no automatic restart at all.",
+      "solution": "The drills are arranged in six levels, from one killed service to restoring the machines from backup. Light scenarios run every night on the production server: a service's main process gets SIGKILL and has to come back on its own within 90 s, and a watchdog in the cloud has to notice the server going silent. Heavier ones break a test virtual machine (full disk, DNS, network, a broken ssh config file), and an AI agent recognises the fault from its symptoms and fixes it on its own. Once a month the server's machines are brought up from backup in a nested VM: images from the weekly backup, the router from its nightly config, the database from a point-in-time archive, the rest from code. Every run goes into a log; a scenario counts as mastered after three successful runs in a row, and the nightly plan picks unmastered ones first. A failure raises an alarm for the on-call agent.",
+      "role": "Drill plan, failure and restore scripts, repairs carried out by the agent, the log and the panel view.",
+      "results": ["9 production services come back on their own in 4 to 30 s after the process is killed (goal 90 s)", "Test machine: the agent fixes a full disk, DNS, network and ssh config in 18 s to 10 min", "8 of 8 server machines and containers restored from backup in isolation in 69 min", "3 services without automatic restart found and fixed in Ansible roles"],
+      "links_label": ["Data platform: backups in three places and a nightly restore test", "AI agents: an on-call agent that fixes faults"]
     }
   },
   "ru": {
@@ -287,7 +300,7 @@
       "role": "Архитектура, схема базы и миграции, расписание, копии и их проверка.",
       "results": ["Каждую ночь проба восстановления случайных файлов и базы, вся копия проверяется за неделю", "В воскресенье полные учения восстановления в изоляции", "Копии в трёх местах, архив базы с точкой во времени", "Обслуживание ночью без ручного подтверждения, первая ошибка останавливает остальное", "В воскресенье контейнер задач собирается с нуля из кода в изоляции, первый раз за 5 минут"],
       "gallery_alt": ["Шаги ночи от копий в 00:05 до сводки в 7:00", "План ночи по расписанию: от дампа базы в 00:05 до одной сводки в 7:00", "Копии в трёх местах: архив базы в облаке, внешняя копия, внешний диск, плюс проверка восстановления", "Отчёт проверки восстановления за ночь 9 ноября 2026: все пункты пройдены за 17 минут"],
-      "links_label": ["AI-агенты: ночные тревоги и разборы"]
+      "links_label": ["AI-агенты: ночные тревоги и разборы", "Устойчивость сервера: ночные учения по сбоям"]
     },
     "koszyk-sklep-5-domen": {
       "title": "Корзина, которая не принимала заказы из-за границы",
@@ -396,6 +409,19 @@
       "gallery_alt": ["Центр безопасности: оценка из 100, что исправить, журнал пойманных сообщений с каналом и причиной, защита сервера", "Щит сообщений: проверено за сутки, опасные за 7 дней и списки фишинга с числом доменов, включая список в DNS-блоке", "Тот же центр на телефоне"],
       "gallery_note": "Снимки панели, запущенной на данных для примера: выдуманные отправители (домены .example, скрытые номера), выдуманные числа, без связи с базой и сетью; недостающие польские надписи переведены, часть об охране квартиры скрыта.",
       "links_label": ["Щит в абонементе Dyżurny admin", "Агенты, которым достаются только безопасные дела"]
+    },
+    "odpornosc-serwera": {
+      "title": "Устойчивость сервера: ночные учения по сбоям и восстановлению",
+      "lead": "Сервер сам тренирует сбои: каждую ночь убивает свои службы и проверяет, что они поднимаются, ломает учебную машину, которую чинит ИИ-агент, а раз в месяц восстанавливает свои машины из копий в изоляции.",
+      "status": "Каждую ночь на своём сервере с 20.11.2026",
+      "image_alt": "Шесть ступеней учений со временем из настоящих прогонов: от служб, которые поднимаются за время от 4 до 30 с, до восстановления машин из копий за 69 мин",
+      "gallery_alt": ["Вкладка «Учения»: последний прогон, план из шести ступеней, график времени восстановления и таблица времени с целью", "Учения «живые сбои»: каждая служба после убийства процесса поднялась сама, за время от 4 до 30 с", "Та же вкладка на телефоне"],
+      "gallery_note": "Снимки панели, запущенной на демонстрационном стенде: план, журнал и время из настоящих прогонов с 20.11 по 27.11.2026, без финансовой службы; без связи с базой и сетью.",
+      "problem": "Копия, которую никто не восстанавливал, и служба, которая не поднимается сама после сбоя, обнаруживаются только при настоящей аварии. На старте учений три службы сервера (веб-сервер, база данных, nginx) вообще не имели автоматического перезапуска.",
+      "solution": "Учения разложены на шесть ступеней, от одной убитой службы до восстановления машин из копий. Лёгкие сценарии идут каждую ночь на рабочем сервере: главный процесс службы получает SIGKILL и должен подняться сам за 90 с, а сторож в облаке должен заметить молчание сервера. Тяжёлые ломают учебную виртуальную машину (полный диск, DNS, сеть, испорченный конфиг ssh), а ИИ-агент узнаёт неисправность по признакам и чинит её сам. Раз в месяц машины сервера поднимаются из копий во вложенной ВМ: образы из недельной копии, роутер из ночного конфига, база из архива с точкой во времени, остальное из кода. Каждый прогон пишется в журнал; сценарий освоен после трёх удачных прогонов подряд, а ночной план берёт сначала неосвоенные. Провал поднимает тревогу дежурному агенту.",
+      "role": "План учений, скрипты сбоев и восстановления, ремонт силами агента, журнал и вид в панели.",
+      "results": ["9 рабочих служб после убийства процесса поднимаются сами за время от 4 до 30 с (цель 90 с)", "Учебная машина: агент чинит полный диск, DNS, сеть и конфиг ssh за время от 18 с до 10 мин", "8 из 8 машин и контейнеров сервера восстановлены из копий в изоляции за 69 мин", "3 службы без автоматического перезапуска найдены и исправлены в ролях Ansible"],
+      "links_label": ["Платформа данных: копии в трёх местах и ночная проверка восстановления", "ИИ-агенты: дежурный, который чинит неисправности"]
     }
   }
 }
