@@ -1,4 +1,4 @@
-<!doctype html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="schemat.css">
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="schemat.css"><link rel="stylesheet" href="tel.css">
 <!-- Okładka projektu „GitCloud Mesh” (26.11.2026, karta #2372): droga wiadomości serwer → baza LoRa → sieć MeshCore miasta
      → tracker → telefon. Na podstawie gitcloud-remote docs/BASE.md. Bez zrzutów, kluczy i identyfikatorów węzłów.
      Lewy górny róg pusty (etykieta kategorii). Render: zrzut 1280x720 → public/img/projekty/mesh-okladka.webp (q86) -->
@@ -11,7 +11,19 @@
 .r1{left:226px}.r2{left:466px}.r3{left:706px}.r4{left:946px}
 .lk{position:absolute;top:330px;width:196px;text-align:center;font:500 15px JBM,monospace;color:#5fb8c2}
 .acc{bottom:40px;flex-direction:column;gap:14px;font-size:21px}
-.acc b{color:#b88bd0}</style></head><body><div class="bg">
+.acc b{color:#b88bd0}
+@media (max-width:600px){
+ /* stacje jedna pod drugą, nazwa łącza obok jego strzałek; „szyfrowane DM” obejmuje dwa łącza przez sieć miasta */
+ .p{display:grid!important;grid-template-columns:minmax(0,1fr) 96px;column-gap:12px;row-gap:6px!important}
+ .p>.st,.p>.ar{grid-column:1}
+ .p .st{min-height:96px;gap:6px;font-size:22px}
+ .s1{grid-row:1}.r1{grid-row:2}.s2{grid-row:3}.r2{grid-row:4}.s3{grid-row:5}.r3{grid-row:6}.s4{grid-row:7}.r4{grid-row:8}.s5{grid-row:9}
+ .p>.lk{grid-column:2;align-self:center;font-size:15px;line-height:1.35;text-align:left}
+ .p>.lk:nth-of-type(10){grid-row:2}
+ .p>.lk:nth-of-type(11){grid-row:4/7;align-self:stretch;display:flex;align-items:center;border-left:2px solid #5fb8c2;padding-left:10px}
+ .p>.lk:nth-of-type(12){grid-row:8}
+ .p>.acc{grid-column:1/-1;grid-row:10;margin-top:8px}
+}</style></head><body><div class="bg">
 <div class="ph">gitcloud mesh · LoRa 868 MHz</div>
 <div class="p">
  <div class="m st s1">serwer<small>strażnik, agenci</small></div>

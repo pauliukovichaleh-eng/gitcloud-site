@@ -10,6 +10,8 @@ html,body{font-family:Onest,sans-serif}
 .bg{background:radial-gradient(900px 560px at 18% 0%,#10303a 0,#030408 72%)}
 .p{position:absolute;left:36px;top:150px;width:1208px;height:534px;border-radius:18px;background:#070b12;box-shadow:0 30px 80px rgba(0,0,0,.65);color:#e3e9f2;overflow:hidden}
 .ph{position:absolute;right:40px;top:96px;font:600 22px JBM,monospace;letter-spacing:.14em;text-transform:uppercase;color:#7d8ba3}
+.ph{display:block;height:auto;background:none;border-radius:0}
+.row{border:0;padding:0;gap:0}
 .tl{position:relative;padding:22px 40px}
 .row{display:grid;grid-template-columns:150px 44px 1fr auto;align-items:center;height:81px;font-size:40px;font-weight:500}
 .t{font:500 32px JBM,monospace;color:#7d8ba3}
@@ -19,6 +21,21 @@ html,body{font-family:Onest,sans-serif}
 .line{position:absolute;left:199px;top:60px;bottom:60px;width:4px;background:linear-gradient(#5fb8c2,#b88bd0 60%,#e3e9f2)}
 .r{font:600 30px JBM,monospace;color:#5fb8c2}
 .r.v{color:#b88bd0}.r.m{color:#e3e9f2}
+/* telefon: 450x562, te same kroki */
+@media (max-width:600px){
+ html,body{width:450px;height:562px}
+ .bg{width:450px;height:562px}
+ .ph{left:20px;right:auto;top:30px;font-size:13px}
+ .p{left:16px;top:70px;width:418px;height:476px}
+ .tl{padding:14px 18px}
+ .row{grid-template-columns:62px 24px 1fr auto;height:74px;font-size:20px}
+ .t{font-size:15px}
+ .dt{width:12px;height:12px;box-shadow:0 0 0 4px rgba(95,184,194,.15)}
+ .dt.v{box-shadow:0 0 0 4px rgba(184,139,208,.15)}
+ .dt.m{box-shadow:0 0 0 4px rgba(227,233,242,.12)}
+ .line{left:85px;top:50px;bottom:50px;width:3px}
+ .r{font-size:15px}
+}
 </style></head><body><div class="bg">
 <div class="ph">noc · potok zadań</div>
 <div class="p">

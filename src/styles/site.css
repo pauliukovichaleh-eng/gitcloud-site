@@ -332,6 +332,13 @@ html:not(.cv-off) #kontakt{ content-visibility:auto; contain-intrinsic-size:auto
 .pd-big img, .pd-big video{ width:100%; height:auto; max-height:62vh; object-fit:contain; background:var(--card2); }
 .pd-big [hidden]{ display:none; }
 .pd-big picture{ display:block; }
+/* pionowe wersje na telefonie: pełna szerokość (limit wysokości zmniejszyłby pismo), a miniatury nad wysokim obrazem,
+   żeby po dotknięciu czytać nowy schemat od góry */
+@media (max-width:600px){
+  .pd-big picture:has(source) img{ max-height:none; }
+  .pd-gal:has([data-tel^="/"]){ display:flex; flex-direction:column; }
+  .pd-gal:has([data-tel^="/"]) .pd-thumbs{ order:-1; margin:0 0 6px; }
+}
 .pd-big figcaption{ padding:10px 14px; font-size:13px; color:var(--muted); }
 .pd-thumbs{ display:flex; gap:8px; margin-top:10px; overflow-x:auto; padding-bottom:4px; }
 .pd-thumbs button{ appearance:none; flex:none; width:118px; aspect-ratio:16/10; padding:0; border-radius:8px; overflow:hidden; border:0; background:var(--card2); cursor:pointer; opacity:.6; transition:opacity .15s, box-shadow .15s; }

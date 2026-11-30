@@ -91,14 +91,17 @@
       "gallery": [
         {
           "src": "/img/projekty/pracodawca-okladka.webp",
+          "tel": "/img/projekty/pracodawca-okladka-tel.webp",
           "alt": "Działy panelu: bieżące sprawy i zadania, konta i dostęp, domeny i rejestry, przegląd z AI, decyzje i dziennik, baza wiedzy"
         },
         {
           "src": "/img/projekty/pracodawca-dostep.jpg",
+          "tel": "/img/projekty/pracodawca-dostep-tel.webp",
           "alt": "Droga zapytania: przeglądarka, logowanie firmowe, Caddy, usługa bez portów na zewnątrz; w bazie osobne role do odczytu, decyzji i przyjmowania alertów"
         },
         {
           "src": "/img/projekty/pracodawca-przeglad.jpg",
+          "tel": "/img/projekty/pracodawca-przeglad-tel.webp",
           "alt": "Poranny przegląd: agent AI zbiera sprawy, człowiek zatwierdza wariant jednym kliknięciem, decyzja trafia do dziennika; poprawki rdzenia wracają w obie strony bez danych firmy"
         }
       ],
@@ -141,18 +144,22 @@
       "gallery": [
         {
           "src": "/img/projekty/rdzen-okladka.webp",
+          "tel": "/img/projekty/rdzen-okladka-tel.webp",
           "alt": "Panel osobisty, panel IT w pracy, pulpit, pilot i strona nad jednym rdzeniem: tokeny kolorów, okna i widżety, decyzje, powiadomienia"
         },
         {
           "src": "/img/projekty/rdzen-serwis.jpg",
+          "tel": "/img/projekty/rdzen-serwis-tel.webp",
           "alt": "Serwis na rdzeniu: rdzeń daje powłokę, menu, okna, decyzje, Web Push i strony na żywo; serwis dokłada swoje menu, sekcje i dane, a plik o tej samej nazwie nadpisuje plik rdzenia"
         },
         {
           "src": "/img/projekty/rdzen-tokeny.jpg",
+          "tel": "/img/projekty/rdzen-tokeny-tel.webp",
           "alt": "Jeden plik tokenów: narzędzie robi CSS, JSON i nagłówek C dla strony, panelu, pulpitu i pilota; bramki CI z zapadką pilnują kolorów, animacji, nieużywanego CSS, warstw kodu, kontraktu API i wydajności"
         },
         {
           "src": "/img/projekty/rdzen-szyna.jpg",
+          "tel": "/img/projekty/rdzen-szyna-tel.webp",
           "alt": "Szyna zdarzeń: alert monitoringu, czujnik albo plik zadania wysyła zdarzenie, a startują tylko czekające na nie zadania; harmonogram zapisany jako dane (on: temat, every: rzadki zapas), jednostki systemd z generatora rdzenia"
         }
       ],
@@ -272,14 +279,17 @@
       "gallery": [
         {
           "src": "/img/projekty/mesh-okladka.webp",
+          "tel": "/img/projekty/mesh-okladka-tel.webp",
           "alt": "Droga wiadomości: serwer, baza, sieć miasta, tracker, telefon"
         },
         {
           "src": "/img/projekty/mesh-pin.jpg",
+          "tel": "/img/projekty/mesh-pin-tel.webp",
           "alt": "Polecenie przez radio: ekran GitCloud na trackerze, strażnik sprawdza klucz właściciela, PIN i białą listę, odpowiedź wraca na ekran"
         },
         {
           "src": "/img/projekty/mesh-fork.jpg",
+          "tel": "/img/projekty/mesh-fork-tel.webp",
           "alt": "Fork MeshCore: nowe wydanie wchodzi różnicą tagów, jedna kopia dla bazy i trackera, zasady eteru w rdzeniu"
         }
       ],
