@@ -43,21 +43,30 @@ def tokens_tone(css: str, tone: str) -> dict:
     return {k: " ".join(v.split()) for k, v in re.findall(r"--([a-z0-9-]+)\s*:\s*([^;]+);", m.group(1) if m else "")}
 
 
+def _rgb(h: str) -> str:
+    return f"{int(h[1:3], 16)},{int(h[3:5], 16)},{int(h[5:7], 16)}"
+
+
 def block(pal: dict, tok: dict) -> list:
     """Zmienne --gc-* jednego tonu: kolory z palety, materiały i pasek przewijania z tokenów (rozwinięte do liczb)."""
     lines = []
     for k in COLORS:
-        h = pal[k]
-        lines.append(f"  --gc-{k}:{h}; --gc-{k}-rgb:{int(h[1:3], 16)},{int(h[3:5], 16)},{int(h[5:7], 16)};")
+        lines.append(f"  --gc-{k}:{pal[k]}; --gc-{k}-rgb:{_rgb(pal[k])};")
+    # var(--<kolor>-rgb) rozwijamy liczbami tego tonu: z tokenów rdzenia (--card-rgb:31,34,38), inaczej z palety
+    # (30.11.2026, home-sync #2708: nisza --well i --panel-border rdzenia stoją na --card-rgb / --line-rgb)
+    rgb = {f"{k}-rgb": _rgb(h) for k, h in pal.items() if isinstance(h, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", h)}
+    rgb |= {k: v for k, v in tok.items() if k.endswith("-rgb") and re.fullmatch(r"\d+,\s*\d+,\s*\d+", v)}
+
+    def liczby(v: str) -> str:
+        return re.sub(r"var\(--([a-z0-9-]+-rgb)\)", lambda m: rgb.get(m.group(1), m.group(0)), v)
+
     for k in MATERIALS:
-        v = re.sub(r"linear-gradient\(var\(--fg\), var\(--fg\)\)[^,]*no-repeat,\s*", "", tok[k])   # засечка панели — nie na stronie
+        v = liczby(re.sub(r"linear-gradient\(var\(--fg\), var\(--fg\)\)[^,]*no-repeat,\s*", "", tok[k]))   # засечка панели — nie na stronie
         if "var(" in v:
             raise SystemExit(f"tokeny: --{k} zależy od innej zmiennej ({v}) — dopisz rozwinięcie")
         lines.append(f"  --gc-{k}:{v};")
-    rgb = {f"{k}-rgb": f"{int(pal[k][1:3], 16)},{int(pal[k][3:5], 16)},{int(pal[k][5:7], 16)}" for k in ("neon", "magenta")}
     for k in SCROLL:
-        v = re.sub(r"var\(--(neon-rgb|magenta-rgb)\)", lambda m: rgb[m.group(1)], tok[k])
-        v = re.sub(r"var\(--(sb-[a-z-]+)\)", r"var(--gc-\1)", v)
+        v = re.sub(r"var\(--(sb-[a-z-]+)\)", r"var(--gc-\1)", liczby(tok[k]))
         if re.search(r"var\(--(?!gc-sb-)", v):
             raise SystemExit(f"tokeny: --{k} zależy od innej zmiennej ({v}) — dopisz rozwinięcie")
         lines.append(f"  --gc-{k}:{v};")
