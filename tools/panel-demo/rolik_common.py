@@ -21,7 +21,7 @@ PL = [
     ["Решила", "Zdecydowała"], ["Отправила", "Wysłała"], ["Решил", "Zdecydował"], ["Отправил", "Wysłał"],
     ["Лимиты и маршруты", "Limity i trasy"], ["Расход", "Zużycie"], ["Прогоны", "Przebiegi"], ["вызовы", "wywołania"],  # moduł „Modele” rdzenia (14.11)
     ["пн (\\d)", "pn $1"], ["вт (\\d)", "wt $1"], ["ср (\\d)", "śr $1"], ["чт (\\d)", "czw $1"], ["пт (\\d)", "pt $1"], ["сб (\\d)", "sob $1"], ["вс (\\d)", "nd $1"],
-    ["^Кто тратит", "Kto zużywa"], ["Свой ответ", "Własna odpowiedź"],  # 25.11: nowe napisy rdzenia
+    ["^Кто тратит", "Kto zużywa"], ["Свой ответ", "Własna odpowiedź"], ["к сбросу", "przy resecie"],  # 25.11: nowe napisy rdzenia
     ["Охрана Claude", "Strażnik Claude"],  # 27.11: karta strażnika (DEMO_GUARD)
     ["^Zadania CT 107 107$", "Zadania serwera (systemd)"],  # 02.12: «Automatyzacja» (final.py harmonogram); w panelu tytuł się dubluje
 ]

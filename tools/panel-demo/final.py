@@ -9,13 +9,17 @@ SHOTS = [  # (имя, путь, ширина, высота, высота кад�
     ("panel-tony", "/agenty/tony", 1440, 900, 625),
     ("panel-sally", "/agenty/sally", 1440, 900, 640),
     ("panel-agenci-tel", "/agenty", 390, 844, 844),
+    ("panel-tony-tel", "/agenty/tony", 390, 844, 780),
+    ("panel-sally-tel", "/agenty/sally", 390, 844, 800),
 ]
 MODELE = [("panel-modele", "/ai-router", 1440, 1000, 985), ("panel-modele-tel", "/ai-router", 390, 844, 844)]
 # круг 19: пульт Claude на Главной — карточки «Решения» (fake_dec.py); кадр = сам виджет, ("sel", раскрыть, ширина)
-DECYZJE = [("panel-decyzje", "/", 1440, 1000, 0), ("panel-decyzje-szczegoly", "/", 1440, 1000, 0), ("panel-decyzje-tel", "/", 390, 844, 0)]
+DECYZJE = [("panel-decyzje", "/", 1440, 1000, 0), ("panel-decyzje-szczegoly", "/", 1440, 1000, 0), ("panel-decyzje-tel", "/", 390, 844, 0),
+           ("panel-decyzje-szczegoly-tel", "/", 390, 844, 0)]
 # 18.11.2026: strona «Bezpieczeństwo» na fake_sec.py — ocena, tarcza wiadomości, dziennik złapanych
 TARCZA = [("tarcza-panel", "/bezopasnost", 1440, 1000, 1000), ("tarcza-tel", "/bezopasnost", 390, 844, 844),
-          ("tarcza-listy", "/bezopasnost", 1440, 1000, -1)]   # -1: kadr od nagłówka grupy «Tarcza wiadomości» do końca strony
+          ("tarcza-listy", "/bezopasnost", 1440, 1000, -1),
+          ("tarcza-listy-tel", "/bezopasnost", 390, 844, -1)]   # -1: kadr od nagłówka grupy «Tarcza wiadomości» do końca strony
 mode = sys.argv[3] if len(sys.argv) > 3 else ""
 if mode == "modele":   # круг 17: страница «Модели» на fake_llm.py
     SHOTS = MODELE
@@ -52,6 +56,8 @@ with sync_playwright() as p:
         pg.evaluate(TR, PL); pg.wait_for_timeout(300); pg.evaluate(TR, PL); pg.evaluate(HIDE)
         if mode == "tarcza":   # ochrona mieszkania to prywatna część domu, nie tarcza; zrzut bez niej
             pg.add_style_tag(content="[data-key=guard]{display:none!important}")
+        if w < 500 and ch != h:   # kadr inny niż cały ekran: bez przyklejonego paska zakładek
+            pg.add_style_tag(content="#gc-tabbar{display:none!important}")
         hs = pg.evaluate("document.documentElement.scrollWidth > innerWidth")
         if mode == "cwiczenia":   # kadr: wszystkie bloki zakładki (na komputerze dwie kolumny, bez pustej pracowni demo)
             pg.add_style_tag(content=".ai-page[data-pane-on][data-pane-on][data-pane-on] > section[data-key=ws-none], #gc-tabbar{display:none!important}")
@@ -91,6 +97,10 @@ with sync_playwright() as p:
             pg.click('[data-pane-btn="c"]'); pg.wait_for_timeout(600)
             el = pg.locator('[data-mon="drill"]').first
             el.locator('[data-mon-fold]').first.click(); pg.wait_for_timeout(600); pg.evaluate(TR, PL)
+            if w < 500:   # telefon: 8 pierwszych usług, bez finansów i scenariuszy jeszcze nieprzetłumaczonych
+                el.evaluate("""s => [...s.querySelectorAll('tbody tr')].filter(r => !/[\\u0400-\\u04FF]|finans/i.test(r.textContent) || r.remove())
+                  .slice(8).forEach(r => r.remove())""")
+                pg.add_style_tag(content="#gc-tabbar{display:none!important}")
             el.scroll_into_view_if_needed(); pg.wait_for_timeout(300); bb = el.bounding_box()
             cyr[name] = pg.evaluate(CYR, {"y": bb["y"], "h": bb["height"], "w": w})
             pg.screenshot(path=f"{out}/{name}.png", clip={"x": bb["x"] - 12, "y": bb["y"] - 12, "width": bb["width"] + 24, "height": bb["height"] + 24})
@@ -103,7 +113,7 @@ with sync_playwright() as p:
         elif mode == "decyzje":
             pg.add_style_tag(content="#gc-tabbar{display:none!important}")
             el = pg.locator('[data-key="decide"]').first
-            if name.endswith("szczegoly"):   # подробности первой карточки и журнал решений раскрыты
+            if "szczegoly" in name:   # подробности первой карточки и журнал решений раскрыты
                 pg.evaluate("""() => { document.querySelector('[data-key=decide] .gc-dq-more').open = true;
                                        document.querySelector('[data-key=clx-journal]').open = true; }""")
                 s1 = pg.locator('[data-key="cc:s1"]')   # 11.11.2026: rozwinięta sesja w toku — nić sprawy (fake_dec.PLANS)
@@ -112,7 +122,7 @@ with sync_playwright() as p:
                 pg.evaluate(TR, PL); pg.wait_for_timeout(400)
             el.scroll_into_view_if_needed(); bb = el.bounding_box()
             sy = pg.evaluate("scrollY"); top = bb["y"] + sy
-            if w < 500:   # телефон: только шапка и карточки, до полос лимитов
+            if w < 500 and "szczegoly" not in name:   # телефон: только шапка и карточки, до полос лимитов
                 lim = pg.evaluate("""() => { const e = [...document.querySelectorAll('[data-key=decide] *')].find(x => /^SESJA|^Sesja/i.test(x.textContent.trim()) && x.children.length < 3);
                   return e ? e.getBoundingClientRect().top + scrollY : 0; }""")
                 bb["height"] = (lim - top - 12) if lim > top else min(bb["height"], 1150)
@@ -122,6 +132,10 @@ with sync_playwright() as p:
             top = pg.evaluate("""() => { const e = [...document.querySelectorAll('*')].find(x => x.children.length === 0 && /^Tarcza wiadomości$/i.test(x.textContent.trim()));
               return e ? e.getBoundingClientRect().top + scrollY - 24 : 0; }""")
             hh = pg.evaluate("document.documentElement.scrollHeight") - top
+            if w < 500:   # telefon: sama tarcza wiadomości, do nagłówka następnej grupy
+                end = pg.evaluate("""() => { const e = [...document.querySelectorAll('*')].find(x => x.children.length === 0 && x.textContent.trim() === 'Вход и охрана');
+                  return e ? e.getBoundingClientRect().top + scrollY - 38 : 0; }""")
+                hh = end - top if end > top else hh
             pg.evaluate(f"scrollTo(0, {top})"); pg.wait_for_timeout(300)
             cyr[name] = pg.evaluate(CYR, {"y": top - pg.evaluate("scrollY"), "h": hh, "w": w})
             pg.screenshot(path=f"{out}/{name}.png", clip={"x": 0, "y": top, "width": w, "height": hh}, full_page=True)

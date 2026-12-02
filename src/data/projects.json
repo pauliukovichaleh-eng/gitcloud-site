@@ -336,15 +336,15 @@
           "alt": "Sally, Tony i Buzz: mimika i emocje, nagranie na karcie graficznej"
         },
         {
-          "src": "/img/projekty/panel-agenci.webp",
+          "src": "/img/projekty/panel-agenci.webp", "tel": "/img/projekty/panel-agenci-tel.webp",
           "alt": "Agenci na dobę: co zrobili sami, co przekazali właścicielowi, dziennik spraw"
         },
         {
-          "src": "/img/projekty/panel-tony.webp",
+          "src": "/img/projekty/panel-tony.webp", "tel": "/img/projekty/panel-tony-tel.webp",
           "alt": "Karta agenta technicznego: podsumowanie dnia i skuteczność z 14 dni"
         },
         {
-          "src": "/img/projekty/panel-sally.webp",
+          "src": "/img/projekty/panel-sally.webp", "tel": "/img/projekty/panel-sally-tel.webp",
           "alt": "Karta asystentki: sprawy dnia, skuteczność i awatar 3D"
         },
         {
@@ -455,11 +455,11 @@
       "image_alt": "Sześć stopni ćwiczeń z czasami z prawdziwych przebiegów: od usług, które wracają w 4 do 30 s, do odtworzenia maszyn z kopii w 69 min",
       "gallery": [
         {
-          "src": "/img/projekty/odpornosc-plan.webp",
+          "src": "/img/projekty/odpornosc-plan.webp", "tel": "/img/projekty/odpornosc-tel.webp",
           "alt": "Zakładka «Ćwiczenia»: ostatni przebieg, plan sześciu stopni, wykres czasu odtwarzania i tabela czasów z celem"
         },
         {
-          "src": "/img/projekty/odpornosc-uslugi.webp",
+          "src": "/img/projekty/odpornosc-uslugi.webp", "tel": "/img/projekty/odpornosc-uslugi-tel.webp",
           "alt": "Ćwiczenie „żywe awarie”: każda usługa po zabiciu procesu wstała sama, czas powrotu od 4 do 30 s"
         },
         {
@@ -515,15 +515,15 @@
           "alt": "Odpowiedź na pytanie agenta jednym kliknięciem: szczegóły karty, chwila na cofnięcie, wynik w dzienniku decyzji, potem strona modeli; nagranie z ekranu, dane przykładowe"
         },
         {
-          "src": "/img/projekty/panel-decyzje.webp",
+          "src": "/img/projekty/panel-decyzje.webp", "tel": "/img/projekty/panel-decyzje-tel.webp",
           "alt": "Karty decyzji: pytania agentów z wariantami, polecany oznaczony gwiazdką, obok limity i sesje Claude"
         },
         {
-          "src": "/img/projekty/panel-decyzje-szczegoly.webp",
+          "src": "/img/projekty/panel-decyzje-szczegoly.webp", "tel": "/img/projekty/panel-decyzje-szczegoly-tel.webp",
           "alt": "Szczegóły karty, sesja Claude z nicią sprawy (pasek kroków, bieżący krok podświetlony) i dziennik decyzji z wynikami"
         },
         {
-          "src": "/img/projekty/panel-modele.webp",
+          "src": "/img/projekty/panel-modele.webp", "tel": "/img/projekty/panel-modele-tel.webp",
           "alt": "Modele językowe: saldo kont, wywołania wg dni, udział modeli i ich wynik jakości"
         },
         {
@@ -577,11 +577,11 @@
           "alt": "Centrum bezpieczeństwa w ruchu: ocena i licznik tarczy, rozwinięty złapany mail z dopłatą do przesyłki i czat z «własnym kurierem» (kanał, nadawca, «To nie zagrożenie»), potem listy phishingu; nagranie z ekranu, dane przykładowe"
         },
         {
-          "src": "/img/projekty/tarcza-panel.webp",
+          "src": "/img/projekty/tarcza-panel.webp", "tel": "/img/projekty/tarcza-tel.webp",
           "alt": "Centrum bezpieczeństwa: ocena ze 100, co naprawić, dziennik złapanych wiadomości z kanałem i powodem, ochrona serwera"
         },
         {
-          "src": "/img/projekty/tarcza-listy.webp",
+          "src": "/img/projekty/tarcza-listy.webp", "tel": "/img/projekty/tarcza-listy-tel.webp",
           "alt": "Tarcza wiadomości: sprawdzone w ciągu doby, groźne z 7 dni i listy phishingu z liczbą domen, w tym lista w blokadzie DNS"
         },
         {
@@ -730,15 +730,15 @@
       "image_alt": "Etap 1 · Koszyk wersji czeskiej i automatyczny test zamówienia na pięciu domenach",
       "gallery": [
         {
-          "src": "/img/projekty/zl-koszyk.jpg",
+          "src": "/img/projekty/zl-koszyk.jpg", "tel": "/img/projekty/zl-koszyk-tel.webp",
           "alt": "Etap 1 · Koszyk wersji czeskiej i automatyczny test zamówienia na pięciu domenach"
         },
         {
-          "src": "/img/projekty/zl-koszyk-przed.jpg",
+          "src": "/img/projekty/zl-koszyk-przed.jpg", "tel": "/img/projekty/zl-koszyk-przed-tel.webp",
           "alt": "Przed · koszyk wersji czeskiej staje bez komunikatu, w konsoli błąd reCAPTCHA i składni skryptu"
         },
         {
-          "src": "/img/projekty/zl-koszyk-skrypt.jpg",
+          "src": "/img/projekty/zl-koszyk-skrypt.jpg", "tel": "/img/projekty/zl-koszyk-skrypt-tel.webp",
           "alt": "Naprawa · domeny dopisane do klucza reCAPTCHA i poprawiony skrypt z kopią .bak"
         }
       ],
@@ -785,15 +785,15 @@
       "image_alt": "Etap 2 · Lista punktów audytu SEO i dane strukturalne JSON-LD",
       "gallery": [
         {
-          "src": "/img/projekty/zl-seo.jpg",
+          "src": "/img/projekty/zl-seo.jpg", "tel": "/img/projekty/zl-seo-tel.webp",
           "alt": "Etap 2 · Lista punktów audytu SEO i dane strukturalne JSON-LD"
         },
         {
-          "src": "/img/projekty/zl-seo-meta.jpg",
+          "src": "/img/projekty/zl-seo-meta.jpg", "tel": "/img/projekty/zl-seo-meta-tel.webp",
           "alt": "Schematy meta tagów przed i po audycie, z kopią poprzednich wartości"
         },
         {
-          "src": "/img/projekty/zl-seo-tagi.jpg",
+          "src": "/img/projekty/zl-seo-tagi.jpg", "tel": "/img/projekty/zl-seo-tagi-tel.webp",
           "alt": "Nagłówek H1 bloga oraz sprawdzenie GTM, GA4 i JSON-LD w nowym szablonie"
         }
       ],
@@ -843,15 +843,15 @@
       "image_alt": "Etap 3 · Moduł wyboru kraju i waluty w nagłówku oraz test ścieżki zakupu",
       "gallery": [
         {
-          "src": "/img/projekty/zl-wybor-kraju.jpg",
+          "src": "/img/projekty/zl-wybor-kraju.jpg", "tel": "/img/projekty/zl-wybor-kraju-tel.webp",
           "alt": "Etap 3 · Moduł wyboru kraju i waluty w nagłówku oraz test ścieżki zakupu"
         },
         {
-          "src": "/img/projekty/zl-wybor-kraju-przed.jpg",
+          "src": "/img/projekty/zl-wybor-kraju-przed.jpg", "tel": "/img/projekty/zl-wybor-kraju-przed-tel.webp",
           "alt": "Przed i po · nagłówek nowego szablonu bez wyboru kraju i z modułem „Język i waluty”"
         },
         {
-          "src": "/img/projekty/zl-wybor-kraju-tel.jpg",
+          "src": "/img/projekty/zl-wybor-kraju-tel.jpg", "tel": "/img/projekty/zl-wybor-kraju-tel-tel.webp",
           "alt": "Wybór kraju na telefonie i test ścieżki zakupu na 5 domenach bez fikcyjnych zamówień"
         }
       ],
@@ -899,15 +899,15 @@
       "image_alt": "Etap 4 · Ta sama karta produktu w wersji czeskiej, słowackiej, niemieckiej i rumuńskiej",
       "gallery": [
         {
-          "src": "/img/projekty/zl-tlumaczenie.jpg",
+          "src": "/img/projekty/zl-tlumaczenie.jpg", "tel": "/img/projekty/zl-tlumaczenie-tel.webp",
           "alt": "Etap 4 · Ta sama karta produktu w wersji czeskiej, słowackiej, niemieckiej i rumuńskiej"
         },
         {
-          "src": "/img/projekty/zl-tlumaczenie-przed.jpg",
+          "src": "/img/projekty/zl-tlumaczenie-przed.jpg", "tel": "/img/projekty/zl-tlumaczenie-przed-tel.webp",
           "alt": "Przed i po · koszyk wersji rumuńskiej: klucze techniczne i baner do sklepu polskiego, potem po rumuńsku"
         },
         {
-          "src": "/img/projekty/zl-tlumaczenie-frazy.jpg",
+          "src": "/img/projekty/zl-tlumaczenie-frazy.jpg", "tel": "/img/projekty/zl-tlumaczenie-frazy-tel.webp",
           "alt": "Moduły szablonu w czterech językach, 1360 z 1360 fraz RO i test koszyka"
         }
       ],
@@ -959,15 +959,15 @@
       "image_alt": "Baza firm B2B Holandia i Belgia · arkusz z oceną potencjału i szkic pierwszej wiadomości",
       "gallery": [
         {
-          "src": "/img/projekty/zl-baza-b2b.jpg",
+          "src": "/img/projekty/zl-baza-b2b.jpg", "tel": "/img/projekty/zl-baza-b2b-tel.webp",
           "alt": "Baza firm B2B Holandia i Belgia · arkusz z oceną potencjału i szkic pierwszej wiadomości"
         },
         {
-          "src": "/img/projekty/zl-baza-b2b-raport.jpg",
+          "src": "/img/projekty/zl-baza-b2b-raport.jpg", "tel": "/img/projekty/zl-baza-b2b-raport-tel.webp",
           "alt": "Zakładka raportu · 30 firm, 19 NL i 11 BE, 12 do pierwszego kontaktu, przegląd konkurencji"
         },
         {
-          "src": "/img/projekty/zl-baza-b2b-wiadomosci.jpg",
+          "src": "/img/projekty/zl-baza-b2b-wiadomosci.jpg", "tel": "/img/projekty/zl-baza-b2b-wiadomosci-tel.webp",
           "alt": "Szkice wiadomości po angielsku: pierwszy kontakt i follow-up"
         }
       ],

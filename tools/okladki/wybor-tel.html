@@ -1,7 +1,8 @@
-<!doctype html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="tel.css">
 <style>.ph1{position:absolute;width:300px;height:620px;border-radius:36px;background:#0b111c;border:1px solid #2a3550;box-shadow:0 30px 80px rgba(0,0,0,.6);padding:12px}
 .scr{width:100%;height:100%;border-radius:26px;background:#fff;overflow:hidden;color:#1d2433;position:relative}
-.it{display:flex;gap:10px;align-items:center;padding:10px 14px;font-size:14px;border-bottom:1px solid #eef0f4}</style></head><body><div class="bg">
+.wasko{display:none}.term .szeroko,.term .wasko{white-space:normal!important}.it{display:flex;gap:10px;align-items:center;padding:10px 14px;font-size:14px;border-bottom:1px solid #eef0f4}
+@media (max-width:600px){.szeroko{display:none}.wasko{display:block!important}}</style></head><body><div class="bg">
 <div class="ph1" style="left:90px;top:50px"><div class="scr">
  <div style="display:flex;align-items:center;padding:14px;border-bottom:1px solid #e6e9ef"><span style="font-size:20px">☰</span><div class="logo" style="font-size:17px;margin-left:10px">Medi<i>Demo</i></div><span style="margin-left:auto"><span class="flag f-pl" style="width:22px;height:15px"></span> ▾</span></div>
  <div style="padding:8px 0;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.12)">
@@ -16,12 +17,21 @@
 </div></div>
 <div class="term" style="left:450px;top:170px;width:760px;height:380px;font-size:14.5px">
  <div class="h">ścieżka zakupu · dane testowe · bez składania zamówień</div>
+<div class="szeroko">
  <div class="mut">domena  koszyk  formularz  dostawa  płatność  przycisk</div>
  <div><span class="flag f-pl"></span> pl    <span class="ok">✓</span>       <span class="ok">✓</span>          <span class="ok">✓</span>        <span class="ok">✓</span>         <span class="ok">aktywny</span></div>
  <div><span class="flag f-cz"></span> cz    <span class="ok">✓</span>       <span class="ok">✓</span>          <span class="ok">✓</span>        <span class="ok">✓</span>         <span class="ok">aktywny</span></div>
  <div><span class="flag f-sk"></span> sk    <span class="ok">✓</span>       <span class="ok">✓</span>          <span class="ok">✓</span>        <span class="ok">✓</span>         <span class="ok">aktywny</span></div>
  <div><span class="flag f-de"></span> de    <span class="ok">✓</span>       <span class="ok">✓</span>          <span class="ok">✓</span>        <span class="ok">✓</span>         <span class="ok">aktywny</span></div>
- <div><span class="flag f-ro"></span> ro    <span class="ok">✓</span>       <span class="ok">✓</span>          <span class="ok">✓</span>        <span class="ok">✓</span>         <span class="ok">aktywny</span></div><br>
+ <div><span class="flag f-ro"></span> ro    <span class="ok">✓</span>       <span class="ok">✓</span>          <span class="ok">✓</span>        <span class="ok">✓</span>         <span class="ok">aktywny</span></div></div>
+ <div class="wasko">
+ <div class="mut">            <span class="flag f-pl"></span> <span class="flag f-cz"></span> <span class="flag f-sk"></span> <span class="flag f-de"></span> <span class="flag f-ro"></span></div>
+ <div>koszyk       <span class="ok">✓</span>   <span class="ok">✓</span>   <span class="ok">✓</span>   <span class="ok">✓</span>   <span class="ok">✓</span></div>
+ <div>formularz    <span class="ok">✓</span>   <span class="ok">✓</span>   <span class="ok">✓</span>   <span class="ok">✓</span>   <span class="ok">✓</span></div>
+ <div>dostawa      <span class="ok">✓</span>   <span class="ok">✓</span>   <span class="ok">✓</span>   <span class="ok">✓</span>   <span class="ok">✓</span></div>
+ <div>płatność     <span class="ok">✓</span>   <span class="ok">✓</span>   <span class="ok">✓</span>   <span class="ok">✓</span>   <span class="ok">✓</span></div>
+ <div>przycisk     <span class="ok">✓</span>   <span class="ok">✓</span>   <span class="ok">✓</span>   <span class="ok">✓</span>   <span class="ok">✓</span></div>
+ <div class="mut">przycisk płatności aktywny na każdej domenie</div></div><br>
  <div>widoki       komputer · tablet · telefon</div>
  <div>zamówień fikcyjnych   <span class="ok">0</span></div>
  <div class="mut">uwagi z testów → zakres kolejnego etapu</div>

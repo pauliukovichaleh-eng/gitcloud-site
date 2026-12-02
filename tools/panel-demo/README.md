@@ -76,3 +76,6 @@ i licznik tarczy → taśma zdarzeń (#2061) z rozwiniętym mailem „dopłata d
 z listami phishingu. 23.11.2026: taśma zbiera też prawdziwe wejścia twarzą (`vhod`) i stan okna/kamery, więc `fake_sec.patch()`
 daje je puste i zdrowe; ochrona mieszkania i sekcja „Wejście i ochrona” ukryte w kadrze. Motyw panelu idzie z wyboru właściciela
 na maszynie (`tone.get`), `run.py` go zeruje, żeby `DARK` dawał ciemne kadry. Bez cyrylicy i błędów w kadrze skrypt nie koduje.
+
+02.12.2026, wersje dla telefonu (pole `tel` w galerii): tryby domyślny, `decyzje` i `tarcza` robią też `*-tel.png`;
+`odpornosc-uslugi-tel.webp` = `infra-uczenia-tel.png` z trybu `uczenia`. WebP jakość 82 pod tą samą nazwą w public/img/projekty/.

@@ -19,9 +19,10 @@ GALERIA = {
     "mesh": [("mesh-pin", "mesh-pin"), ("mesh-fork", "mesh-fork")],
     "pracodawca": [("pracodawca-dostep", "pracodawca-dostep"), ("pracodawca-przeglad", "pracodawca-przeglad")],
 }
-# Schematy narysowane ciemnym panelem mają wersję pionową dla telefonów (pole "tel" w galerii): ta sama strona w oknie
+# Makiety zleceń i schematy narysowane ciemnym panelem mają wersję pionową dla telefonów (pole "tel" w galerii): ta sama strona w oknie
 # TEL px (układ z @media w tel.css), zrzut 2x → <nazwa>-tel.webp. platforma = tylko pion (okładka komputerowa jest webp).
 TEL = {
+    **NAMES,
     "mesh": [("mesh", "mesh-okladka"), *GALERIA["mesh"]],
     "rdzen": [("rdzen", "rdzen-okladka"), *GALERIA["rdzen"]],
     "pracodawca": [("pracodawca", "pracodawca-okladka"), *GALERIA["pracodawca"]],

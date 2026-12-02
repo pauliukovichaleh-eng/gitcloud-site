@@ -18,3 +18,18 @@
  .p .acc{display:flex;flex-direction:column;gap:10px;padding:6px 2px 0;font-size:16px;line-height:1.4}
  .p .acc span{display:block;padding-left:18px;text-indent:-18px}
 }
+/* Makiety zleceń (okna .win, terminale .term, telefon .ph1 ustawiane co do piksela): na telefonie jedna kolumna,
+   w kolejności z HTML. */
+@media (max-width:600px){
+ .bg:has(>.win,>.term){display:flex;flex-direction:column;gap:12px;padding:16px 14px}
+ .bg>.win,.bg>.term,.bg>.lbl,.bg>.ph1,.bg>.tag{position:static!important}
+ .bg>.win,.bg>.term{width:auto!important;height:auto!important}
+ .bg>.ph1{align-self:center}
+ .bg>.lbl{align-self:flex-start;margin-bottom:-4px}
+ .bg>.term{font-size:13px!important;padding:14px 16px}
+ .term div,.term pre{white-space:pre-wrap!important}
+ .bg>.tag{align-self:flex-end;right:auto}
+ .win .url{min-width:0;overflow:hidden;white-space:nowrap}
+ .win .hdr{flex-wrap:wrap;gap:10px 14px;padding:12px 16px}
+ .win .nav{order:3;width:100%}
+}

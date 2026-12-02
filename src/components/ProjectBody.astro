@@ -8,6 +8,8 @@ const D = t(lang).dlg;
 const categories = t(lang).mod.categories as Record<string, string>;
 const g = p.gallery || [];
 const first = g[0];
+// zrzut telefonu pokazany już jako wersja `tel` innego obrazu: na telefonie nie powtarzamy go w miniaturach
+const tels = new Set(g.map((x) => x.tel));
 // linki do projektów jeszcze niewidocznych (pole od) pomijamy
 const links = (p.links || []).filter((l) => { const m = l.href.match(/^\/projekty\/([a-z0-9-]+)\/?$/); return !m || has(m[1]); });
 // na stronie projektu linki do innych projektów prowadzą do ich stron, w oknie do okien
@@ -40,7 +42,7 @@ const S = page ? 'h2' : 'h3'; // poziom nagłówków sekcji: na stronie po h1, w
     {g.length > 1 && (
       <div class="pd-thumbs">
         {g.map((x, i) => (
-          <button type="button" class={i === 0 ? 'is-on' : ''} data-src={x.src} data-tel={x.tel || ''} data-video={x.video || ''} data-alt={x.alt} data-px={x.pixelated ? '1' : ''} aria-label={x.alt}>
+          <button type="button" class:list={[i === 0 && 'is-on', tels.has(x.src) && 'is-dubel']} data-src={x.src} data-tel={x.tel || ''} data-video={x.video || ''} data-alt={x.alt} data-px={x.pixelated ? '1' : ''} aria-label={x.alt}>
             <img src={mini(x.src)} alt="" loading="lazy" decoding="async" class={x.pixelated ? 'px' : ''} />
           </button>
         ))}
