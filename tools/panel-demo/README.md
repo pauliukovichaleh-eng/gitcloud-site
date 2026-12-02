@@ -70,3 +70,9 @@ na komputerze siatka dwóch kolumn zostawia lukę).
 02.12.2026: «Automatyzacja» (`/automatyzacja`): `fake.py` daje 14 wymyślonych zadań systemd (bez finansów i domu), jeden chwilowy
 błąd (kod 75) i 10 timerów hosta. Zrzut całej strony w jasnym tonie (post LinkedIn o systemd i LISTEN/NOTIFY):
 `python final.py http://my.gitcloud.pl:18932 <katalog> harmonogram` (komputer i telefon; telefon bez działu i czasu trwania, kadr do bloku nieudanych, ok. 4:5 pod lentę LinkedIn).
+
+Film „Tarcza GitCloud” (`/img/projekty/tarcza.mp4`, 1280×720, ok. 20 s): `python rolik_tarcza.py <katalog>`. Scenariusz: ocena
+i licznik tarczy → taśma zdarzeń (#2061) z rozwiniętym mailem „dopłata do przesyłki” i czatem „własny kurier” → tarcza wiadomości
+z listami phishingu. 23.11.2026: taśma zbiera też prawdziwe wejścia twarzą (`vhod`) i stan okna/kamery, więc `fake_sec.patch()`
+daje je puste i zdrowe; ochrona mieszkania i sekcja „Wejście i ochrona” ukryte w kadrze. Motyw panelu idzie z wyboru właściciela
+na maszynie (`tone.get`), `run.py` go zeruje, żeby `DARK` dawał ciemne kadry. Bez cyrylicy i błędów w kadrze skrypt nie koduje.

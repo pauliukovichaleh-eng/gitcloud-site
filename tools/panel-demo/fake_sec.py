@@ -52,6 +52,12 @@ def patch():
     from gitcloud_core import homeguard
     homeguard.recent = lambda *a, **k: []          # ochrona mieszkania: bez zdarzeń, bez zdjęć
     homeguard.paused = lambda *a, **k: None
+    homeguard.incidents = lambda *a, **k: []
+    # 23.11.2026 (#2061): w jednej taśmie strony są też prawdziwe wejścia i potwierdzenia twarzą (vhod) i stan okna/kamery;
+    # w demo wszystko w porządku i bez wpisów, inaczej do kadru trafia prawdziwy dziennik właściciela
+    from gitcloud_core import vhod
+    vhod.health = lambda *a, **k: {"window": True, "camera": True, "face": True, "guard": True}
+    vhod.view = lambda *a, **k: []
     from gitcloud_ai import overview
     overview.presence_away = lambda: {"work"}
     from gitcloud_core import presence
