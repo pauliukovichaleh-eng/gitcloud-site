@@ -30,7 +30,7 @@ elif mode == "uczenia":   # 27.11.2026: Infra › Usługi › ćwiczenia „żyw
 elif mode == "cwiczenia":   # 27.11.2026: Agenci › zakładka «Ćwiczenia» (fake.py: prawdziwy plan i dziennik), jasny ton, cała zakładka
     SHOTS = [("agenci-cwiczenia", "/agenty", 1440, 1000, 0), ("agenci-cwiczenia-tel", "/agenty", 390, 844, 0)]
 elif mode == "harmonogram":   # 02.12.2026: «Automatyzacja» — zadania z jednego pliku TOML i timery systemd (fake.py), jasny ton
-    SHOTS = [("harmonogram", "/automatyzacja", 1440, 1000, 0)]
+    SHOTS = [("harmonogram", "/automatyzacja", 1440, 1000, 0), ("harmonogram-tel", "/automatyzacja", 390, 844, 0)]
 LIGHT = ("faceid", "uczenia", "cwiczenia", "harmonogram") + ((mode,) if os.environ.get("JASNY") else ())   # 30.11.2026: JASNY=1 — dowolny tryb w jasnym tonie (posty LinkedIn)
 errs, cyr = [], {}
 with sync_playwright() as p:
@@ -62,7 +62,11 @@ with sync_playwright() as p:
             pg.screenshot(path=f"{out}/{name}.png", clip={"x": max(bb["x"] - 12, 0), "y": bb["y"] - 12, "width": min(bb["width"] + 24, w), "height": bb["height"] + 24}, full_page=True)
         elif mode == "harmonogram":   # kadr: cała treść strony (zadania, nieudane, timery) bez paska zakładek
             pg.add_style_tag(content="#gc-tabbar{display:none!important}"); pg.evaluate(TR, PL)
+            if w < 500:   # telefon (LinkedIn): bez działu i czasu trwania, żeby harmonogram mieścił się w wierszu; kadr do bloku nieudanych (~4:5)
+                pg.add_style_tag(content="#auto-table tr > :nth-child(2), #auto-table tr > :nth-child(5){display:none!important}"); pg.wait_for_timeout(300)
             bb = pg.evaluate("(() => { const r = document.querySelector('.ai-page').getBoundingClientRect(); return {x: r.left, y: r.top + scrollY, width: r.width, height: r.height}; })()")
+            if w < 500:
+                bb["height"] = pg.evaluate("document.querySelectorAll('.ai-page > section')[1].getBoundingClientRect().bottom + scrollY") - bb["y"] - 6
             cyr[name] = pg.evaluate(CYR, {"y": bb["y"], "h": bb["height"], "w": w})
             pg.screenshot(path=f"{out}/{name}.png", clip={"x": bb["x"] - 12, "y": bb["y"] - 12, "width": bb["width"] + 24, "height": bb["height"] + 24}, full_page=True)
         elif mode == "uczenia":

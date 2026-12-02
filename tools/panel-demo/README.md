@@ -68,4 +68,4 @@ na komputerze siatka dwóch kolumn zostawia lukę).
 
 02.12.2026: «Automatyzacja» (`/automatyzacja`): `fake.py` daje 14 wymyślonych zadań systemd (bez finansów i domu), jeden chwilowy
 błąd (kod 75) i 10 timerów hosta. Zrzut całej strony w jasnym tonie (post LinkedIn o systemd i LISTEN/NOTIFY):
-`python final.py http://my.gitcloud.pl:18932 <katalog> harmonogram`.
+`python final.py http://my.gitcloud.pl:18932 <katalog> harmonogram` (komputer i telefon; telefon bez działu i czasu trwania, kadr do bloku nieudanych, ok. 4:5 pod lentę LinkedIn).
