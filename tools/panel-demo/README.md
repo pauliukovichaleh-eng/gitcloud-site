@@ -30,9 +30,10 @@ od punktu (190, 192): saldo poniżej etykiety kategorii karty także na telefoni
 20.11.2026: kadr przesunięty o 36 px w dół, górne 152 px wypełnione rozciągniętym wierszem y=152 (bez urwanej zakładki „Modele”),
 żeby „SALDO” nie stykało się z etykietą na telefonie; wersja karty 760×428 (`public/img/karta/`) z tego samego obrazu.
 
-Okładka karty „Agenci AI” (16:9): wycinek ze zrzutu `/agenty` w 2x (`DSF=2 python final.py … <katalog>`) bez nagłówka
-„AGENTÓW” (pod etykietą kategorii na telefonie): obecny plik to stary kadr 1280×720 od y=72, 1152×648 → 1280×720,
-WebP (jakość 82) do `public/img/projekty/agenci-okladka.webp`.
+Okładka karty „Agenci AI” (16:9, 02.12.2026, #2738): `DSF=2 python final.py http://my.gitcloud.pl:18932 <katalog> okladka`
+składa 1280×720: blok «Wg agentów» bez nagłówka, 800 px szerokości na środku, dookoła kolor bloku. Duża karta na komputerze
+pokazuje środek ok. 1.27:1 (`object-fit:cover`), więc stary kadr na całą szerokość ucinał legendę. WebP (jakość 82) do
+`public/img/projekty/agenci-okladka.webp` i wersja karty 760×428 (jakość 72) do `public/img/karta/`.
 
 Film „Agenci AI” (`/img/projekty/agenci.mp4`, 1280×720, ok. 25 s): `python rolik.py <katalog>` nagrywa przejście
 po panelu (przegląd /agenty, szczegóły sprawy, karty Tony, Sally, Buzz) przez CDP screencast (JPEG 92) z narysowanym

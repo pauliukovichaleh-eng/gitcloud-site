@@ -31,6 +31,8 @@ elif mode == "cwiczenia":   # 27.11.2026: Agenci › zakładka «Ćwiczenia» (f
     SHOTS = [("agenci-cwiczenia", "/agenty", 1440, 1000, 0), ("agenci-cwiczenia-tel", "/agenty", 390, 844, 0)]
 elif mode == "harmonogram":   # 02.12.2026: «Automatyzacja» — zadania z jednego pliku TOML i timery systemd (fake.py), jasny ton
     SHOTS = [("harmonogram", "/automatyzacja", 1440, 1000, 0), ("harmonogram-tel", "/automatyzacja", 390, 844, 0)]
+elif mode == "okladka":   # 02.12.2026: okładka karty „Agenci AI” — blok «Wg agentów» bez nagłówka, w 2x, cały na środku kadru 16:9
+    SHOTS = [("agenci-okladka", "/agenty", 1440, 900, 0)]
 LIGHT = ("faceid", "uczenia", "cwiczenia", "harmonogram") + ((mode,) if os.environ.get("JASNY") else ())   # 30.11.2026: JASNY=1 — dowolny tryb w jasnym tonie (posty LinkedIn)
 errs, cyr = [], {}
 with sync_playwright() as p:
@@ -69,6 +71,22 @@ with sync_playwright() as p:
                 bb["height"] = pg.evaluate("document.querySelectorAll('.ai-page > section')[1].getBoundingClientRect().bottom + scrollY") - bb["y"] - 6
             cyr[name] = pg.evaluate(CYR, {"y": bb["y"], "h": bb["height"], "w": w})
             pg.screenshot(path=f"{out}/{name}.png", clip={"x": bb["x"] - 12, "y": bb["y"] - 12, "width": bb["width"] + 24, "height": bb["height"] + 24}, full_page=True)
+        elif mode == "okladka":
+            # Duża karta na komputerze pokazuje środek ok. 1.27:1, na tablecie do 3:1, więc blok (z całą legendą) ma ok. 62 %
+            # szerokości kadru; kadr bez ramki i zaokrąglonych rogów bloku, tło dookoła = kolor bloku z rogu zrzutu.
+            pg.wait_for_timeout(2500); pg.evaluate(TR, PL)
+            bb = pg.evaluate("""() => { const s = document.querySelector('section[data-key=day]'), r = s.getBoundingClientRect();
+              const h = s.firstElementChild.getBoundingClientRect();
+              return {x: r.left + 16, y: h.bottom + scrollY, width: r.width - 32, height: r.bottom - h.bottom - 16}; }""")
+            cyr[name] = pg.evaluate(CYR, {"y": bb["y"] - pg.evaluate("scrollY"), "h": bb["height"], "w": w})
+            src = f"{out}/{name}-blok.png"
+            pg.screenshot(path=src, clip=bb, full_page=True)
+            from PIL import Image
+            blok = Image.open(src).convert("RGB")
+            blok = blok.resize((800, round(blok.height * 800 / blok.width)), Image.LANCZOS)
+            kadr = Image.new("RGB", (1280, 720), blok.getpixel((2, 2)))
+            kadr.paste(blok, ((1280 - blok.width) // 2, (720 - blok.height) // 2))
+            kadr.save(f"{out}/{name}.png")
         elif mode == "uczenia":
             pg.click('[data-pane-btn="c"]'); pg.wait_for_timeout(600)
             el = pg.locator('[data-mon="drill"]').first

@@ -157,7 +157,7 @@ html:not(.cv-off) #kontakt{ content-visibility:auto; contain-intrinsic-size:auto
 
 /* ── HERO ── */
 .hero{ padding:clamp(40px,6vw,72px) 0 0; }
-.hero-in{ display:grid; grid-template-columns:1.02fr 1fr; gap:clamp(20px,4vw,56px); align-items:center; }
+.hero-in{ display:grid; grid-template-columns:1fr 1.12fr; gap:clamp(20px,4vw,56px); align-items:center; }
 .hero h1{ font-size:clamp(34px,4.8vw,58px); font-weight:800; margin:0 0 20px; letter-spacing:-.028em; line-height:1.06; }
 .hl{ background:linear-gradient(92deg, var(--neon2) 10%, var(--cyan) 90%); -webkit-background-clip:text; background-clip:text; color:transparent; }
 .lead{ font-size:clamp(16px,1.5vw,18px); color:var(--muted); max-width:56ch; }
@@ -181,8 +181,8 @@ html:not(.cv-off) #kontakt{ content-visibility:auto; contain-intrinsic-size:auto
 .eco-node{ cursor:pointer; text-decoration:none; }
 .eco-hex{ fill:rgba(var(--gc-card-rgb),.94); stroke:rgba(var(--neon2-rgb),.28); stroke-width:1.2; transition:stroke .2s, fill .2s, filter .2s; }
 .eco-code{ font:600 13px var(--mono); fill:var(--neon2); text-anchor:middle; transition:fill .2s; }
-.eco-t{ font:700 15px var(--sans); fill:var(--hi); }
-.eco-s{ font:400 11.5px var(--mono); fill:var(--dim); }
+.eco-t{ font:700 20px var(--sans); fill:var(--hi); }
+.eco-s{ font:400 15px var(--mono); fill:var(--dim); }
 .eco-node:hover .eco-hex, .eco-node:focus-visible .eco-hex{ stroke:var(--cyan); fill:rgba(var(--neon2-rgb),.14); }
 .eco-node:hover .eco-code{ fill:var(--hi); }
 @keyframes spin{ to{ transform:rotate(360deg); } }
