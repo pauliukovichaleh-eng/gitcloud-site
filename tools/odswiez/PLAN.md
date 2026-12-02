@@ -1,57 +1,49 @@
 # Plan prowadzenia strony (aktualizowany co noc)
 
-Ostatnia noc: 2026-11-28 (dziennik: 3 wpisy; głowy: Sally (pasma włosów, ramiona bez prześwietlenia) i Tony (powieki)
-przenagrani, ciemny i jasny, glowa-sally.mp4, glowa-tony.mp4, glowy.mp4; Buzz bez widocznej zmiany, stary plik;
-panel: nowa zakładka „Ćwiczenia” nie wchodzi w kadry strony, bez nagrania)
+Ostatnia noc: 2026-12-02 (dziennik: 3 wpisy; głowy: Tony i Buzz (brwi z włosków) przenagrani, ciemny i jasny, wszystkie
+trzy klipy na grafitowym tle strony #111315, filmy głów; pilot: grafitowa paleta, nowy zrzut PIN i film pilot.mp4,
+pozostałe zrzuty pilota prawie bez zmian, stare; panel: widżet Claude zmieniony, bez nagrania, niżej; clip.py czeka na
+pierwszą niepustą klatkę)
 
 ## Nieaktualne
-- Panel, przepis: od 28.11 `final.py` wymusza ton w przeglądarce (panel bierze ton ze wspólnego pliku hosta, same `DARK`
-  dawały jasny kadr). Blok „w toku” na /agenty i karta Tony'ego pokazują prawdziwy stan nauki („lekcja u Claude”, tytuł
-  alarmu cyrylicą): przed przenagraniem panelu podmienić go w `fake.py` na wymyślony; `rolik.py` sprawdzić pod tonem.
+- Panel, widżet Claude (panel-decyzje*, panel.mp4): od 28.11-01.12 mózg rycina zamiast świecącej kuli, karty stronami,
+  „reakcja / mediana” po prawej, sekcja płatów mózgu z liczbą zdarzeń, pod nim serce i płuca. Nagranie 02.12 (`final.py … decyzje`)
+  ma cyrylicę: „готовит карточек”, „реакция”, „обычно отвечаешь”, „к сбросу ~N%”, „доли мозга”, „событий за сутки”,
+  nazwy płatów (Датчики, Автоматика, Жизнь, Равновесие). Dopisać zamiany do `PL` w rolik_common.py, sprawdzić, czy
+  liczba zdarzeń płatów i serce/płuca biorą dane z `fake_dec.py`, a nie z hosta; dopiero wtedy podmienić kadry.
 - Panel: okładki agenci/panel i filmy agenci.mp4, panel.mp4 mają jeszcze nagłówki wersalikami sprzed 20.11 i stare
-  etykiety stanu słowami (od 24.11 ikony stanu rdzenia). Przenagrać jak 25.11 kadry modeli: `faketime '<data> 13:35'`,
-  `DARK`, bez pogody (tools/panel-demo/README.md). Grupa „panel” w tabeli odświeżania nie patrzy na gitcloud-core,
-  choć wygląd panelu zmienia się głównie w rdzeniu; dopisać rdzeń (static, gate) do źródeł grupy w host/site-refresh.
-- Tarcza (/bezopasnost): od 22-24.11 jedna lista „Zdarzenia bezpieczeństwa” zamiast czterech dzienników i ikony stanu.
-  Kadry tarcza-* są starsze. Przed nagraniem sprawdzić, czy fake_sec.py pokrywa nowe sekcje (potwierdzenia twarzą,
-  klucz Face ID) danymi przykładowymi; sekcja potwierdzeń dotyka płatności, więc ukryć ją jak ochronę mieszkania.
-- Konsola ISP (public/img/demo): zrzuty z 05.11 w niebieskim motywie „Kolor”. Przenagrać, gdy platforma ISP dostanie
-  ciemny motyw zbliżony do panelu; inaczej zostają.
-- Pulpit (pulpit-gitcloud): film pulpit.mp4 nagrany ręcznie, przepisu w repo nie ma. Od 24.11 pulpit ma okno „Hasła”,
-  własne okna wyboru pliku i druku, nową kartę przeglądarki w stylu GitCloud, od 25.11 pomarańczowy Claude i tło
-  stołu do wyboru, od 26.11 kolejność menu przeciąganiem. Przenagrać dopiero z przepisem
-  (profil demo pulpitu, wymyślone pliki, bez prawdziwego ekranu).
-- Pilot: film pilot.mp4 ma jeszcze stary pasek stanu (różnica kilku pikseli w oknie rozmowy, 26.11 bez przenagrania);
-  przenagrać rolik.py razem z następną widoczną zmianą ekranów z filmu.
+  etykiety stanu słowami. Przenagrać jak 25.11 kadry modeli: `faketime '<data> 13:35'`, `DARK`, bez pogody.
+  Grupa „panel” w tabeli odświeżania nie patrzy na gitcloud-core, choć wygląd panelu zmienia się głównie w rdzeniu;
+  dopisać rdzeń (static, gate) do źródeł grupy w host/site-refresh. Na porcie 18932 od 30.11 wisi stary demo-panel
+  z innej sesji; noc 02.12 nagrywała na 18933.
+- Tarcza (/bezopasnost): od 22-24.11 jedna lista „Zdarzenia bezpieczeństwa” i ikony stanu; kadry tarcza-* starsze.
+  Przed nagraniem sprawdzić fake_sec.py (potwierdzenia twarzą, klucz Face ID); sekcję płatności ukryć.
+- Konsola ISP (public/img/demo): zrzuty z 05.11 w niebieskim motywie „Kolor”; zostają do ciemnego motywu platformy.
+- Pulpit (pulpit-gitcloud): film pulpit.mp4 nagrany ręcznie, przepisu w repo nie ma; od 24-26.11 okno „Hasła”, własne
+  okna plików i druku, pomarańczowy Claude, tło stołu, od 01.12 kolumna Claude z mózgiem, sercem i płucami.
+  Przenagrać dopiero z przepisem (profil demo pulpitu, wymyślone pliki).
+- Pilot: zrzuty poza PIN mają paletę sprzed 01.12 (różnica 1-3 jednostek jasności, niewidoczna); przy następnej
+  widocznej zmianie ekranów przenagrać wszystkie razem.
 
 ## Do pokazania
-- Panel: zakładka „Ćwiczenia” agentów (plan, wykres i tabela czasów odtwarzania) i tabela ćwiczeń w Infra: kadr na
-  stronę projektu Platforma danych (przepis `final.py … cwiczenia` jest, plan i dziennik prawdziwe bez usługi finansów;
-  sprawdzić OCR, czy nie ma nazw prywatnych usług).
-- Głowy: od 26.11 dolne zęby równym rzędem i język do podniebienia przy „n/l”; klipy emocji mają usta zamknięte,
-  więc zmiany nie widać. Pomysł: krótki klip mówiącej głowy (zbliżenie ust) na wymyślonej kwestii.
-- Linia „Agenci · robią” (widżet Claude na pulpicie, pilot): kadr dopiero z przepisem nagrania pulpitu;
-  ekran Status pilota nie wchodzi na stronę.
-- Jasny motyw: wpis „ten sam agent w dwóch motywach”: głowa jasna obok ciemnej; pilot w jasnym motywie ma teraz
-  schemat na jasnym papierze (render.py: sprawdzić, czy symulator przełącza ton).
-- Pilot: twarze Tony i Buzz w oknie rozmowy (3.227.2) zamiast starych; scenariusz-glos.txt pokazuje Tony; dodać kadr Buzza.
-- Nowy projekt w katalogu (decyzja właściciela #1312, 13.11): następny projekt z repozytoriów, którego jeszcze nie ma
-  na stronie; gałąź + zrzuty na danych przykładowych, PL/EN/RU. Kandydat: GitCloud OS (instalator, kreator kont).
-- Wyszukiwanie Ctrl+K po danych (decyzje, katalog) i okna Issue/PR GitHub w panelu: kadr na danych przykładowych.
-- Tabele rdzenia (szerokość kolumn myszą, numery stron, panel filtrów): przy nagraniu panelu tabela z filtrami.
-- Nić sprawy w ruchu: pętla kilku sekund (dane w tools/panel-demo/fake_dec.py, PLANS), screencast jak rolik.py.
-- GitCloud Mesh (fork MeshCore, LoRa, ekran OLED urządzenia przenośnego): kandydat na kartę projektu lub kadr;
-  zdjęcia ekranu tylko z danymi przykładowymi, bez lokalizacji.
-- Czat głów na pulpicie: kadr z trzema awatarami na danych przykładowych.
+- Mózg, serce i płuca (rdzeń: organ.js, lungs.js, heart.js): kadr lub krótka pętla organów na danych przykładowych
+  na stronę Panelu; stoisko `organ-shot` w rdzeniu może być przepisem.
+- Panel: zakładka „Ćwiczenia” agentów i tabela ćwiczeń w Infra: kadr na stronę Platforma danych (`final.py … cwiczenia`).
+- Głowy: od 26.11 dolne zęby i język przy „n/l”; klipy emocji mają usta zamknięte. Pomysł: klip mówiącej głowy.
+- Jasny motyw: wpis „ten sam agent w dwóch motywach”; pilot ma teraz motywy biały, szary, czarny, grafitowy
+  (render.py: sprawdzić, czy symulator przełącza motyw).
+- Pilot: twarze Tony i Buzz w oknie rozmowy (3.227.2); dodać kadr Buzza.
+- Nowy projekt w katalogu (#1312): kandydat GitCloud OS (instalator, kreator kont), PL/EN/RU.
+- Wyszukiwanie Ctrl+K, okna Issue/PR GitHub, tabele rdzenia z filtrami: kadry przy nagraniu panelu.
+- GitCloud Mesh: kadr ekranu OLED tylko z danymi przykładowymi, bez lokalizacji.
 
 ## Nie udało się / ograniczenia
 - Pilot: wiersz trybów ze sprawą w toku jeszcze nie występuje w scenariuszu.
+- Panel: widżet Claude bez nagrania (cyrylica w kadrze, wyżej).
 
-## SEO (Marek, obchód 22.11)
-- Title > 70 znaków: główna PL/EN/RU zostaje, to pozycjonowanie właściciela.
-  Tarcza (73 znaki w obchodzie) ma już 69; od 28.11 projekty z „GitCloud” w nazwie bez powtórzonego „| GitCloud”.
+## SEO (Marek, obchód 29.11)
+- Title > 70 znaków tylko na głównej PL/EN/RU (80/85/78): zostaje, to pozycjonowanie właściciela.
 
 ## Pomysły
-- Krótki film „noc w GitCloud”: co robią zadania nocne (kopie, przegląd kodu, łatki zależności, dokumentacja) na
-  danych przykładowych.
-- Strona Dyżurny admin: przykład grupowania błędów w logach (ślady, serie) jako schemat, bez prawdziwych logów.
+- Krótki film „noc w GitCloud”: zadania nocne (kopie, przegląd kodu, łatki, dokumentacja) na danych przykładowych.
+- Strona Dyżurny admin: grupowanie błędów w logach jako schemat, bez prawdziwych logów.

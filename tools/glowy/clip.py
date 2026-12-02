@@ -12,7 +12,9 @@ Dalej: wyjscie.py składa z klatek WebP, filmy i plakaty.
 отдаёт window.gcMood / gcEmo. Время подменено: requestAnimationFrame и performance.now идут шагами 1/FPS, поэтому
 моргания и мимика в клипе — с настоящей скоростью, как бы медленно ни рисовал SwiftShader.
   head-clips.py <who> <папка> [секунд]   → <папка>/<who>_NNN.png; сценарий эмоций — SCRIPT ниже."""
+import io
 import sys
+from PIL import Image, ImageStat
 from playwright.sync_api import sync_playwright
 
 FPS = 15
@@ -50,6 +52,13 @@ with sync_playwright() as p:
         pg.wait_for_timeout(30)
     for _ in range(60):
         pg.evaluate("window.__step(33)")                  # 2 с разгона: моргание, взгляд встают в обычный ход
+    # 02.12.2026: gcReady przychodzi przed teksturami, które dociągają się w czasie rzeczywistym (jasny Buzz: 10 pustych
+    # klatek na starcie) — czekamy, aż w kadrze pojawi się głowa
+    for _ in range(100):
+        if ImageStat.Stat(Image.open(io.BytesIO(pg.screenshot())).convert("L").resize((60, 60))).stddev[0] > 3:
+            break
+        pg.evaluate("window.__step(33)")
+        pg.wait_for_timeout(100)
     plan = list(SCRIPT[who])
     n = int(secs * FPS)
     for i in range(n):
