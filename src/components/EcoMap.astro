@@ -27,13 +27,21 @@ const trace = (x: number, y: number) => {
   const elbow = x - sx * Math.abs(dy); // od kolana skos 45° prosto w węzeł
   return `M${cx + sx * 58} ${cy} H${elbow} L${x - sx * 24} ${y - sy * 24}`;
 };
+// Podpis węzła z boku: dwie linie podzielone na „ · ” tak, żeby dłuższa była najkrótsza — boczne podpisy nie poszerzają mapy,
+// więc mogą mieć czytelny rozmiar (#2738).
+const lines = (s: string) => {
+  const w = s.split(' · ');
+  if (w.length < 2) return [s];
+  const cuts = w.slice(1).map((_, i) => [w.slice(0, i + 1).join(' · ') + ' ·', w.slice(i + 1).join(' · ')]);
+  return cuts.reduce((a, b) => (Math.max(...b.map((x) => x.length)) < Math.max(...a.map((x) => x.length)) ? b : a));
+};
 const ring = nodes.map((n, i) => {
   const m = nodes[(i + 1) % nodes.length];
   return `M${n.x} ${n.y} L${m.x} ${m.y}`;
 });
 ---
 <figure class="eco" aria-label={T.aria}>
-  <svg viewBox="-64 6 728 508" role="img" aria-labelledby="eco-t">
+  <svg viewBox="-84 -12 768 548" role="img" aria-labelledby="eco-t">
     <title id="eco-t">{T.title}</title>
     <defs>
       <radialGradient id="eco-core" cx="50%" cy="50%" r="50%">
@@ -70,15 +78,18 @@ const ring = nodes.map((n, i) => {
       <text x={cx} y={cy + 40} class="eco-core-t">CORE</text>
     </g>
     {nodes.map((n) => {
+      const side = n.side === 'r' || n.side === 'l';
       const tx = n.side === 'r' ? n.x + 44 : n.side === 'l' ? n.x - 44 : n.x;
-      const ty = n.side === 'top' ? n.y - 46 : n.side === 'bottom' ? n.y + 56 : n.y - 4;
+      const ty = n.side === 'top' ? n.y - 60 : n.side === 'bottom' ? n.y + 58 : n.y - 12;
       const anchorT = n.side === 'r' ? 'start' : n.side === 'l' ? 'end' : 'middle';
       return (
         <a href={n.href} class="eco-node">
           <polygon points={hex(n.x, n.y, 34)} class="eco-hex" />
           <text x={n.x} y={n.y + 5} class="eco-code">{n.code}</text>
           <text x={tx} y={ty} text-anchor={anchorT} class="eco-t">{n.t}</text>
-          <text x={tx} y={ty + 17} text-anchor={anchorT} class="eco-s">{n.s}</text>
+          <text x={tx} y={ty + 19} text-anchor={anchorT} class="eco-s">
+            {(side ? lines(n.s) : [n.s]).map((l, i) => <tspan x={tx} dy={i ? 18 : 0}>{l}</tspan>)}
+          </text>
         </a>
       );
     })}

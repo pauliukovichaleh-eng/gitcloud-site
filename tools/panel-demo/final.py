@@ -29,6 +29,8 @@ elif mode == "uczenia":   # 27.11.2026: Infra › Usługi › ćwiczenia „żyw
     SHOTS = [("infra-uczenia", "/infra", 1440, 1000, 0), ("infra-uczenia-tel", "/infra", 390, 844, 0)]
 elif mode == "cwiczenia":   # 27.11.2026: Agenci › zakładka «Ćwiczenia» (fake.py: prawdziwy plan i dziennik), jasny ton, cała zakładka
     SHOTS = [("agenci-cwiczenia", "/agenty", 1440, 1000, 0), ("agenci-cwiczenia-tel", "/agenty", 390, 844, 0)]
+elif mode == "okladka":   # 02.12.2026: okładka karty „Agenci AI” — blok «Wg agentów» bez nagłówka, w 2x, cały na środku kadru 16:9
+    SHOTS = [("agenci-okladka", "/agenty", 1440, 900, 0)]
 LIGHT = ("faceid", "uczenia", "cwiczenia")
 errs, cyr = [], {}
 with sync_playwright() as p:
@@ -58,6 +60,22 @@ with sync_playwright() as p:
               return {x, y: y + scrollY, width: Math.max(...r.map(a => a.right)) - x, height: Math.max(...r.map(a => a.bottom)) - y}; }""")
             cyr[name] = pg.evaluate(CYR, {"y": bb["y"] - pg.evaluate("scrollY"), "h": bb["height"], "w": w})
             pg.screenshot(path=f"{out}/{name}.png", clip={"x": max(bb["x"] - 12, 0), "y": bb["y"] - 12, "width": min(bb["width"] + 24, w), "height": bb["height"] + 24}, full_page=True)
+        elif mode == "okladka":
+            # Duża karta na komputerze pokazuje środek ok. 1.27:1, na tablecie do 3:1, więc blok (z całą legendą) ma ok. 62 %
+            # szerokości kadru; kadr bez ramki i zaokrąglonych rogów bloku, tło dookoła = kolor bloku z rogu zrzutu.
+            pg.wait_for_timeout(2500); pg.evaluate(TR, PL)
+            bb = pg.evaluate("""() => { const s = document.querySelector('section[data-key=day]'), r = s.getBoundingClientRect();
+              const h = s.firstElementChild.getBoundingClientRect();
+              return {x: r.left + 16, y: h.bottom + scrollY, width: r.width - 32, height: r.bottom - h.bottom - 16}; }""")
+            cyr[name] = pg.evaluate(CYR, {"y": bb["y"] - pg.evaluate("scrollY"), "h": bb["height"], "w": w})
+            src = f"{out}/{name}-blok.png"
+            pg.screenshot(path=src, clip=bb, full_page=True)
+            from PIL import Image
+            blok = Image.open(src).convert("RGB")
+            blok = blok.resize((800, round(blok.height * 800 / blok.width)), Image.LANCZOS)
+            kadr = Image.new("RGB", (1280, 720), blok.getpixel((2, 2)))
+            kadr.paste(blok, ((1280 - blok.width) // 2, (720 - blok.height) // 2))
+            kadr.save(f"{out}/{name}.png")
         elif mode == "uczenia":
             pg.click('[data-pane-btn="c"]'); pg.wait_for_timeout(600)
             el = pg.locator('[data-mon="drill"]').first
