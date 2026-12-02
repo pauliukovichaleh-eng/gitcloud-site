@@ -23,6 +23,7 @@ salda i nocny przegląd kodu. Zrzuty: `python final.py http://my.gitcloud.pl:189
 Karty decyzji (pulpit Claude na stronie głównej panelu): `fake_dec.py` daje wymyślone pytania agentów do właściciela
 z wariantami, dziennik decyzji z wynikami, dwie sesje Claude i limity. Zrzuty samego widżetu:
 `python final.py http://my.gitcloud.pl:18932 <katalog> decyzje` (komputer, komputer z rozwiniętymi szczegółami i dziennikiem, telefon).
+`JASNY=1` przed `python final.py` robi zrzut dowolnego trybu w jasnym tonie (do postów).
 
 Okładka karty „Panel operacyjny” (16:9): wycinek 1280×720 ze zrzutu `/ai-router` w 2x (`DSF=2 python final.py … modele`),
 od punktu (190, 192): saldo poniżej etykiety kategorii karty także na telefonie (karta 2:1 ucina górę). WebP (jakość 82) do `public/img/projekty/panel-okladka.webp`.
@@ -64,3 +65,7 @@ przebiegu 20.11 (bez prywatnej usługi finansów). Zrzut rozwiniętej sekcji w j
 27.11.2026: zakładka «Ćwiczenia» agentów (`/agenty`, klucz `e`): `fake.py` podaje prawdziwy plan i dziennik ćwiczeń serwera Sally
 bez usługi finansów. Zrzuty: `python final.py http://my.gitcloud.pl:18932 <katalog> cwiczenia` (jasny ton; do posta — wersja telefonu,
 na komputerze siatka dwóch kolumn zostawia lukę).
+
+02.12.2026: «Automatyzacja» (`/automatyzacja`): `fake.py` daje 14 wymyślonych zadań systemd (bez finansów i domu), jeden chwilowy
+błąd (kod 75) i 10 timerów hosta. Zrzut całej strony w jasnym tonie (post LinkedIn o systemd i LISTEN/NOTIFY):
+`python final.py http://my.gitcloud.pl:18932 <katalog> harmonogram`.

@@ -5,6 +5,7 @@ import json
 # Zamiany napisów (regex → tekst), kolejno; najpierw dłuższe. Role agentów jak na stronie: Sally korespondencja i terminy,
 # Tony dyżur infrastruktury, Buzz modernizacja i pomysły.
 PL = [
+    ["^готовит карточек", "przygotowuje kart"], ["^реакция$", "reakcja"], ["^обычно отвечаешь$", "zwykle odpowiadasz"],
     ["^снято ", "zdjęte "], ["пойманные щитом", "złapane przez tarczę"], ["^Банов всего$", "Blokad łącznie"], ["^Файрвол Proxmox$", "Zapora Proxmox"],
     ["Техник дома: сервер, машины, сеть, копии, код, задания Клоду\\. ИИ на домашнем сервере, это не скрывает\\.",
      "Dyżurny infrastruktury: serwer, maszyny wirtualne, sieć, kopie zapasowe, alarmy. AI na własnym serwerze, nie ukrywa tego."],
@@ -22,6 +23,7 @@ PL = [
     ["пн (\\d)", "pn $1"], ["вт (\\d)", "wt $1"], ["ср (\\d)", "śr $1"], ["чт (\\d)", "czw $1"], ["пт (\\d)", "pt $1"], ["сб (\\d)", "sob $1"], ["вс (\\d)", "nd $1"],
     ["^Кто тратит", "Kto zużywa"], ["Свой ответ", "Własna odpowiedź"],  # 25.11: nowe napisy rdzenia
     ["Охрана Claude", "Strażnik Claude"],  # 27.11: karta strażnika (DEMO_GUARD)
+    ["^Zadania CT 107 107$", "Zadania serwera (systemd)"],  # 02.12: «Automatyzacja» (final.py harmonogram); w panelu tytuł się dubluje
 ]
 # Funkcje JS (tekst do page.evaluate albo do skryptu startowego).
 TR = """(pl) => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;

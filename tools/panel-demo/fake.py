@@ -1,6 +1,7 @@
 """Выдуманные данные для демо-панели (06.11.2026): журнал дел агентов на польском, без реальных систем и людей."""
 import random
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 R = random.Random(437)
 NOW = datetime.now(timezone.utc)
@@ -52,8 +53,57 @@ def _since(h):
     return [a for a in ACTIONS if a["at"] > NOW - timedelta(hours=h)]
 
 
+# 02.12.2026: «Automatyzacja» (zadania systemd z jednego pliku TOML, timery hosta) — wymyślone zadania bez prywatnych (finanse, dom)
+JOBS = [  # (id, tytuł, kategoria, timing, czas s, kody z 7 dni od najnowszego)
+    ("backup_postgres", "Kopia bazy PostgreSQL", "kopie", {"hours": [0], "minutes": [5]}, 94, [0] * 7),
+    ("restore_check", "Test odtworzenia kopii", "kopie", {"hours": [3], "minutes": [30]}, 212, [0] * 7),
+    ("drive_backup", "Kopia plików na dysk zewnętrzny", "kopie", {"hours": [1], "minutes": [20]}, 123, [0] * 7),
+    ("retention", "Sprzątanie starych danych", "dane", {"hours": [3], "minutes": [45]}, 38, [0] * 7),
+    ("docs_enrich", "Opis nowych dokumentów", "dane", {"hours": [2], "minutes": [30]}, 61, [0] * 7),
+    ("collect_host", "Metryki hosta do bazy", "infra", {"minutes": [0, 15, 30, 45]}, 4, [0] * 672),
+    ("docker_updates", "Aktualizacje kontenerów", "infra", {"hours": [5], "minutes": [15]}, 47, [0] * 7),
+    ("tls_check", "Ważność certyfikatów TLS", "infra", {"hours": [7], "minutes": [0]}, 3, [0] * 7),
+    ("shield_av", "Skan antywirusowy załączników", "infra", {"minutes": [0, 30]}, 9, [0] * 336),
+    ("mail_sync", "Synchronizacja poczty", "lacznosc", {"minutes": [0, 10, 20, 30, 40, 50]}, 7, [0] * 600 + [75] + [0] * 407),
+    ("mail_route", "Sortowanie poczty", "lacznosc", {"minutes": [0, 30]}, 5, [0] * 336),
+    ("calendar_sync", "Synchronizacja kalendarza", "lacznosc", {"minutes": [5, 35]}, 3, [0] * 336),
+    ("code_review", "Nocny przegląd kodu", "agenci", {"hours": [4], "minutes": [0]}, 486, [0] * 7),
+    ("news", "Przegląd wiadomości branżowych", "agenci", {"hours": [6], "minutes": [10]}, 74, [0] * 7),
+]
+TIMERS = [  # (jednostka, uruchamia, zakres, za ile min następne, ile min temu poprzednie)
+    ("decide-writer.timer", "decide-writer.service", "user", 3, 2), ("client-reply.timer", "client-reply.service", "user", 4, 1),
+    ("tony-watch.timer", "tony-watch.service", "user", 6, 4), ("heavy-guard.timer", "heavy-guard.service", "user", 1, 1),
+    ("workshop@agents.timer", "workshop@agents.service", "user", 14, 6), ("gc-sync-check.timer", "gc-sync-check.service", "user", 37, 23),
+    ("memory-commit.timer", "memory-commit.service", "user", 52, 8), ("kb-eval.timer", "kb-eval.service", "user", 820, 620),
+    ("night-service.timer", "night-service.service", "user", 900, 540), ("offsite-backup.timer", "offsite-backup.service", "system", 1010, 430),
+]
+
+
+LOC = NOW.astimezone(ZoneInfo("Europe/Warsaw"))   # harmonogram w czasie lokalnym serwera
+
+
+def _jobs(s, params):
+    if s.startswith("select e.event_id"):
+        out = []
+        for jid, title, cat, timing, el, codes in JOBS:
+            last = (NOW - timedelta(minutes=R.randrange(2, 9))) if "minutes" in timing and "hours" not in timing else \
+                LOC.replace(hour=timing["hours"][0], minute=timing["minutes"][0], second=0) - timedelta(days=0 if LOC.hour > timing["hours"][0] else 1)
+            out.append({"event_id": jid, "title": title, "category": cat, "enabled": True, "timing": timing, "notes": "",
+                        "started_at": last, "elapsed_s": el * R.uniform(.85, 1.15), "code": codes[0], "description": "",
+                        "n7": len(codes), "err7": sum(c not in (0, 75) for c in codes), "tmp7": codes.count(75)})
+        return out
+    if s.startswith("select r.event_id"):
+        return [{"event_id": "mail_sync", "title_ru": "Synchronizacja poczty", "started_at": NOW - timedelta(days=2, hours=5, minutes=17),
+                 "elapsed_s": 30.0, "code": 75, "description": "Chwilowy błąd serwera poczty (503), ponowione za 10 min"}]
+    if s.startswith("select max(synced_at)"):
+        return [{"t": NOW - timedelta(minutes=3)}]
+    return []
+
+
 def rows(sql, params=None):
     s = " ".join(sql.split()).lower()
+    if "from automation_events" in s or "from automation_job_runs" in s:
+        return _jobs(s, params)
     if "from agent_actions" not in s:
         return None
     if s.startswith("select a.agent, a.kind, a.ok"):
@@ -84,6 +134,9 @@ def patch():
     from gitcloud_ai import sources
     sources.netdata_active = lambda *a, **k: []
     sources.netdata_log = lambda *a, **k: []
+    ts = NOW.timestamp()
+    sources.timers = lambda: [{"scope": sc, "unit": u, "activates": a, "next": ts + n * 60, "last": ts - l * 60, "failed": False}
+                              for u, a, sc, n, l in sorted(TIMERS, key=lambda t: t[3])]
     from gitcloud_ai import app
     app.now_important = lambda *a, **k: {"show": False, "items": []}
     app.personal_line = lambda *a, **k: [{"lvl": "ok", "text": "✓ Всё спокойно", "href": "/", "kind": ""}]
