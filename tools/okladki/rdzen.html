@@ -1,4 +1,4 @@
-<!doctype html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="schemat.css">
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="schemat.css"><link rel="stylesheet" href="tel.css">
 <!-- Okładka projektu „Rdzeń GitCloud” (13.11.2026, karta #1230): rdzeń na dole, nad nim systemy, które z niego korzystają,
      na dole co rdzeń daje. Bez zrzutów i danych. Lewy górny róg pusty: tam na karcie jest etykieta kategorii.
      Render: zrzut 1280x720 (Playwright + google-chrome) → public/img/projekty/rdzen-okladka.webp (q86) -->
@@ -11,7 +11,13 @@
 .core{position:absolute;left:40px;right:40px;top:216px;height:120px;border-radius:14px;background:linear-gradient(90deg,rgba(95,184,194,.24),rgba(184,139,208,.24));display:flex;align-items:center;justify-content:center;font:600 44px JBM,monospace;letter-spacing:.06em}
 .acc{position:absolute;left:40px;right:40px;bottom:46px;display:flex;justify-content:space-between;font:500 27px JBM,monospace;color:#7d8ba3}
 .acc b{color:#b88bd0;font-weight:600}
-</style></head><body><div class="bg">
+
+@media (max-width:600px){
+ .p>.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .g .m:last-child{grid-column:1/-1;align-items:center}
+ .p>.wire:first-of-type{display:block;align-self:center;width:4px!important;height:24px!important}
+ .p .acc{font-size:18px}
+}</style></head><body><div class="bg">
 <div class="ph">jeden kod · wiele systemów</div>
 <div class="p">
  <div class="g">

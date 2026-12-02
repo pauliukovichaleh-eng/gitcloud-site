@@ -1,4 +1,4 @@
-<!doctype html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="schemat.css">
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="schemat.css"><link rel="stylesheet" href="tel.css">
 <!-- Okładka projektu „Platforma operacyjna działu IT” (13.11.2026, karta #1224): schemat narysowany od zera, BEZ zrzutów
      systemu pracodawcy, nazw, ludzi i danych. Rdzeń GitCloud w środku, wokół działy panelu, na dole zasady dostępu.
      Lewy górny róg pusty: tam na karcie jest etykieta kategorii.
@@ -11,6 +11,11 @@
 .wire{position:absolute;top:244px;height:38px;width:4px;background:linear-gradient(#5fb8c2,#b88bd0)}
 .acc{position:absolute;left:40px;right:40px;bottom:36px;display:flex;justify-content:space-between;font:500 26px JBM,monospace;color:#7d8ba3}
 .acc b{color:#5fb8c2;font-weight:600}
+@media (max-width:600px){
+ .p>.g{display:grid;grid-template-columns:1fr;gap:8px}
+ .p>.wire:first-of-type{display:block;align-self:center;width:4px!important;height:24px!important}
+ .p .acc{font-size:18px}
+}
 </style></head><body><div class="bg">
 <div class="ph">dział IT · platforma operacyjna</div>
 <div class="p">

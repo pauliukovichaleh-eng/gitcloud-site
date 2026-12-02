@@ -1,4 +1,4 @@
-<!doctype html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="schemat.css">
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="schemat.css"><link rel="stylesheet" href="tel.css">
 <!-- Galeria „Rdzeń GitCloud” (18.11.2026, karta #1648): jeden plik tokenów -> formaty -> systemy; bramki CI z zapadką.
      Nazwy bramek z tools/ rdzenia (palette_ratchet, anim/motion_check, dead_css, layers_check, contract_check, perf_check). -->
 <style>.bg{background:radial-gradient(900px 560px at 50% 0%,#10303a 0,#030408 72%)}
@@ -11,7 +11,11 @@
 .gate h3{margin:0 0 4px;font:600 18px JBM,monospace;letter-spacing:.14em;text-transform:uppercase;color:#7d8ba3}
 .gate .m{flex:1;align-items:center;gap:12px;padding:0 16px;font-size:20px}
 .acc{bottom:40px;right:380px;font-size:22px;flex-direction:column;gap:12px}
-.acc b{color:#b88bd0}</style></head><body><div class="bg">
+.acc b{color:#b88bd0}
+@media (max-width:600px){
+ .p>.acc{order:1}
+ .p .src{flex-direction:column;gap:6px}
+}</style></head><body><div class="bg">
 <div class="ph">jeden plik tokenów · bramki CI</div>
 <div class="p">
  <div class="core src">tokeny<small>kolory · odstępy · ruch</small></div>

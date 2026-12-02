@@ -19,9 +19,18 @@ GALERIA = {
     "mesh": [("mesh-pin", "mesh-pin"), ("mesh-fork", "mesh-fork")],
     "pracodawca": [("pracodawca-dostep", "pracodawca-dostep"), ("pracodawca-przeglad", "pracodawca-przeglad")],
 }
+# Schematy narysowane ciemnym panelem mają wersję pionową dla telefonów (pole "tel" w galerii): ta sama strona w oknie
+# TEL px (układ z @media w tel.css), zrzut 2x → <nazwa>-tel.webp. platforma = tylko pion (okładka komputerowa jest webp).
+TEL = {
+    "mesh": [("mesh", "mesh-okladka"), *GALERIA["mesh"]],
+    "rdzen": [("rdzen", "rdzen-okladka"), *GALERIA["rdzen"]],
+    "pracodawca": [("pracodawca", "pracodawca-okladka"), *GALERIA["pracodawca"]],
+    "platforma": [("platforma", "platforma-okladka")],
+}
+TEL_W = {"platforma": 450}  # własny układ 450x562; reszta (tel.css) 400
 only = set(sys.argv[1:])
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
+    b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--password-store=basic"])
     pg = b.new_page(viewport={"width": 1280, "height": 720})
     for key, pages in {**NAMES, **GALERIA}.items():
         if only and key not in only: continue
@@ -33,4 +42,14 @@ with sync_playwright() as p:
                 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(big), "-vf", "scale=640:360", "-q:v", "4",
                                 str(OUT / f"{dst}-karta.jpg")], check=True)
             print(dst)
+    # niskie okno: pełny zrzut ma wysokość treści, a nie okna
+    pg = b.new_page(device_scale_factor=2)
+    for key, pages in TEL.items():
+        if only and key not in only: continue
+        pg.set_viewport_size({"width": TEL_W.get(key, 400), "height": 300})
+        for src, dst in pages:
+            pg.goto((HERE / f"{src}.html").as_uri()); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "png_pipe", "-i", "-", "-c:v", "libwebp",
+                            "-quality", "86", str(OUT / f"{dst}-tel.webp")], input=pg.screenshot(full_page=True), check=True)
+            print(f"{dst}-tel")
     b.close()
