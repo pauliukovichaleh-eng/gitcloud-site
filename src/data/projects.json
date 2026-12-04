@@ -30,26 +30,32 @@
       "gallery": [
         {
           "src": "/img/demo/dashboard.webp",
+          "tel": "/img/demo/dashboard-tel.webp",
           "alt": "Pulpit: alerty i powiadomienia zespołu"
         },
         {
           "src": "/img/demo/siec.webp",
+          "tel": "/img/demo/siec-tel.webp",
           "alt": "Urządzenia sieciowe: porty, status i kopie konfiguracji"
         },
         {
           "src": "/img/demo/ruch-asn.webp",
+          "tel": "/img/demo/ruch-asn-tel.webp",
           "alt": "Ruch według operatorów (ASN) i sesje BGP"
         },
         {
           "src": "/img/demo/ai-advisor.webp",
+          "tel": "/img/demo/ai-advisor-tel.webp",
           "alt": "AI Advisor: propozycje modernizacji z uzasadnieniem"
         },
         {
           "src": "/img/demo/ai-router.webp",
+          "tel": "/img/demo/ai-router-tel.webp",
           "alt": "Router AI: wywołania i koszt modeli"
         },
         {
           "src": "/img/demo/proxmox-all.webp",
+          "tel": "/img/demo/proxmox-all-tel.webp",
           "alt": "Infrastruktura: maszyny wirtualne i kontenery"
         }
       ],
@@ -636,14 +642,17 @@
         },
         {
           "src": "/img/projekty/pulpit-pliki.webp",
+          "tel": "/img/projekty/pulpit-pliki-tel.webp",
           "alt": "Cały pulpit: pasek u góry, menu po lewej, panel agentów, okno Plików w ramce GitCloud, konsola i kolumna widżetów na tle miasta"
         },
         {
           "src": "/img/projekty/pulpit-media.webp",
+          "tel": "/img/projekty/pulpit-media-tel.webp",
           "alt": "GitCloud Media: film w ramce GitCloud z kodekiem i dekodowaniem sprzętowym w nagłówku"
         },
         {
           "src": "/img/projekty/pulpit-szukaj.webp",
+          "tel": "/img/projekty/pulpit-szukaj-tel.webp",
           "alt": "Szybkie wyszukiwanie z paska: sekcje panelu, polecenia, karty konsoli, aplikacje i pliki w jednym oknie"
         }
       ],

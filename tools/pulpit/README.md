@@ -9,6 +9,7 @@ kart i własny tmux, pliki i zdjęcia są wymyślone.
     tools/pulpit/sesja.sh start                     # demo-panel :18932, sway headless 1920×1080, zmienne w <katalog>/env
     python3 tools/pulpit/scenariusz.py KAT --kroki  # strojenie: zrzut PNG po każdym kroku
     python3 tools/pulpit/scenariusz.py KAT          # film → public/img/projekty/pulpit.mp4 i pulpit-wideo.jpg
+    python3 tools/pulpit/tel.py ZRZUTY              # kadry na telefon (po nagraniu z ZRZUTY=…)
     tools/pulpit/sesja.sh stop
 
 `przygotuj.sh` kopiuje pulpit bez tokenów, profili przeglądarki i kopii zapasowych, przestawia pasek i okno strony na

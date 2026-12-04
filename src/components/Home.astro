@@ -21,11 +21,12 @@ const categories = T.mod.categories as Record<string, string>;
 const count = (c: string) => projects.filter((p) => p.category === c).length;
 const pj = (slug: string) => (has(slug) ? `#${anchor(slug)}` : '');
 // Interfejsy: prawdziwe ekrany na danych przykładowych (klucz, plik, szerokość, wysokość, projekt, adres w pasku, pikselowy).
-const uiShots: [string, string, number, number, string, string, boolean][] = [
-  ['modele', '/img/projekty/panel-modele.webp', 1440, 985, 'panel-operacyjny', 'my.gitcloud · modele', false],
-  ['pulpit', '/img/projekty/pulpit-okladka.webp', 1280, 720, 'pulpit-gitcloud', 'pulpit gitcloud', false],
+// ostatnie pole: pionowa wersja zrzutu dla telefonów (jak "tel" w galeriach); pilot czytelny bez niej
+const uiShots: [string, string, number, number, string, string, boolean, string?][] = [
+  ['modele', '/img/projekty/panel-modele.webp', 1440, 985, 'panel-operacyjny', 'my.gitcloud · modele', false, '/img/projekty/panel-modele-tel.webp'],
+  ['pulpit', '/img/projekty/pulpit-okladka.webp', 1280, 720, 'pulpit-gitcloud', 'pulpit gitcloud', false, '/img/projekty/pulpit-pliki-tel.webp'],
   ['pilot', '/img/projekty/pilot-kafelki.png', 1280, 680, 'pilot-esp32', 'pilot esp32 · 320×170', true],
-  ['isp', '/img/demo/dashboard.webp', 2000, 1250, 'platforma-isp', 'demo.gitcloud · dashboard', false],
+  ['isp', '/img/demo/dashboard.webp', 2000, 1250, 'platforma-isp', 'demo.gitcloud · dashboard', false, '/img/demo/dashboard-tel.webp'],
 ];
 const agentMeta = [['Sally', 'sally', 'm'], ['Tony', 'tony', 'b'], ['Buzz', 'buzz', 'g']];
 const jsonld = {
@@ -99,9 +100,9 @@ const jsonld = {
           ))}
         </div>
         <div class="console-view">
-          {uiShots.map(([k, src, w, h, , , px], i) => (
+          {uiShots.map(([k, src, w, h, , , px, tel], i) => (
             <figure class={`shot${i === 0 ? ' is-on' : ''}`} data-shot={k} role="tabpanel">
-              <a class="shot-img" href={src} target="_blank" rel="noopener" aria-label={`${T.console.open}: ${T.console.shots[k][0]}`}><img class={px ? 'px' : undefined} src={src} alt={`${T.console.alt}: ${T.console.shots[k][0]} (${T.console.altDemo})`} width={w} height={h} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" /></a>
+              <a class="shot-img" href={src} target="_blank" rel="noopener" aria-label={`${T.console.open}: ${T.console.shots[k][0]}`}><picture>{tel && <source media="(max-width: 600px)" srcset={tel} />}<img class={px ? 'px' : undefined} src={src} alt={`${T.console.alt}: ${T.console.shots[k][0]} (${T.console.altDemo})`} width={w} height={h} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" /></picture></a>
             </figure>
           ))}
         </div>

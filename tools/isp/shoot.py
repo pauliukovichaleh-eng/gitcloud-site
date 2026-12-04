@@ -1,13 +1,17 @@
 """Zrzuty konsoli ISP z https://demo.gitcloud.pl (tylko ze stacji) w motywie „Kolor”, szare tła przemalowane na granat.
   python shoot.py dashboard=/,siec=/siec/wszystkie,ruch-asn=/siec/ruch-asn,ai-advisor=/ai-advisor,ai-router=/ai-router,proxmox-all=/proxmox <katalog>
 Ukrywa przełącznik motywu, dzwonek, użytkownika i stopkę. „Historia alertów” nie brać (nazwisko klientki).
-PNG → WebP (jakość 82) do public/img/demo/; punkty hotXY w src/components/Home.astro muszą trafiać w kadr."""
+PNG → WebP (jakość 82) do public/img/demo/.
+Z trzecim argumentem `tel`: widok telefonu (390×780, 2x) do pól "tel" galerii → public/img/demo/<nazwa>-tel.webp."""
 import sys, asyncio
 from playwright.async_api import async_playwright
 OUT=sys.argv[2].rstrip('/')+'/'   # katalog na PNG
 PAGES=[x.split('=',1) for x in sys.argv[1].split(',')]   # name=path
+TEL=sys.argv[3:]==['tel']
 HIDE=""".theme-toggle,.gc-notif-bell-wrap,.auth-user-chip,.auth-logout-link,.card-storm,.card-breath,.gc-notif-row[data-id="1"],.gc-notif-row-btn{display:none!important}
 footer,.powered-by,[class*=powered]{display:none!important}"""
+# telefon: w powiadomieniach przycisk pod tekstem (obok niego tytuł łamie się po jednym słowie)
+HIDE_TEL=""".gc-notif-row{flex-direction:column!important;align-items:flex-start!important}"""
 TINT="""(() => {
   const nav = (v, k) => { // szary → granat motywu Kolor
     const m = v.match(/rgba?\\(([\\d.]+), ([\\d.]+), ([\\d.]+)(?:, ([\\d.]+))?\\)/); if (!m) return null;
@@ -26,13 +30,14 @@ TINT="""(() => {
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        ctx = await b.new_context(viewport={'width':1440,'height':900}, device_scale_factor=2, ignore_https_errors=True)
+        size = {'width':390,'height':780} if TEL else {'width':1440,'height':900}
+        ctx = await b.new_context(viewport=size, device_scale_factor=2, ignore_https_errors=True, is_mobile=TEL, has_touch=TEL)
         pg = await ctx.new_page()
         for name, path in PAGES:
             try:
                 await pg.goto('https://demo.gitcloud.pl'+path, wait_until='networkidle', timeout=60000)
                 await pg.evaluate("document.documentElement.setAttribute('data-theme','color')")
-                await pg.add_style_tag(content=HIDE)
+                await pg.add_style_tag(content=HIDE + (HIDE_TEL if TEL else ''))
                 await pg.wait_for_timeout(2500)
                 await pg.evaluate(TINT)
                 await pg.wait_for_timeout(400)
