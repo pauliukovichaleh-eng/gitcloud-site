@@ -1,11 +1,14 @@
 # Plan prowadzenia strony (aktualizowany co noc)
 
-Ostatnia noc: 2026-12-02 (dziennik: 3 wpisy; głowy: Tony i Buzz (brwi z włosków) przenagrani, ciemny i jasny, wszystkie
-trzy klipy na grafitowym tle strony #111315, filmy głów; pilot: grafitowa paleta, nowy zrzut PIN i film pilot.mp4,
-pozostałe zrzuty pilota prawie bez zmian, stare; panel: widżet Claude zmieniony, bez nagrania, niżej; clip.py czeka na
-pierwszą niepustą klatkę)
+Ostatnia noc: 2026-12-05 (dziennik: 3 wpisy; głowy: oczy Buzza, policzek Tony'ego i skroń Sally przenagrane, ciemny
+i jasny ton, filmy głów; panel: zmiany widoczne (wątroba, tarcza odporności, Ustawienia), bez nagrania, niżej;
+Panel operacyjny: opis z pięcioma organami PL/EN/RU)
 
 ## Nieaktualne
+- Panel, strona główna (od 02-04.12): tarcza „Odporność” pierwszym widżetem, pod płucami wątroba i tarcza, alarmy
+  awarii tylko w zakładce „Alarmy”, kalendarz „Teraz” w swojej zakładce; Infra: przyciski kopii, usług (biała lista),
+  sieci i Proxmox („Kopia”, „Stop”); Ustawienia jedną stroną. Nagrać razem z widżetem Claude, gdy kadr będzie bez
+  cyrylicy (niżej); fake-dane wątroby i tarczy sprawdzić w fake_dec.py / fake_sec.py.
 - Panel, widżet Claude (panel-decyzje*, panel.mp4): od 28.11-01.12 mózg rycina zamiast świecącej kuli, karty stronami,
   „reakcja / mediana” po prawej, sekcja płatów mózgu z liczbą zdarzeń, pod nim serce i płuca. Nagranie 02.12 (`final.py … decyzje`)
   ma cyrylicę: „готовит карточек”, „реакция”, „обычно отвечаешь”, „к сбросу ~N%”, „доли мозга”, „событий за сутки”,
@@ -26,7 +29,7 @@ pierwszą niepustą klatkę)
   widocznej zmianie ekranów przenagrać wszystkie razem.
 
 ## Do pokazania
-- Mózg, serce i płuca (rdzeń: organ.js, lungs.js, heart.js): kadr lub krótka pętla organów na danych przykładowych
+- Mózg, serce, płuca, wątroba i tarcza (rdzeń: organ.js, lungs.js, heart.js, liver.js, shield.js): kadr lub krótka pętla organów na danych przykładowych
   na stronę Panelu; stoisko `organ-shot` w rdzeniu może być przepisem.
 - Panel: zakładka „Ćwiczenia” agentów i tabela ćwiczeń w Infra: kadr na stronę Platforma danych (`final.py … cwiczenia`).
 - Głowy: od 26.11 dolne zęby i język przy „n/l”; klipy emocji mają usta zamknięte. Pomysł: klip mówiącej głowy.
