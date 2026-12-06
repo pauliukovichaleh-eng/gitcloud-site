@@ -25,6 +25,8 @@ elif mode == "tarcza":
     SHOTS = TARCZA
 elif mode == "faceid":   # 27.11.2026: karta strażnika (panel z DEMO_GUARD=1), jasny motyw, szczegóły rozwinięte
     SHOTS = [("decyzje-faceid", "/", 1440, 1000, 0), ("decyzje-faceid-tel", "/", 390, 844, 0)]
+elif mode == "tony":   # 06.12.2026: karta Tony na telefonie (post LinkedIn o nocnych ćwiczeniach), ton przez JASNY=1
+    SHOTS = [("panel-tony-tel", "/agenty/tony", 390, 844, 844)]
 elif mode == "uczenia":   # 27.11.2026: Infra › Usługi › ćwiczenia „żywe awarie” (fake.py), jasny ton, sekcja rozwinięta
     SHOTS = [("infra-uczenia", "/infra", 1440, 1000, 0), ("infra-uczenia-tel", "/infra", 390, 844, 0)]
 elif mode == "cwiczenia":   # 27.11.2026: Agenci › zakładka «Ćwiczenia» (fake.py: prawdziwy plan i dziennik), jasny ton, cała zakładka

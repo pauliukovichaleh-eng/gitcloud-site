@@ -23,6 +23,12 @@ PL = [
     ["пн (\\d)", "pn $1"], ["вт (\\d)", "wt $1"], ["ср (\\d)", "śr $1"], ["чт (\\d)", "czw $1"], ["пт (\\d)", "pt $1"], ["сб (\\d)", "sob $1"], ["вс (\\d)", "nd $1"],
     ["^Кто тратит", "Kto zużywa"], ["Свой ответ", "Własna odpowiedź"],  # 25.11: nowe napisy rdzenia
     ["Охрана Claude", "Strażnik Claude"],  # 27.11: karta strażnika (DEMO_GUARD)
+    # 06.12.2026: nowe napisy planu ćwiczeń (etap 5 z celem 20 min, etap «Печень» — sprzątanie cache), jeszcze bez pl.json panelu
+    ["новых за 7 дней", "nowych w 7 dni"], ["^учебная ВМ (\\d+), ночью$", "testowa maszyna wirtualna $1, nocą"],
+    ["^Ломаем учебную ВМ по одному.*", "Psujemy testową maszynę po jednym: pełny dysk, zniknięty DNS, zerwana sieć, zepsuty ssh, za każdym razem losowo z 3 wariantów. Tony nie wie co, sam zauważa alarm i naprawia po objawach w 20 min."],
+    ["^Печень$", "Sprzątanie"], ["^боевой сервер, после окна 02–05$", "serwer produkcyjny, po oknie 02–05"],
+    ["^Уборка кэша падает.*", "Sprzątanie cache pada: monitoring ma to pokazać w 6 min, a Tony sam zauważyć i podnieść usługę w 20 min."],
+    ["^Уборка упала$", "Sprzątanie padło"], ["^Тони поднял$", "Tony podniósł"],
 ]
 # Funkcje JS (tekst do page.evaluate albo do skryptu startowego).
 TR = """(pl) => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
