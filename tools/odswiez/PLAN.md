@@ -1,8 +1,8 @@
 # Plan prowadzenia strony (aktualizowany co noc)
 
-Ostatnia noc: 2026-12-05 (dziennik: 3 wpisy; głowy: oczy Buzza, policzek Tony'ego i skroń Sally przenagrane, ciemny
-i jasny ton, filmy głów; panel: zmiany widoczne (wątroba, tarcza odporności, Ustawienia), bez nagrania, niżej;
-Panel operacyjny: opis z pięcioma organami PL/EN/RU)
+Ostatnia noc: 2026-12-06 (dziennik: 2 wpisy techniczne, serwer MCP tylko do odczytu i Tony szukający przyczyny;
+Panel operacyjny: zdanie o serwerze MCP PL/EN/RU; grupa „panel” bez nagrania: zmiany 05.12 (kalendarz, licznik
+trójkątów na ikonie menu, nazwa gościa) nie występują w kadrach strony)
 
 ## Nieaktualne
 - Panel, strona główna (od 02-04.12): tarcza „Odporność” pierwszym widżetem, pod płucami wątroba i tarcza, alarmy
@@ -37,6 +37,8 @@ Panel operacyjny: opis z pięcioma organami PL/EN/RU)
   (render.py: sprawdzić, czy symulator przełącza motyw).
 - Pilot: twarze Tony i Buzz w oknie rozmowy (3.227.2); dodać kadr Buzza.
 - Nowy projekt w katalogu (#1312): kandydat GitCloud OS (instalator, kreator kont), PL/EN/RU.
+- Panel: licznik trójkątów „Teraz ważne” na ikonie menu (od 05.12): pokazać przy nagraniu panelu, jeśli fake-dane
+  mają sprawę z trójkątem.
 - Wyszukiwanie Ctrl+K, okna Issue/PR GitHub, tabele rdzenia z filtrami: kadry przy nagraniu panelu.
 - GitCloud Mesh: kadr ekranu OLED tylko z danymi przykładowymi, bez lokalizacji.
 
@@ -44,7 +46,7 @@ Panel operacyjny: opis z pięcioma organami PL/EN/RU)
 - Pilot: wiersz trybów ze sprawą w toku jeszcze nie występuje w scenariuszu.
 - Panel: widżet Claude bez nagrania (cyrylica w kadrze, wyżej).
 
-## SEO (Marek, obchód 29.11)
+## SEO (Marek, obchód 29.11, nowego obchodu brak)
 - Title > 70 znaków tylko na głównej PL/EN/RU (80/85/78): zostaje, to pozycjonowanie właściciela.
 
 ## Pomysły
