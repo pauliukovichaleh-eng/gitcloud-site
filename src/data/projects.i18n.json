@@ -47,6 +47,7 @@
       "gallery_note": "Diagrams drawn from the firmware repository and base documentation; no keys, addresses or node identifiers."
     },
     "agenci-ai": {
+      "fakt": {"tytul": "Virtual machine failure: Tony notices and fixes it alone", "po": {"n": "10/10", "opis": "failures detected and fixed without being called, each in 8 to 10 min"}, "okres": "Night drills on a test machine: network, DNS, full disk, SSH config. 27 November to 4 December 2026; one run where the failure did not hold is not counted."},
       "title": "AI agent team for operational work",
       "lead": "Three agents with roles split as in a company: correspondence and deadlines, infrastructure on duty, modernization. They speak with a voice and have 3D faces. Tasks are carried out by Claude.",
       "status": "Runs daily, also at night",
@@ -98,6 +99,7 @@
       "gallery_alt": ["A scene frame from the server GPU with the clock in the app layout (date in Russian, as on the projector)", "The same scene at another loop phase: an aurora in the agents' colours", "Seamless loop: the end flows into the start without a jump"]
     },
     "platforma-danych": {
+      "fakt": {"tytul": "Services that come back on their own after a crash", "przed": {"n": "6/9", "opis": "at the first drill"}, "po": {"n": "12/12", "opis": "in 4 to 30 s, three drills in a row"}, "okres": "Drill: the service process is killed without warning. 20 November to 6 December 2026; three services lacked an automatic restart, the list grew from 9 to 12."},
       "title": "Data platform and nightly automation pipeline",
       "lead": "One database for the whole system, a schedule described in code and a night after which, at 7:00, everything is backed up, checked and gathered in one summary.",
       "status": "Running daily since September 2026",
@@ -266,6 +268,7 @@
       "gallery_note": "Схемы нарисованы по репозиторию прошивки и документации базы; без ключей, адресов и идентификаторов узлов."
     },
     "agenci-ai": {
+      "fakt": {"tytul": "Сбой виртуальной машины: Тони замечает и чинит сам", "po": {"n": "10/10", "opis": "сбоев замечены и исправлены без вызова, каждый за 8-10 мин"}, "okres": "Ночные учения на тестовой машине: сеть, DNS, полный диск, конфиг SSH. С 27 ноября по 4 декабря 2026; одна попытка, где поломка не удержалась, не считается."},
       "title": "Команда AI-агентов для операционной работы",
       "lead": "Три агента с разделением ролей, как в компании: переписка и сроки, дежурство по инфраструктуре, модернизация. Говорят голосом и имеют 3D-лица. Задачи выполняет Claude.",
       "status": "Работает ежедневно, в том числе ночью",
@@ -317,6 +320,7 @@
       "gallery_alt": ["Кадр сцены с видеокарты сервера и часы в раскладке приложения (дата по-русски, как на проекторе)", "Та же сцена в другой фазе петли: сияние в цветах персонажей-агентов", "Петля без шва: конец переходит в начало без скачка"]
     },
     "platforma-danych": {
+      "fakt": {"tytul": "Службы, которые сами поднимаются после сбоя", "przed": {"n": "6/9", "opis": "на первых учениях"}, "po": {"n": "12/12", "opis": "за 4-30 с, три учения подряд"}, "okres": "Учение: процесс службы убит без предупреждения. С 20 ноября по 6 декабря 2026; трём службам не хватало автоперезапуска, список вырос с 9 до 12."},
       "title": "Платформа данных и ночной конвейер автоматизации",
       "lead": "Одна база для всей системы, расписание, описанное в коде, и ночь, после которой к 7:00 всё скопировано, проверено и собрано в одну сводку.",
       "status": "Работает ежедневно с сентября 2026",

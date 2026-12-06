@@ -5,13 +5,15 @@ import widths from '../data/rozmiary.json';
 import type { Lang } from '../i18n';
 
 export type Img = { src: string; alt: string; tel?: string; video?: string; w?: number; h?: number; pixelated?: boolean; od?: string; i?: number };
+// fakt: jeden zmierzony wynik w oknie projektu (było → jest), z okresem i źródłem; tylko liczby z dzienników
+export type Fakt = { tytul: string; przed?: { n: string; opis: string }; po: { n: string; opis: string }; okres: string };
 export type Stage = { slug: string; title: string; client?: string; od?: string; problem: string; solution: string; results: string[]; stack: string[] };
 export type Project = {
   slug: string; category: 'wlasne' | 'platformy' | 'zlecenia'; title: string; lead: string; year?: string;
   status?: string; image?: string; image_alt?: string; pixelated?: boolean; video?: { src: string; poster: string };
   gallery: Img[]; gallery_note?: string; problem: string; solution: string; stack: string[]; role: string;
   results: string[]; links: { href: string; label: string }[]; links_title?: string; od?: string;
-  badge?: string; stages?: Stage[]; aliases?: string[];
+  badge?: string; stages?: Stage[]; aliases?: string[]; fakt?: Fakt;
 };
 
 // Projekt z polem "od" pokazuje się dopiero od tego dnia (czas Warszawy); workflow przebudowuje stronę codziennie.

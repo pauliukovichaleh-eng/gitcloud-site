@@ -368,7 +368,15 @@
       ],
       "aliases": [
         "glowy-agentow"
-      ]
+      ],
+      "fakt": {
+        "tytul": "Awaria maszyny wirtualnej: Tony zauważa i naprawia sam",
+        "po": {
+          "n": "10/10",
+          "opis": "awarii wykrytych i naprawionych bez wezwania, każda w ciągu 8 do 10 min"
+        },
+        "okres": "Nocne ćwiczenia na maszynie testowej: sieć, DNS, pełny dysk, konfiguracja SSH. Od 27 listopada do 4 grudnia 2026; jedna próba, w której awaria się nie utrzymała, nie jest liczona."
+      }
     },
     {
       "slug": "platforma-danych",
@@ -428,7 +436,19 @@
           "href": "/projekty/agenci-ai/",
           "label": "Agenci AI: nocne alarmy i przeglądy"
         }
-      ]
+      ],
+      "fakt": {
+        "tytul": "Usługi, które same wstają po awarii",
+        "przed": {
+          "n": "6/9",
+          "opis": "przy pierwszym ćwiczeniu"
+        },
+        "po": {
+          "n": "12/12",
+          "opis": "od 4 do 30 s, trzy ćwiczenia z rzędu"
+        },
+        "okres": "Ćwiczenie: proces usługi zabity bez ostrzeżenia. Od 20 listopada do 6 grudnia 2026; trzem usługom brakowało automatycznego restartu, lista urosła z 9 do 12."
+      }
     },
     {
       "slug": "panel-operacyjny",

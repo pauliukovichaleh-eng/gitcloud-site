@@ -25,6 +25,16 @@ const S = page ? 'h2' : 'h3'; // poziom nagłówków sekcji: na stronie po h1, w
 <H id={hid}>{p.title}</H>
 <p class="pd-lead">{p.lead}</p>
 {p.status && <div class="pd-status mono"><span class="dot ok pulse"></span>{p.status}</div>}
+{p.fakt && (
+  <figure class="pd-fakt">
+    <figcaption class="lbl">{p.fakt.tytul}</figcaption>
+    <div class="fk-row">
+      {p.fakt.przed && <><div class="fk"><b>{p.fakt.przed.n}</b><span>{p.fakt.przed.opis}</span></div><span class="fk-arr" aria-hidden="true">&rarr;</span></>}
+      <div class="fk fk-po"><b>{p.fakt.po.n}</b><span>{p.fakt.po.opis}</span></div>
+    </div>
+    <p class="fk-okres">{p.fakt.okres}</p>
+  </figure>
+)}
 
 {first && (
   <div class="pd-gal">
