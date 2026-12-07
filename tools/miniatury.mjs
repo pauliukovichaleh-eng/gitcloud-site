@@ -1,7 +1,7 @@
 // Lekkie kopie obrazów galerii projektów (uruchamiać ręcznie po dodaniu zdjęć: `node tools/miniatury.mjs`, wynik w repo):
 //  - public/img/mini/<nazwa>.webp: miniatura pod galerią, 240 px szerokości (przycisk ma 118 px, ekrany 2x);
 //  - public/img/plakat/<nazwa>.webp: pierwszy obraz galerii w 960 px: plakat wideo albo wersja zdjęcia na telefon (srcset);
-//  - public/img/karta/<nazwa>.webp: okładka karty projektu (pole image) w 760 px: karta ma do 370 px (ekrany 2x),
+//  - public/img/karta/<nazwa>.webp: okładka karty projektu (pole image, na telefonie image_tel) w 760 px: karta ma do 370 px (ekrany 2x),
 //    pierwsza duża 753 px; oryginał 1280-1920 px zostaje dla szerokich ekranów (srcset w ProjectCard);
 //    szerokości oryginałów zapisuje w src/data/rozmiary.json (srcset potrzebuje deskryptora w).
 // Oryginały zostają (pełny obraz w galerii, og:image, JSON-LD). ProjectBody bierze kopię, jeśli plik istnieje.
@@ -31,7 +31,7 @@ async function make(src, dir, width, quality, px) {
 const sizes = {};
 const width = async (src) => { if (existsSync(join(PUB, src))) sizes[src] = (await sharp(join(PUB, src)).metadata()).width; };
 for (const p of projects) {
-  if (p.image && !p.pixelated) { await make(p.image, out.karta, 760, 72); await width(p.image); }
+  for (const img of [p.image, p.image_tel]) if (img && !p.pixelated) { await make(img, out.karta, 760, 72); await width(img); }
   for (const [i, g] of (p.gallery || []).entries()) {
     await make(g.src, out.mini, 240, 70, g.pixelated);
     if (i === 0) {

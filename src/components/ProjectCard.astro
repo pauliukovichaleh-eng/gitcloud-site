@@ -11,7 +11,13 @@ const media = p.video ? 'video' : p.image ? 'img' : 'gen';
   <div class={`card-media m-${media}`}>
     {media === 'video' && <img class="card-poster" src={plakat(p.video!.poster)} alt="" loading="lazy" decoding="async" />}
     {media === 'video' && <video src={p.video!.src} muted loop playsinline preload="none" width="960" height="474" aria-label={p.image_alt || p.title} data-inview></video>}
-    {media === 'img' && <img src={p.image} srcset={p.pixelated ? undefined : kartaSrcset(p.image!)} sizes={big ? '(max-width: 620px) 100vw, 760px' : '(max-width: 620px) 100vw, 370px'} alt={p.image_alt || p.title} class={p.pixelated ? 'px' : ''} loading="lazy" decoding="async" />}
+    {media === 'img' && (
+      <picture>
+        {/* na telefonie karta ma 2:1 i ok. 360 px: osobny kadr, w którym napisy da się przeczytać (image_tel) */}
+        {p.image_tel && <source media="(max-width: 620px)" srcset={kartaSrcset(p.image_tel) || p.image_tel} sizes="100vw" />}
+        <img src={p.image} srcset={p.pixelated ? undefined : kartaSrcset(p.image!)} sizes={big ? '(max-width: 620px) 100vw, 760px' : '(max-width: 620px) 100vw, 370px'} alt={p.image_alt || p.title} class={p.pixelated ? 'px' : ''} loading="lazy" decoding="async" />
+      </picture>
+    )}
     {media === 'gen' && (
       <div class="gen" aria-hidden="true">
         <span class="gen-big mono">{p.badge || p.stack[0]}</span>

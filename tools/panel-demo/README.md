@@ -34,6 +34,10 @@ Okładka karty „Agenci AI” (16:9, 02.12.2026, #2738): `DSF=2 python final.py
 składa 1280×720: blok «Wg agentów» bez nagłówka, 800 px szerokości na środku, dookoła kolor bloku. Duża karta na komputerze
 pokazuje środek ok. 1.27:1 (`object-fit:cover`), więc stary kadr na całą szerokość ucinał legendę. WebP (jakość 82) do
 `public/img/projekty/agenci-okladka.webp` i wersja karty 760×428 (jakość 72) do `public/img/karta/`.
+07.12.2026 (#3047): ten sam tryb składa też `agenci-okladka-tel` (2:1, 1280×640) dla karty na telefonie: mniejszy
+pierścień, klucz powiększony, „→ N” w wierszu imienia (CSS tylko na zrzucie), napisy ok. 1.7 raza większe niż w kadrze 16:9.
+WebP (jakość 82) do `public/img/projekty/agenci-okladka-tel.webp`, pole `image_tel` w `projects.json` (`<picture>` w ProjectCard
+do 620 px), kopia 760 px przez `node tools/miniatury.mjs`.
 
 Film „Agenci AI” (`/img/projekty/agenci.mp4`, 1280×720, ok. 25 s): `python rolik.py <katalog>` nagrywa przejście
 po panelu (przegląd /agenty, szczegóły sprawy, karty Tony, Sally, Buzz) przez CDP screencast (JPEG 92) z narysowanym

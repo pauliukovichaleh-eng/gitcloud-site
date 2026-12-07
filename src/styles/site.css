@@ -202,6 +202,7 @@ html:not(.cv-off) #kontakt{ content-visibility:auto; contain-intrinsic-size:auto
 .card:hover .card-media img, .card:hover .card-media video{ transform:scale(1.035); }
 /* plakat karty to leniwy <img> pod wideo (atrybut poster pobierał się od razu, nawet daleko pod ekranem) */
 .card-media video{ position:absolute; inset:0; }
+.card-media picture{ display:contents; }
 .card-media img.px, .pd img.px{ image-rendering:pixelated; object-fit:contain; background:var(--card2); }
 .m-img img[src*="/demo/"]{ object-position:top left; }
 .gen{ position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:24px; gap:6px;

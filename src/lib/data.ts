@@ -8,7 +8,7 @@ export type Img = { src: string; alt: string; tel?: string; video?: string; w?: 
 export type Stage = { slug: string; title: string; client?: string; od?: string; problem: string; solution: string; results: string[]; stack: string[] };
 export type Project = {
   slug: string; category: 'wlasne' | 'platformy' | 'zlecenia'; title: string; lead: string; year?: string;
-  status?: string; image?: string; image_alt?: string; pixelated?: boolean; video?: { src: string; poster: string };
+  status?: string; image?: string; image_tel?: string; image_alt?: string; pixelated?: boolean; video?: { src: string; poster: string };
   gallery: Img[]; gallery_note?: string; problem: string; solution: string; stack: string[]; role: string;
   results: string[]; links: { href: string; label: string }[]; links_title?: string; od?: string;
   badge?: string; stages?: Stage[]; aliases?: string[];

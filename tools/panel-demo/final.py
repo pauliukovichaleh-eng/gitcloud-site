@@ -20,6 +20,26 @@ DECYZJE = [("panel-decyzje", "/", 1440, 1000, 0), ("panel-decyzje-szczegoly", "/
 TARCZA = [("tarcza-panel", "/bezopasnost", 1440, 1000, 1000), ("tarcza-tel", "/bezopasnost", 390, 844, 844),
           ("tarcza-listy", "/bezopasnost", 1440, 1000, -1),
           ("tarcza-listy-tel", "/bezopasnost", 390, 844, -1)]   # -1: kadr od nagłówka grupy «Tarcza wiadomości» do końca strony
+def okladka_tel(pg, tlo, path):
+    """Kadr 2:1 (1280×640) karty na telefonie: klucz z legendą z lewej pod etykietą kategorii karty (ok. 21 % wysokości,
+    po rosyjsku do 57 % szerokości), pierścień z prawej na całą wysokość."""
+    from PIL import Image
+    part = {}
+    for sel in (".gc-orbit-svg", ".gc-orbit-key"):
+        r = pg.evaluate("s => { const b = document.querySelector(s).getBoundingClientRect(); return {x: b.left - 6, y: b.top + scrollY - 6, width: b.width + 12, height: b.height + 12}; }", sel)
+        pg.screenshot(path=f"{path}{sel.replace('.gc-orbit', '')}.png", clip=r, full_page=True)
+        part[sel] = Image.open(f"{path}{sel.replace('.gc-orbit', '')}.png").convert("RGB")
+    W, H, m, top = 1280, 640, 26, 150
+    key = part[".gc-orbit-key"]; k = (H - top - m) / key.height
+    key = key.resize((round(key.width * k), H - top - m), Image.LANCZOS)
+    R = min(H - 2 * m, W - key.width - 3 * m)
+    ring = part[".gc-orbit-svg"].resize((R, R), Image.LANCZOS)
+    kadr = Image.new("RGB", (W, H), tlo)
+    kadr.paste(key, (m, top))
+    rx = key.width + 2 * m   # prawa kolumna
+    kadr.paste(ring, (rx + (W - m - rx - R) // 2, (H - R) // 2))
+    return kadr
+
 mode = sys.argv[3] if len(sys.argv) > 3 else ""
 if mode == "modele":   # круг 17: страница «Модели» на fake_llm.py
     SHOTS = MODELE
@@ -36,7 +56,12 @@ elif mode == "cwiczenia":   # 27.11.2026: Agenci › zakładka «Ćwiczenia» (f
 elif mode == "harmonogram":   # 02.12.2026: «Automatyzacja» — zadania z jednego pliku TOML i timery systemd (fake.py), jasny ton
     SHOTS = [("harmonogram", "/automatyzacja", 1440, 1000, 0), ("harmonogram-tel", "/automatyzacja", 390, 844, 0)]
 elif mode == "okladka":   # 02.12.2026: okładka karty „Agenci AI” — blok «Wg agentów» bez nagłówka, w 2x, cały na środku kadru 16:9
-    SHOTS = [("agenci-okladka", "/agenty", 1440, 900, 0)]
+    SHOTS = [("agenci-okladka", "/agenty", 1440, 900, 0), ("agenci-okladka-tel", "/agenty", 1440, 900, 0)]
+# 07.12.2026 (#3047): karta na telefonie ma 2:1 i ok. 358 px, więc w kadrze komputera legenda miała ok. 5 px. Wersja tel:
+# ten sam blok, tylko mniejszy pierścień, większy klucz i ciaśniejsze wiersze (CSS tylko na zrzucie), cały kadr 2:1.
+OKLADKA_TEL = """.gc-orbit{grid-template-columns:150px 290px!important; gap:14px!important; justify-content:start!important}
+.gc-orbit-key{gap:0!important; zoom:1.15} .gc-okey{grid-template-columns:14px 30px auto 1fr auto!important; grid-template-areas:"ring av name flags n"!important; padding:2px 6px!important}
+.gc-okey b{font-size:var(--fs-l)!important} .gc-orbit-legend{padding:8px 0 0 6px!important}"""
 LIGHT = ("faceid", "uczenia", "cwiczenia", "harmonogram") + ((mode,) if os.environ.get("JASNY") else ())   # 30.11.2026: JASNY=1 — dowolny tryb w jasnym tonie (posty LinkedIn)
 errs, cyr = [], {}
 with sync_playwright() as p:
@@ -81,6 +106,8 @@ with sync_playwright() as p:
             # Duża karta na komputerze pokazuje środek ok. 1.27:1, na tablecie do 3:1, więc blok (z całą legendą) ma ok. 62 %
             # szerokości kadru; kadr bez ramki i zaokrąglonych rogów bloku, tło dookoła = kolor bloku z rogu zrzutu.
             pg.wait_for_timeout(2500); pg.evaluate(TR, PL)
+            if name.endswith("-tel"):
+                pg.add_style_tag(content=OKLADKA_TEL); pg.wait_for_timeout(500)
             bb = pg.evaluate("""() => { const s = document.querySelector('section[data-key=day]'), r = s.getBoundingClientRect();
               const h = s.firstElementChild.getBoundingClientRect();
               return {x: r.left + 16, y: h.bottom + scrollY, width: r.width - 32, height: r.bottom - h.bottom - 16}; }""")
@@ -89,9 +116,12 @@ with sync_playwright() as p:
             pg.screenshot(path=src, clip=bb, full_page=True)
             from PIL import Image
             blok = Image.open(src).convert("RGB")
-            blok = blok.resize((800, round(blok.height * 800 / blok.width)), Image.LANCZOS)
-            kadr = Image.new("RGB", (1280, 720), blok.getpixel((2, 2)))
-            kadr.paste(blok, ((1280 - blok.width) // 2, (720 - blok.height) // 2))
+            if name.endswith("-tel"):
+                kadr = okladka_tel(pg, blok.getpixel((2, 2)), f"{out}/{name}")
+            else:
+                blok = blok.resize((800, round(blok.height * 800 / blok.width)), Image.LANCZOS)
+                kadr = Image.new("RGB", (1280, 720), blok.getpixel((2, 2)))
+                kadr.paste(blok, ((1280 - blok.width) // 2, (720 - blok.height) // 2))
             kadr.save(f"{out}/{name}.png")
         elif mode == "uczenia":
             pg.click('[data-pane-btn="c"]'); pg.wait_for_timeout(600)
