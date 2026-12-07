@@ -73,3 +73,6 @@ błąd (kod 75) i 10 timerów hosta. Zrzut całej strony w jasnym tonie (post Li
 06.12.2026: zakładka «Ćwiczenia» — panel czyta plan i dziennik jednym `infra.ucheniya()`, więc `fake.py` podmienia właśnie je
 (bez prywatnych usług: finanse `kill:bank`, światło i ochrona domu `kill:stem`); nowe napisy planu (etap «Sprzątanie», cel 20 min)
 — w `PL` (`rolik_common.py`). Karta Tony na telefonie (post LinkedIn): `JASNY=1 python final.py http://my.gitcloud.pl:18932 <katalog> tony`.
+
+07.12.2026: mózg widżetu Claude liczy zdarzenia z dziennika szyny (`bus.tail`), więc `fake_dec.py` podaje wymyślone zdarzenia
+z doby (po temacie na płat, `BUS`) i wyłącza zapis dobowego podsumowania płatów (`mozg.sutki`) do pliku stanu prawdziwego panelu.

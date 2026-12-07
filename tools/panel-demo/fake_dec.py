@@ -108,10 +108,26 @@ def answer(qid, k, edge=False):
     raise ValueError("już rozstrzygnięte")
 
 
+# Płaty mózgu: wymyślone zdarzenia szyny z doby (bez prawdziwego dziennika hosta); tematy po jednym na płat.
+BUS = (("decide.card", 9), ("agent.task", 14), ("kb.update", 5), ("netdata.alert", 7), ("schedule.run", 18),
+       ("backup.done", 6), ("infra.check", 11), ("limits.update", 4), ("security.scan", 3))
+
+
+def _bus(n=20, path=None):
+    from gitcloud_core import bus
+    if path == bus.ROUTED:
+        return []
+    ev = [{"topic": t, "at": T - 60 - i * 86000 / k} for t, k in BUS for i in range(k)]
+    return sorted(ev, key=lambda e: e["at"])[-n:]
+
+
 def patch():
     from gitcloud_ai import decisions
     decisions.answer = answer
     from gitcloud_ai import claudecc
+    from gitcloud_core import bus, mozg
+    bus.tail = _bus
+    mozg.sutki = lambda *a, **k: {}   # bez zapisu pliku stanu prawdziwego panelu
     claudecc.sessions = lambda *a, **k: [dict(s) for s in SESS]
     claudecc.usage = lambda: {"l5": 22, "r5": T + 2.6 * 3600, "lw": 34, "rw": T + 3.2 * 86400, "at": T - 120}
     try:   # nić sprawy: tylko wymyślone plany, bez git log i czatu mostu
