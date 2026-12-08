@@ -160,4 +160,9 @@ def patch():
             s["sc"] = [c for c in s["sc"] if c["id"] not in PRYW]
         return pl, [r for r in log if r["sc"] not in PRYW]
     infra.ucheniya = _uch
+    # 08.12.2026: tabele «Choroby» i «Wirusy tarczy» zakładki — stan szczepów z 08.12 po polsku (fake_szczepy.py), nie pliki serwera
+    import fake_szczepy
+    from gitcloud_core import bolezni, virusy
+    bolezni.chitat = lambda *a, **k: fake_szczepy.bolezni()
+    virusy.chitat = fake_szczepy.virusy
     workshop.claude_rows = lambda *a, **k: []

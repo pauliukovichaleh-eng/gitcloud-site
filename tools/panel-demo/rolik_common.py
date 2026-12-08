@@ -29,6 +29,16 @@ PL = [
     ["^Печень$", "Sprzątanie"], ["^боевой сервер, после окна 02–05$", "serwer produkcyjny, po oknie 02–05"],
     ["^Уборка кэша падает.*", "Sprzątanie cache pada: monitoring ma to pokazać w 6 min, a Tony sam zauważyć i podnieść usługę w 20 min."],
     ["^Уборка упала$", "Sprzątanie padło"], ["^Тони поднял$", "Tony podniósł"],
+    # 08.12.2026: tabele szczepów ćwiczeń (rdzeń bolezni / virusy, #3258–#3277)
+    ["^Вирусы щита$", "Wirusy tarczy"], ["^Болезни$", "Choroby"], ["^Болезнь$", "Choroba"], ["^Вирус$", "Wirus"], ["^Штамм$", "Szczep"],
+    ["^Поколение$", "Pokolenie"], ["^Прогонов$", "Przebiegi"], ["^Нашла слабость$", "Znalazła lukę"], ["^Прошёл щит$", "Przeszedł tarczę"],
+    ["^исходная$", "pierwotny"], ["^от ([bv]\\d+) · ", "od $1 · "], ["другая маска", "inna maska"], ["раскладка", "układ klawiatury"],
+    ["· сила$", "· siła"], ["· маска$", "· maska"], ["^побеждён ", "pokonany "], ["^побеждена ", "pokonana "],
+    ["^пойман (\\d) из (\\d)$", "złapany $1 z $2"], ["^вылечена (\\d) из (\\d)$", "wyleczona $1 z $2"], ["^ещё не было$", "jeszcze nie było"],
+    ["^прошёл щит$", "przeszedł tarczę"], ["^нашла слабость$", "znalazła lukę"], ["^рецидив$", "nawrót"],
+    ["пойман 3 раза подряд — мутирует", "złapany 3 razy z rzędu — mutuje"], ["вылечена 3 раза подряд — мутирует", "wyleczona 3 razy z rzędu — mutuje"],
+    ["живых (\\d+)", "aktywnych $1"], ["побеждено (\\d+)", "pokonanych $1"], ["слабостей найдено (\\d+)", "znalezionych luk $1"],
+    ["прививок (\\d+), рецидивов (\\d+)", "szczepień przypominających $1, nawrotów $2"], ["в жизни:", "w produkcji:"],
 ]
 # Funkcje JS (tekst do page.evaluate albo do skryptu startowego).
 TR = """(pl) => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
