@@ -218,6 +218,7 @@ const jsonld = {
 </Base>
 
 <script>
+  import { graj, wideoNaEkranie, pelnyEkranNaTelefonie } from '../lib/wideo';
   const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
   const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -251,7 +252,7 @@ const jsonld = {
       $$('.pd-thumbs button', d).forEach((x) => x.classList.toggle('is-on', x === b));
       const { src, tel, video, alt, px } = b.dataset;
       if (bigV) {
-        if (video) { bigV.hidden = false; bigV.poster = src!; bigV.src = video; bigV.play().catch(() => {}); if (big) big.hidden = true; }
+        if (video) { bigV.hidden = false; bigV.poster = src!; bigV.src = video; graj(bigV); if (big) big.hidden = true; }
         else { bigV.pause(); bigV.hidden = true; if (big) big.hidden = false; }
       }
       // srcset pierwszego obrazu (wersja 960 px) ma pierwszeństwo przed src, więc przy zmianie obrazu go zdejmujemy
@@ -322,12 +323,9 @@ const jsonld = {
     consoleEl.addEventListener('pointerenter', stopAuto);
   }
 
-  // ── Wideo gra tylko na ekranie
-  const vio = new IntersectionObserver((es) => es.forEach((e) => {
-    const v = e.target as HTMLVideoElement;
-    if (e.isIntersecting && !reduce) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
-  }), { threshold: 0.35 });
-  $$<HTMLVideoElement>('video[data-inview]').forEach((v) => vio.observe(v));
+  // ── Wideo gra tylko na ekranie (komputer); na telefonie plakat, play → pełny ekran
+  wideoNaEkranie();
+  pelnyEkranNaTelefonie();
 
   // ── Aktywna sekcja w menu
   const spy = $$<HTMLAnchorElement>('a[data-spy]');
