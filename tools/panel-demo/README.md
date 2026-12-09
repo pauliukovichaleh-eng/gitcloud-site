@@ -90,3 +90,7 @@ na maszynie (`tone.get`), `run.py` go zeruje, żeby `DARK` dawał ciemne kadry. 
 
 07.12.2026: mózg widżetu Claude liczy zdarzenia z dziennika szyny (`bus.tail`), więc `fake_dec.py` podaje wymyślone zdarzenia
 z doby (po temacie na płat, `BUS`) i wyłącza zapis dobowego podsumowania płatów (`mozg.sutki`) do pliku stanu prawdziwego panelu.
+
+08.12.2026: tabele szczepów ćwiczeń «Choroby» i «Wirusy tarczy» (`/agenty`, zakładka «Ćwiczenia»): `fake_szczepy.py` daje stan
+szczepów z 08.12 po polsku (bez plików serwera i wzorów prawdziwych listów). Zrzut telefonu w jasnym tonie (post LinkedIn o szczepach i
+mutacjach): `python final.py http://my.gitcloud.pl:18932 <katalog> szczepy` — wirusy na stronie 2 (v6 i pokonane mutanty), choroby na stronie 1.

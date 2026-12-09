@@ -55,6 +55,8 @@ elif mode == "uczenia":   # 27.11.2026: Infra › Usługi › ćwiczenia „żyw
     SHOTS = [("infra-uczenia", "/infra", 1440, 1000, 0), ("infra-uczenia-tel", "/infra", 390, 844, 0)]
 elif mode == "cwiczenia":   # 27.11.2026: Agenci › zakładka «Ćwiczenia» (fake.py: prawdziwy plan i dziennik), jasny ton, cała zakładka
     SHOTS = [("agenci-cwiczenia", "/agenty", 1440, 1000, 0), ("agenci-cwiczenia-tel", "/agenty", 390, 844, 0)]
+elif mode == "szczepy":   # 08.12.2026: Agenci › Ćwiczenia — tabele «Choroby» i «Wirusy tarczy» (fake_szczepy.py), telefon, post LinkedIn
+    SHOTS = [("szczepy-wirusy-tel", "/agenty", 390, 844, 0), ("szczepy-choroby-tel", "/agenty", 390, 844, 0)]
 elif mode == "harmonogram":   # 02.12.2026: «Automatyzacja» — zadania z jednego pliku TOML i timery systemd (fake.py), jasny ton
     SHOTS = [("harmonogram", "/automatyzacja", 1440, 1000, 0), ("harmonogram-tel", "/automatyzacja", 390, 844, 0)]
 elif mode == "okladka":   # 02.12.2026: okładka karty „Agenci AI” — blok «Wg agentów» bez nagłówka, w 2x, cały na środku kadru 16:9
@@ -64,7 +66,7 @@ elif mode == "okladka":   # 02.12.2026: okładka karty „Agenci AI” — blok 
 OKLADKA_TEL = """.gc-orbit{grid-template-columns:150px 290px!important; gap:14px!important; justify-content:start!important}
 .gc-orbit-key{gap:0!important; zoom:1.15} .gc-okey{grid-template-columns:14px 30px auto 1fr auto!important; grid-template-areas:"ring av name flags n"!important; padding:2px 6px!important}
 .gc-okey b{font-size:var(--fs-l)!important} .gc-orbit-legend{padding:8px 0 0 6px!important}"""
-LIGHT = ("faceid", "uczenia", "cwiczenia", "harmonogram") + ((mode,) if os.environ.get("JASNY") else ())   # 30.11.2026: JASNY=1 — dowolny tryb w jasnym tonie (posty LinkedIn)
+LIGHT = ("faceid", "uczenia", "cwiczenia", "harmonogram", "szczepy") + ((mode,) if os.environ.get("JASNY") else ())   # 30.11.2026: JASNY=1 — dowolny tryb w jasnym tonie (posty LinkedIn)
 errs, cyr = [], {}
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--host-resolver-rules=MAP my.gitcloud.pl 127.0.0.1"])
@@ -95,6 +97,15 @@ with sync_playwright() as p:
               return {x, y: y + scrollY, width: Math.max(...r.map(a => a.right)) - x, height: Math.max(...r.map(a => a.bottom)) - y}; }""")
             cyr[name] = pg.evaluate(CYR, {"y": bb["y"] - pg.evaluate("scrollY"), "h": bb["height"], "w": w})
             pg.screenshot(path=f"{out}/{name}.png", clip={"x": max(bb["x"] - 12, 0), "y": bb["y"] - 12, "width": min(bb["width"] + 24, w), "height": bb["height"] + 24}, full_page=True)
+        elif mode == "szczepy":   # kadr: jedna tabela; wirusy — strona 2 (v6, który przeszedł 5 razy, i pokonane mutanty)
+            pg.add_style_tag(content="#gc-tabbar{display:none!important}")
+            pg.evaluate("document.querySelector('[data-pane-btn=e]').click()"); pg.wait_for_timeout(800)
+            el = pg.locator("[data-key='tbl:uch-vir']" if "wirusy" in name else "[data-key='tbl:uch-bol']").first
+            if "wirusy" in name:
+                el.locator("button.gc-page", has_text="2").first.click(); pg.wait_for_timeout(500)
+            pg.evaluate(TR, PL); el.scroll_into_view_if_needed(); pg.wait_for_timeout(300); bb = el.bounding_box()
+            cyr[name] = pg.evaluate(CYR, {"y": bb["y"], "h": bb["height"], "w": w})
+            pg.screenshot(path=f"{out}/{name}.png", clip={"x": bb["x"] - 12, "y": bb["y"] - 12, "width": bb["width"] + 24, "height": bb["height"] + 24})
         elif mode == "harmonogram":   # kadr: cała treść strony (zadania, nieudane, timery) bez paska zakładek
             pg.add_style_tag(content="#gc-tabbar{display:none!important}"); pg.evaluate(TR, PL)
             if w < 500:   # telefon (LinkedIn): bez działu i czasu trwania, żeby harmonogram mieścił się w wierszu; kadr do bloku nieudanych (~4:5)

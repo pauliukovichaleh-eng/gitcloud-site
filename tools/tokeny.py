@@ -119,9 +119,12 @@ def main() -> int:
     text = render()
     th = themes()
     if "--check" in sys.argv:
-        ok = OUT.exists() and OUT.read_text(encoding="utf-8") == text and THEMES.exists() and THEMES.read_text(encoding="utf-8") == th
-        print("tokeny: core.css zgodny z rdzeniem" if ok else "tokeny: core.css rozszedł się z rdzeniem — uruchom tools/tokeny.py i wypuść stronę")
-        return 0 if ok else 1
+        # 09.12.2026 (home-sync #3313): nazwa pliku, który się rozszedł — wtedy zmieniły się ikony rdzenia, nie core.css
+        bad = [f.relative_to(ROOT).as_posix() for f, want in ((OUT, text), (THEMES, th))
+               if not f.exists() or f.read_text(encoding="utf-8") != want]
+        print(f"tokeny: {', '.join(bad)} rozszedł się z rdzeniem — uruchom tools/tokeny.py i wypuść stronę" if bad
+              else "tokeny: core.css i themes.json zgodne z rdzeniem")
+        return 1 if bad else 0
     OUT.write_text(text, encoding="utf-8")
     THEMES.write_text(th, encoding="utf-8")
     print(f"tokeny: {OUT.relative_to(ROOT)} ({len(COLORS)} kolorów, {len(MATERIALS)} materiałów, pasek przewijania)")
