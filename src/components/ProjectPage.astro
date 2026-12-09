@@ -90,23 +90,10 @@ const og = lang === 'pl' ? `/img/og/p-${p.slug}.png` : `/img/og/p-${p.slug}-${la
 </Base>
 
 <script>
-  import { graj, wideoNaEkranie, pelnyEkranNaTelefonie } from '../lib/wideo';
+  import { galeria, wideoNaEkranie, pelnyEkranNaTelefonie } from '../lib/wideo';
   // galeria na stronie projektu (jak w oknie na stronie głównej)
-  const $$ = <T extends Element = HTMLElement>(s: string) => Array.from(document.querySelectorAll<T>(s));
-  const big = document.querySelector<HTMLImageElement>('.pp .pd-big img');
-  const bigV = document.querySelector<HTMLVideoElement>('.pp .pd-big video');
-  const cap = document.querySelector('.pp .pd-big figcaption');
-  $$<HTMLButtonElement>('.pp .pd-thumbs button').forEach((b) => b.addEventListener('click', () => {
-    $$('.pp .pd-thumbs button').forEach((x) => x.classList.toggle('is-on', x === b));
-    const { src, tel, video, alt, px } = b.dataset;
-    if (bigV) {
-      if (video) { bigV.hidden = false; bigV.poster = src!; bigV.src = video; graj(bigV); if (big) big.hidden = true; }
-      else { bigV.pause(); bigV.hidden = true; if (big) big.hidden = false; }
-    }
-    // srcset pierwszego obrazu (wersja 960 px) ma pierwszeństwo przed src, więc przy zmianie obrazu go zdejmujemy
-    if (big && !video) { big.removeAttribute('srcset'); big.src = src!; big.alt = alt || ''; big.classList.toggle('px', px === '1'); let so = big.parentElement?.querySelector('source'); if (tel) { if (!so) { so = document.createElement('source'); so.media = '(max-width: 600px)'; big.before(so); } so.srcset = tel; } else so?.remove(); }
-    if (cap) cap.textContent = alt || '';
-  }));
+  const pp = document.querySelector('.pp');
+  if (pp) galeria(pp);
   // adres z #s-<etap> (stare linki etapów zleceń) rozwija ten etap
   const open = () => { const d = location.hash.startsWith('#s-') && document.getElementById(location.hash.slice(1)); if (d instanceof HTMLDetailsElement) { d.open = true; d.scrollIntoView(); } };
   addEventListener('hashchange', open); open();

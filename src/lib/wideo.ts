@@ -30,3 +30,25 @@ export function pelnyEkranNaTelefonie() {
     if (!document.fullscreenElement) document.querySelectorAll('video').forEach((v) => v.pause());
   });
 }
+
+// Galeria projektu (okno na stronie głównej i strona projektu): klik w miniaturę podmienia duży obraz albo wideo.
+export function galeria(root: ParentNode) {
+  const q = <T extends Element>(s: string) => root.querySelector<T>(s);
+  const thumbs = Array.from(root.querySelectorAll<HTMLButtonElement>('.pd-thumbs button'));
+  const big = q<HTMLImageElement>('.pd-big img'), bigV = q<HTMLVideoElement>('.pd-big video'), cap = q('.pd-big figcaption');
+  thumbs.forEach((b) => b.addEventListener('click', () => {
+    thumbs.forEach((x) => x.classList.toggle('is-on', x === b));
+    const { src, tel, video, alt, px } = b.dataset;
+    if (bigV) {
+      if (video) { bigV.hidden = false; bigV.poster = src!; bigV.src = video; graj(bigV); if (big) big.hidden = true; }
+      else { bigV.pause(); bigV.hidden = true; if (big) big.hidden = false; }
+    }
+    // srcset pierwszego obrazu (wersja 960 px) ma pierwszeństwo przed src, więc przy zmianie obrazu go zdejmujemy
+    if (big && !video) {
+      big.removeAttribute('srcset'); big.src = src!; big.alt = alt || ''; big.classList.toggle('px', px === '1');
+      let so = big.parentElement?.querySelector('source');
+      if (tel) { if (!so) { so = document.createElement('source'); so.media = '(max-width: 600px)'; big.before(so); } so.srcset = tel; } else so?.remove();
+    }
+    if (cap) cap.textContent = alt || '';
+  }));
+}
