@@ -1,7 +1,7 @@
 # Plan prowadzenia strony (aktualizowany co noc)
 
-Ostatnia noc: 2026-12-09 (dziennik: tarcza łapie polecenia dla asystenta AI, kod na serwerze = git;
-głowy przenagrywane po świetle wypełniającym z rdzenia, wynik niżej)
+Ostatnia noc: 2026-12-10 (dziennik: czaty asystenta AI kartami konsoli pulpitu, limity modeli w bramce LLM;
+głowy Tony'ego bez widocznej zmiany po skórze z rdzenia, niżej; opis projektu Pulpit uzupełniony o karty czatów)
 
 ## Nieaktualne
 - Panel (nagrać razem, `faketime '<data> 13:35'`, `DARK`, bez pogody, port 18933, bo 18932 zajęty od 30.11): główna
@@ -15,7 +15,8 @@ głowy przenagrywane po świetle wypełniającym z rdzenia, wynik niżej)
 - Konsola ISP (public/img/demo): zrzuty z 05.11 w niebieskim motywie „Kolor”; zostają do ciemnego motywu platformy.
 - Pulpit (pulpit-gitcloud): film pulpit.mp4 nagrany ręcznie, przepisu w repo nie ma; od 24-26.11 okno „Hasła”, własne
   okna plików i druku, pomarańczowy Claude, tło stołu, od 01.12 kolumna Claude z mózgiem, sercem i płucami, od 08.12
-  czaty Claude Code w oknie konsoli (lista u góry, dwa czaty obok, „Tak/Nie” w wierszu, pierścienie kolejki).
+  czaty Claude Code w oknie konsoli, od 09.12 kartami w jednym rzędzie z grupami projektów, a w kolumnie widżetów
+  „Pod maską” (sprzęt z wykresami, procesy, maszyny; tryb i światło przy nagraniu ukryć).
   Przenagrać dopiero z przepisem (profil demo pulpitu, wymyślone pliki).
 - Pilot: zrzuty poza PIN mają paletę sprzed 01.12 (różnica 1-3 jednostek jasności, niewidoczna); przy następnej
   widocznej zmianie ekranów przenagrać wszystkie razem.
@@ -40,6 +41,9 @@ głowy przenagrywane po świetle wypełniającym z rdzenia, wynik niżej)
 - GitCloud Mesh: kadr ekranu OLED tylko z danymi przykładowymi, bez lokalizacji.
 
 ## Nie udało się / ograniczenia
+- Noc 10.12: panel (zmiany 09.12 to głównie strona domowa, której strona nie pokazuje; dyspozytor na głównej cofnięty
+  do kolumny pulpitu) i pilot 3.230.0 (poprawka dźwięku, ekrany bez zmian) bez nowych kadrów. Głowy: nowa klatka
+  Tony'ego różni się od starej o 3 jednostki na policzku (mniej pomarańczu), na oko ta sama; zostają stare pliki.
 - Pilot: wiersz trybów ze sprawą w toku jeszcze nie występuje w scenariuszu.
 
 ## SEO (Marek, obchód 06.12)
