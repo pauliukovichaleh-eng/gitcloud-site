@@ -1,12 +1,14 @@
 # Plan prowadzenia strony (aktualizowany co noc)
 
-Ostatnia noc: 2026-12-10 (dziennik: czaty asystenta AI kartami konsoli pulpitu, limity modeli w bramce LLM;
-głowy Tony'ego bez widocznej zmiany po skórze z rdzenia, niżej; opis projektu Pulpit uzupełniony o karty czatów)
+Ostatnia noc: 2026-12-11 (głowy przenagrane: włosy Sally, nos i powieki Tony'ego, ciemny i jasny ton, filmy;
+dziennik 3 wpisy: włosy z przed/po, głowy reagują na rozmowę, uprawnienia agentów; opis Agentów AI o reakcjach głów;
+wyjscie.py nie pisze już nieużywanych plakatów glowa-tony/glowa-buzz)
 
 ## Nieaktualne
 - Panel (nagrać razem, `faketime '<data> 13:35'`, `DARK`, bez pogody, port 18933, bo 18932 zajęty od 30.11): główna
   od 02-07.12 (Odporność pierwsza, wątroba i tarcza, DNA pod wątrobą zawsze, „Organizm” zamiast DNA/hormonów/
-  mikrobiomu, samopoczucie w tarczy), Infra z przyciskami, Ustawienia jedną stroną; film panel.mp4 (widżet Claude
+  mikrobiomu, samopoczucie w tarczy), Infra z przyciskami, Ustawienia jedną stroną, od 10.12 zakładka „Prawa”
+  obok „Agenci · Modele” (tabela zgód agentów; sama jedna etykieta nie uzasadnia osobnego nagrania); film panel.mp4 (widżet Claude
   sprzed 28.11, `rolik_panel.py`), okładki i agenci.mp4 z nagłówkami wersalikami sprzed 20.11. Fake-dane wątroby
   i tarczy sprawdzić w fake_dec.py / fake_sec.py. Grupa „panel” w host/site-refresh nie patrzy na gitcloud-core
   (static, gate), choć wygląd panelu zmienia się głównie tam: dopisać do źródeł grupy.
@@ -27,7 +29,9 @@ głowy Tony'ego bez widocznej zmiany po skórze z rdzenia, niżej; opis projektu
 - Mózg, serce, płuca, wątroba i tarcza (rdzeń: organ.js, lungs.js, heart.js, liver.js, shield.js): kadr lub krótka pętla organów na danych przykładowych
   na stronę Panelu; stoisko `organ-shot` w rdzeniu może być przepisem.
 - Panel: zakładka „Ćwiczenia” agentów i tabela ćwiczeń w Infra: kadr na stronę Platforma danych (`final.py … cwiczenia`).
-- Głowy: od 26.11 dolne zęby i język przy „n/l”; klipy emocji mają usta zamknięte. Pomysł: klip mówiącej głowy.
+- Głowy: od 26.11 dolne zęby i język przy „n/l”, od 10.12 reakcje w rozmowie (źrenice, odblask, soczewka Tony'ego,
+  ramiona, oddech przed odpowiedzią); klipy emocji mają usta zamknięte i nie słuchają. Pomysł: klip rozmowy, jeśli
+  head.js da w ?clip stan „słucha”/„mówi” bez dźwięku.
 - Jasny motyw: wpis „ten sam agent w dwóch motywach”; pilot ma motywy biały, szary, czarny, grafitowy. render.py
   motywu nie przełącza (sprawdzone 09.12): motyw ustawia pole `thm` wiadomości przywracania ustawień (pilot.h),
   dodać ją do DEMO w render.py dla kadru w jasnym motywie.
@@ -41,12 +45,10 @@ głowy Tony'ego bez widocznej zmiany po skórze z rdzenia, niżej; opis projektu
 - GitCloud Mesh: kadr ekranu OLED tylko z danymi przykładowymi, bez lokalizacji.
 
 ## Nie udało się / ograniczenia
-- Noc 10.12: panel (zmiany 09.12 to głównie strona domowa, której strona nie pokazuje; dyspozytor na głównej cofnięty
-  do kolumny pulpitu) i pilot 3.230.0 (poprawka dźwięku, ekrany bez zmian) bez nowych kadrów. Głowy: nowa klatka
-  Tony'ego różni się od starej o 3 jednostki na policzku (mniej pomarańczu), na oko ta sama; zostają stare pliki.
+- Noc 11.12: panel bez nowych kadrów (jedyna widoczna zmiana to etykieta zakładki „Prawa”, wyżej).
 - Pilot: wiersz trybów ze sprawą w toku jeszcze nie występuje w scenariuszu.
 
-## SEO (Marek, obchód 06.12)
+## SEO (Marek, obchód 06.12; nowego obchodu brak)
 - Title > 70 znaków tylko na głównej PL/EN/RU (80/85/78): zostaje, to pozycjonowanie właściciela.
 
 ## Pomysły

@@ -344,7 +344,7 @@
       ],
       "gallery_note": "Nagranie i zrzuty panelu uruchomionego na danych przykładowych: wymyślony dziennik spraw i wymyślone wyniki agentów, bez połączenia z bazą i siecią; brakujące polskie napisy interfejsu przetłumaczone, w nagraniu ukryta lista harmonogramu.",
       "problem": "Rutynowe sprawy (alarmy, poczta, terminy, aktualizacje) zabierały czas każdego dnia, a jeden ogólny asystent mylił kompetencje.",
-      "solution": "Każdy agent ma swoją rolę, umiejętności i pamięć decyzji. Sprawy oczywiste agent rozstrzyga sam, resztę dostaję w panelu jako kartę z wariantami. Pisanie do ludzi, naprawy i zmiany w kodzie wykonuje Claude w osobnych sesjach. Każda sprawa trafia do dziennika: kto, co, dlaczego i z jakim wynikiem. Agenci mówią głosem, a twarze 3D (three.js) poruszają ustami zgodnie z mową.",
+      "solution": "Każdy agent ma swoją rolę, umiejętności i pamięć decyzji. Sprawy oczywiste agent rozstrzyga sam, resztę dostaję w panelu jako kartę z wariantami. Pisanie do ludzi, naprawy i zmiany w kodzie wykonuje Claude w osobnych sesjach. Każda sprawa trafia do dziennika: kto, co, dlaczego i z jakim wynikiem. Agenci mówią głosem, a twarze 3D (three.js) poruszają ustami zgodnie z mową i reagują na rozmowę: słuchając, rozszerzają źrenice, przed odpowiedzią biorą oddech, akcenty zaznaczają brwiami i ramionami.",
       "stack": [
         "Python",
         "FastAPI",
