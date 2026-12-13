@@ -1,7 +1,7 @@
 # Plan prowadzenia strony (aktualizowany co noc)
 
-Ostatnia noc: 2026-12-12 (głowy bez przenagrania: szyja Buzza bez śladu starego kołnierza i blask na gałce oka widać
-dopiero w powiększeniu; dziennik 3 wpisy: ucho głów świeci przy słuchaniu, integralność kontenerów, spokojniejszy pulpit)
+Ostatnia noc: 2026-12-13 (panel bez przenagrania: zmieniły się tylko ekrany, których nie ma na stronie; dziennik
+3 wpisy: Tony powtarza upadłe zadanie, ucho agentów w telefonie, szybkość panelu na telefonie; opis Agentów AI PL/EN/RU)
 
 ## Nieaktualne
 - Panel (nagrać razem, `faketime '<data> 13:35'`, `DARK`, bez pogody, port 18933): główna od 02-07.12 (Odporność,
@@ -31,12 +31,14 @@ dopiero w powiększeniu; dziennik 3 wpisy: ucho głów świeci przy słuchaniu, 
   dodać ją do DEMO w render.py dla kadru w jasnym motywie.
 - Pilot: twarze Tony i Buzz w oknie rozmowy (3.227.2); dodać kadr Buzza.
 - Nowy projekt w katalogu: kandydat GitCloud OS (instalator, kreator kont), PL/EN/RU.
-- Przy nagraniu panelu: licznik „Teraz ważne” na ikonie menu, Ctrl+K, okna Issue/PR GitHub, tabele z filtrami.
+- Przy nagraniu panelu: blok szybkości stron w Infra (od 12.12, pusty jako wiersz tabeli); licznik „Teraz ważne” na ikonie menu, Ctrl+K, okna Issue/PR GitHub, tabele z filtrami.
 - Ćwiczenia na maszynie testowej (od 07-08.12): szczepy awarii, nawrót ze źródłem (timer systemd, cron), noc placebo
   bez awarii; wpis techniczny na stronę Agentów lub Platformy danych.
 - GitCloud Mesh: kadr ekranu OLED tylko z danymi przykładowymi, bez lokalizacji.
 
 ## Nie udało się / ograniczenia
+- Noc 13.12: grupa „panel” bez kadrów; zmiany w Infra (blok szybkości) i na ekranie niepublicznym, a Infra nie ma
+  osobnego kadru na stronie.
 - Noc 12.12: głowy nie przenagrane (zmiany szyi Buzza i bliku oka różnią się o 3-5 jednostek, na stronie niewidoczne);
   przy następnej widocznej zmianie głów przenagrać wszystkie, poprawki wejdą razem.
 - Pilot: wiersz trybów ze sprawą w toku jeszcze nie występuje w scenariuszu.
