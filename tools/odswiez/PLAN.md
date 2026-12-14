@@ -1,7 +1,7 @@
 # Plan prowadzenia strony (aktualizowany co noc)
 
-Ostatnia noc: 2026-12-13 (panel bez przenagrania: zmieniły się tylko ekrany, których nie ma na stronie; dziennik
-3 wpisy: Tony powtarza upadłe zadanie, ucho agentów w telefonie, szybkość panelu na telefonie; opis Agentów AI PL/EN/RU)
+Ostatnia noc: 2026-12-14 (panel i ISP bez przenagrania: zmiany na ekranach spoza strony i martwy kod; dziennik
+3 wpisy: kolejka scaleń CI, tarcza widzi ukryty tekst i rozbrojone linki, 208 reguł logów z przykładami)
 
 ## Nieaktualne
 - Panel (nagrać razem, `faketime '<data> 13:35'`, `DARK`, bez pogody, port 18933): główna od 02-07.12 (Odporność,
@@ -26,24 +26,24 @@ Ostatnia noc: 2026-12-13 (panel bez przenagrania: zmieniły się tylko ekrany, k
 - Głowy: od 26.11 dolne zęby i język przy „n/l”, od 10.12 reakcje w rozmowie (źrenice, odblask, soczewka Tony'ego,
   ramiona, oddech przed odpowiedzią), od 11.12 świecące ucho przy słuchaniu i myśleniu; klipy emocji mają usta
   zamknięte i nie słuchają. Pomysł: klip rozmowy, jeśli head.js da w ?clip stan „słucha”/„mówi” bez dźwięku.
-- Jasny motyw: wpis „ten sam agent w dwóch motywach”; pilot ma motywy biały, szary, czarny, grafitowy. render.py
-  motywu nie przełącza (sprawdzone 09.12): motyw ustawia pole `thm` wiadomości przywracania ustawień (pilot.h),
-  dodać ją do DEMO w render.py dla kadru w jasnym motywie.
+- Jasny motyw: wpis „ten sam agent w dwóch motywach”; kadr pilota w jasnym motywie wymaga pola `thm` (pilot.h)
+  w DEMO render.py (dziś motywu nie przełącza).
 - Pilot: twarze Tony i Buzz w oknie rozmowy (3.227.2); dodać kadr Buzza.
 - Nowy projekt w katalogu: kandydat GitCloud OS (instalator, kreator kont), PL/EN/RU.
-- Przy nagraniu panelu: blok szybkości stron w Infra (od 12.12, pusty jako wiersz tabeli); licznik „Teraz ważne” na ikonie menu, Ctrl+K, okna Issue/PR GitHub, tabele z filtrami.
+- Przy nagraniu panelu: blok szybkości w Infra (od 12.12), licznik „Teraz ważne”, Ctrl+K, okna Issue/PR, filtry.
 - Ćwiczenia na maszynie testowej (od 07-08.12): szczepy awarii, nawrót ze źródłem (timer systemd, cron), noc placebo
   bez awarii; wpis techniczny na stronę Agentów lub Platformy danych.
 - GitCloud Mesh: kadr ekranu OLED tylko z danymi przykładowymi, bez lokalizacji.
 
 ## Nie udało się / ograniczenia
-- Noc 13.12: grupa „panel” bez kadrów; zmiany w Infra (blok szybkości) i na ekranie niepublicznym, a Infra nie ma
-  osobnego kadru na stronie.
+- Noce 13-14.12: grupa „panel” bez kadrów; zmiany tylko w Infra (bez osobnego kadru) i na ekranach niepublicznych.
+  Zmiana /bezopasnost 13.12 (kadry i wideo alarmu na stronie) dotyczy prywatnych kamer: do kadrów tarczy brać tylko
+  listę zdarzeń z fake_sec.py, bez podglądu alarmu.
 - Noc 12.12: głowy nie przenagrane (zmiany szyi Buzza i bliku oka różnią się o 3-5 jednostek, na stronie niewidoczne);
   przy następnej widocznej zmianie głów przenagrać wszystkie, poprawki wejdą razem.
 - Pilot: wiersz trybów ze sprawą w toku jeszcze nie występuje w scenariuszu.
 
-## SEO (Marek, obchód 06.12; nowego obchodu brak, raport ważny do 14.12)
+## SEO (Marek, obchód 13.12, 60 stron; raport ważny do 21.12)
 - Title > 70 znaków tylko na głównej PL/EN/RU (80/85/78): zostaje, to pozycjonowanie właściciela.
 
 ## Pomysły
