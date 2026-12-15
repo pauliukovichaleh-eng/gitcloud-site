@@ -1,7 +1,8 @@
 # Plan prowadzenia strony (aktualizowany co noc)
 
-Ostatnia noc: 2026-12-14 (panel i ISP bez przenagrania: zmiany na ekranach spoza strony i martwy kod; dziennik
-3 wpisy: kolejka scaleń CI, tarcza widzi ukryty tekst i rozbrojone linki, 208 reguł logów z przykładami)
+Ostatnia noc: 2026-12-15 (panel bez przenagrania: blok „Rozbiory” rozwijany niżej kadru /agenty, adres głów
+niewidoczny; dziennik 3 wpisy: wynik nocy jedną linią, panel z powrotem w limitach czasu i wagi, CI przy awarii
+wyboru testów puszcza pełny zestaw)
 
 ## Nieaktualne
 - Panel (nagrać razem, `faketime '<data> 13:35'`, `DARK`, bez pogody, port 18933): główna od 02-07.12 (Odporność,
@@ -36,7 +37,7 @@ Ostatnia noc: 2026-12-14 (panel i ISP bez przenagrania: zmiany na ekranach spoza
 - GitCloud Mesh: kadr ekranu OLED tylko z danymi przykładowymi, bez lokalizacji.
 
 ## Nie udało się / ograniczenia
-- Noce 13-14.12: grupa „panel” bez kadrów; zmiany tylko w Infra (bez osobnego kadru) i na ekranach niepublicznych.
+- Noce 13-15.12: grupa „panel” bez kadrów; zmiany w Infra, niżej kadru /agenty i na ekranach niepublicznych.
   Zmiana /bezopasnost 13.12 (kadry i wideo alarmu na stronie) dotyczy prywatnych kamer: do kadrów tarczy brać tylko
   listę zdarzeń z fake_sec.py, bez podglądu alarmu.
 - Noc 12.12: głowy nie przenagrane (zmiany szyi Buzza i bliku oka różnią się o 3-5 jednostek, na stronie niewidoczne);
@@ -47,6 +48,8 @@ Ostatnia noc: 2026-12-14 (panel i ISP bez przenagrania: zmiany na ekranach spoza
 - Title > 70 znaków tylko na głównej PL/EN/RU (80/85/78): zostaje, to pozycjonowanie właściciela.
 
 ## Pomysły
+- Pulpit: okno „Samopoczucie” (od 14.12 linie słowami, trójkąty alarmów monitoringu, „napraw pierwsze, będzie N”)
+  i wynik nocy w jednej linii: kadr dopiero z przepisem nagrania pulpitu (patrz Nieaktualne).
 - Krótki film „noc w GitCloud”: zadania nocne (kopie, przegląd kodu, łatki, dokumentacja) na danych przykładowych.
 - Strona Dyżurny admin: grupowanie błędów w logach jako schemat, bez prawdziwych logów (od 11.12 mieszana grupa
   dzieli się na epizody, każdy z własną regułą).
