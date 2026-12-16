@@ -40,8 +40,8 @@
   --gc-magenta:#7a7a7a; --gc-magenta-rgb:122,122,122;
   --gc-c-ok:#4a7c59; --gc-c-ok-rgb:74,124,89;
   --gc-c-ok-t:#3b6948; --gc-c-ok-t-rgb:59,105,72;
-  --gc-c-warn:#c96442; --gc-c-warn-rgb:201,100,66;
-  --gc-c-warn-t:#9a4a28; --gc-c-warn-t-rgb:154,74,40;
+  --gc-c-warn:#a87a32; --gc-c-warn-rgb:168,122,50;
+  --gc-c-warn-t:#7d5a1e; --gc-c-warn-t-rgb:125,90,30;
   --gc-c-crit:#b3261e; --gc-c-crit-rgb:179,38,30;
   --gc-c-crit-t:#a1201a; --gc-c-crit-t-rgb:161,32,26;
   --gc-rim-top:linear-gradient(180deg, rgba(255,255,255,.95) 0 1px, transparent 1px);

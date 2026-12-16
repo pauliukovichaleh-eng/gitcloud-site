@@ -66,7 +66,8 @@ if LIGHT:
     sys.exit(0)
 
 # 2) filmy i plakaty (plakat = pierwsza klatka: film startuje bez skoku, wszyscy z otwartymi oczami)
-jobs = [(f"glowa-{n}", lambda i, w=w: single(w, i)) for w, n in WHO] + [("glowy", trio)]
+POSTERS = {"glowa-sally", "glowy"}   # 11.12.2026: tylko plakaty, których używa strona (projects.json, og); reszta skasowana w 5b76949
+jobs = [(f"glowa-{n}",lambda i, w=w: single(w, i)) for w, n in WHO] + [("glowy", trio)]
 for name, mk in jobs:
     d = T / name
     d.mkdir(parents=True, exist_ok=True)
@@ -76,5 +77,6 @@ for name, mk in jobs:
     subprocess.run(["nice", "-n", "19", "ffmpeg", "-y", "-loglevel", "error", "-threads", "2", "-framerate", "15",
                     "-i", str(d / "%03d.png"), "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-pix_fmt", "yuv420p",
                     "-movflags", "+faststart", "-an", str(mp4)], check=True)
-    mk(0).save(SITE / f"projekty/{name}.jpg", quality=86)
+    if name in POSTERS:
+        mk(0).save(SITE / f"projekty/{name}.jpg", quality=86)
     print(name, mp4.stat().st_size // 1024, "KB")
