@@ -6,7 +6,7 @@ const en: Dict = {
   locale: 'en_US',
   inLanguage: 'en',
   meta: {
-    title: 'Aleh Pauliukovich: engineer and developer, systems, networks and AI agents | GitCloud',
+    title: 'Aleh Pauliukovich: systems, networks and AI agents | GitCloud',
     description: 'Systems and network administration automated with AI: Proxmox, OPNsense, Linux, AI agents and Shoper stores. Projects with the task, solution and result.',
   },
   ui: {

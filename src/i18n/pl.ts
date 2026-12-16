@@ -6,7 +6,7 @@ export default {
   locale: 'pl_PL',
   inLanguage: 'pl-PL',
   meta: {
-    title: 'Aleh Pauliukovich: inżynier i programista, systemy, sieci i agenci AI | GitCloud',
+    title: 'Aleh Pauliukovich: systemy, sieci i agenci AI | GitCloud',
     description: 'Administracja systemów i sieci z automatyzacją AI: Proxmox, OPNsense, Linux, agenci AI i sklepy na Shoperze. Projekty z zadaniem, rozwiązaniem i wynikiem.',
   },
   ui: {

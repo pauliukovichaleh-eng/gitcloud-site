@@ -6,7 +6,7 @@ const ru: Dict = {
   locale: 'ru_RU',
   inLanguage: 'ru',
   meta: {
-    title: 'Aleh Pauliukovich: инженер и разработчик, системы, сети и AI-агенты | GitCloud',
+    title: 'Aleh Pauliukovich: системы, сети и AI-агенты | GitCloud',
     description: 'Администрирование систем и сетей с автоматизацией на AI: Proxmox, OPNsense, Linux, AI-агенты и магазины на Shoper. Проекты с задачей, решением и итогом.',
   },
   ui: {
