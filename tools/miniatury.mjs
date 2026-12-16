@@ -30,8 +30,11 @@ async function make(src, dir, width, quality, px) {
 
 const sizes = {};
 const width = async (src) => { if (existsSync(join(PUB, src))) sizes[src] = (await sharp(join(PUB, src)).metadata()).width; };
+// okładki w innym języku (image / image_tel w projects.i18n.json) dostają takie same kopie jak polskie
+const tr = JSON.parse(readFileSync('src/data/projects.i18n.json', 'utf8'));
+const covers = (p) => [p, tr.en?.[p.slug], tr.ru?.[p.slug]].flatMap((o) => [o?.image, o?.image_tel]).filter(Boolean);
 for (const p of projects) {
-  for (const img of [p.image, p.image_tel]) if (img && !p.pixelated) { await make(img, out.karta, 760, 72); await width(img); }
+  for (const img of covers(p)) if (!p.pixelated) { await make(img, out.karta, 760, 72); await width(img); }
   for (const [i, g] of (p.gallery || []).entries()) {
     await make(g.src, out.mini, 240, 70, g.pixelated);
     if (i === 0) {

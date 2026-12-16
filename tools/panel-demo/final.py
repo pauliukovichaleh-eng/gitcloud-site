@@ -4,6 +4,12 @@ from playwright.sync_api import sync_playwright
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rolik_common import PL, TR, HIDE, CYR, DARK
 base, out = sys.argv[1], sys.argv[2]   # [modele]
+JEZYK = os.environ.get("JEZYK", "pl")   # 16.12.2026: okładki EN/RU; panel zna te języki, polskie zamiany tylko dla pl
+if JEZYK == "en":   # napisy, których panel jeszcze nie ma po angielsku
+    PL = [["меньше: ", "least: "], ["вызовы", "calls"], ["ответов", "answers"], ["сломано", "broken"], ["отказов", "refusals"],
+          ["Лимиты и маршруты", "Limits and routes"], ["Расход", "Spend"], ["Прогоны", "Runs"]]
+elif JEZYK == "ru":
+    PL = []
 SHOTS = [  # (имя, путь, ширина, высота, высота кадра)
     ("panel-agenci", "/agenty", 1440, 900, 790),
     ("panel-tony", "/agenty/tony", 1440, 900, 625),
@@ -72,7 +78,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--host-resolver-rules=MAP my.gitcloud.pl 127.0.0.1"])
     for name, path, w, h, ch in SHOTS:
         ctx = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=2 if w < 500 else int(os.environ.get("DSF", "1")), **({} if mode in LIGHT else DARK))
-        ctx.add_cookies([{"name": "gc_lang", "value": "pl", "url": base}])
+        ctx.add_cookies([{"name": "gc_lang", "value": JEZYK, "url": base}])
         # ton tylko w tej przeglądarce (28.11.2026: także ciemny — panel bierze ton ze wspólnego pliku hosta, a nie z motywu
         # systemu, więc same DARK dawały jasny kadr); zapis tonu na serwer (POST /tone) — odcięty, to wspólny plik hosta
         tone = "light" if mode in LIGHT else "dark"
@@ -185,6 +191,11 @@ with sync_playwright() as p:
         else:
             cyr[name] = pg.evaluate(CYR, {"y": 0, "h": ch, "w": w})
             pg.screenshot(path=f"{out}/{name}.png", clip={"x": 0, "y": 0, "width": w, "height": ch})
+        if name == "panel-modele" and os.environ.get("DSF") == "2":   # okładka karty „Panel operacyjny” z tego zrzutu (README)
+            from PIL import Image
+            k = Image.open(f"{out}/{name}.png").convert("RGB").crop((190, 156, 1470, 876))
+            k.paste(k.crop((0, 152, 1280, 153)).resize((1280, 152)), (0, 0))
+            k.save(f"{out}/panel-okladka.png")
         print(name, "hscroll:", hs)
         ctx.close()
     b.close()
