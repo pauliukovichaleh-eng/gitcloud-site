@@ -13,21 +13,24 @@ export function wideoNaEkranie(start = (f: () => void) => f()) {
   if (telefon.matches) return;
   const vio = new IntersectionObserver((es) => es.forEach((e) => {
     const v = e.target as HTMLVideoElement;
-    if (e.isIntersecting && !reduce) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+    if (!e.isIntersecting || reduce) v.pause();
+    // telefon sprawdzany na bieżąco: strona otwarta poziomo i obrócona do pionu też nie gra sama
+    else if (!telefon.matches) { v.preload = 'auto'; v.play().catch(() => {}); }
   }), { threshold: 0.35 });
   start(() => document.querySelectorAll<HTMLVideoElement>('video[data-inview]').forEach((v) => vio.observe(v)));
 }
 
 // dotknięcie play na telefonie → pełny ekran (iOS: własny odtwarzacz), wyjście z niego zatrzymuje film
 export function pelnyEkranNaTelefonie() {
+  let nasz: HTMLVideoElement | null = null; // film w pełnym ekranie otwartym tutaj; pełny ekran z kontrolek na komputerze gra dalej
   document.addEventListener('play', (e) => {
     const v = e.target;
     if (!(v instanceof HTMLVideoElement) || !telefon.matches || document.fullscreenElement) return;
-    if (v.requestFullscreen) v.requestFullscreen().then(() => screen.orientation?.lock?.('landscape').catch(() => {})).catch(() => {});
+    if (v.requestFullscreen) v.requestFullscreen().then(() => { nasz = v; return screen.orientation?.lock?.('landscape'); }).catch(() => {});
     else (v as Pelny).webkitEnterFullscreen?.();
   }, true);
   document.addEventListener('fullscreenchange', () => {
-    if (!document.fullscreenElement) document.querySelectorAll('video').forEach((v) => v.pause());
+    if (!document.fullscreenElement) { nasz?.pause(); nasz = null; }
   });
 }
 
