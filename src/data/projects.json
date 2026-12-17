@@ -26,6 +26,7 @@
       "year": "2026",
       "status": "Zakończony, wersja demonstracyjna na wymyślonych danych",
       "image": "/img/projekty/isp-okladka.webp",
+      "image_tel": "/img/projekty/isp-okladka-tel.webp",
       "image_alt": "Konsola GitCloud: pulpit alertów w wersji demonstracyjnej",
       "gallery": [
         {
@@ -532,6 +533,7 @@
       "year": "2026",
       "status": "W codziennym użyciu na komputerze i telefonie",
       "image": "/img/projekty/panel-okladka.webp",
+      "image_tel": "/img/projekty/panel-okladka-tel.webp",
       "image_alt": "Karty decyzji w panelu na komputerze i telefonie: pytania agentów z wariantami, dane przykładowe",
       "gallery": [
         {
