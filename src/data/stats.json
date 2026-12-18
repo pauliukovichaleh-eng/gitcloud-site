@@ -1,8 +1,5 @@
 {
-  "_opis": "Liczby w pasku KPI. Odświeżenie: tools/stats.sh (liczy commity w lokalnych repozytoriach GitCloud). sections = widoki konsoli ISP w wersji demo, każdy sprawdzony (HTTP 200). useme = liczniki z publicznego profilu Useme (umowy, zakończone, sporne); bez opinii tekstowych, dopóki ich nie ma.",
-  "measured": "2026-12-18",
-  "sections": 56,
-  "commits": 11400,
+  "_opis": "Liczniki z publicznego profilu Useme (umowy, zakończone, sporne); bez opinii tekstowych, dopóki ich nie ma.",
   "useme": {
     "measured": "2026-12-07",
     "url": "https://useme.com/pl/roles/contractor/aleh-pauliukovich,621653/",
