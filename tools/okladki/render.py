@@ -19,6 +19,9 @@ GALERIA = {
     "mesh": [("mesh-pin", "mesh-pin"), ("mesh-fork", "mesh-fork")],
     "pracodawca": [("pracodawca-dostep", "pracodawca-dostep"), ("pracodawca-przeglad", "pracodawca-przeglad")],
 }
+# Schematy z okładką komputerową webp (zrzut 1280x720, q86) i PL/EN/RU: tylko render, galerii nie mają.
+WEBP = {"llm": [("llm-router", "llm-router-okladka"), ("llm-router-en", "llm-router-okladka-en"),
+                ("llm-router-ru", "llm-router-okladka-ru")]}
 # Makiety zleceń i schematy narysowane ciemnym panelem mają wersję pionową dla telefonów (pole "tel" w galerii): ta sama strona w oknie
 # TEL px (układ z @media w tel.css), zrzut 2x → <nazwa>-tel.webp. platforma = tylko pion (okładka komputerowa jest webp).
 TEL = {
@@ -27,6 +30,7 @@ TEL = {
     "rdzen": [("rdzen", "rdzen-okladka"), *GALERIA["rdzen"]],
     "pracodawca": [("pracodawca", "pracodawca-okladka"), *GALERIA["pracodawca"]],
     "platforma": [("platforma", "platforma-okladka")],
+    **WEBP,
 }
 TEL_W = {"platforma": 450}  # własny układ 450x562; reszta (tel.css) 400
 only = set(sys.argv[1:])
@@ -42,6 +46,13 @@ with sync_playwright() as p:
             if i == 0 and key in NAMES:
                 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(big), "-vf", "scale=640:360", "-q:v", "4",
                                 str(OUT / f"{dst}-karta.jpg")], check=True)
+            print(dst)
+    for key, pages in WEBP.items():
+        if only and key not in only: continue
+        for src, dst in pages:
+            pg.goto((HERE / f"{src}.html").as_uri()); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "png_pipe", "-i", "-", "-c:v", "libwebp",
+                            "-quality", "86", str(OUT / f"{dst}.webp")], input=pg.screenshot(), check=True)
             print(dst)
     # niskie okno: pełny zrzut ma wysokość treści, a nie okna
     pg = b.new_page(device_scale_factor=2)

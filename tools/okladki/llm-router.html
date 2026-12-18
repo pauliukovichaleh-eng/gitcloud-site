@@ -1,0 +1,35 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="schemat.css"><link rel="stylesheet" href="tel.css">
+<!-- Okładka projektu „Router modeli AI” (18.12.2026, karta #3839): kod prosi o zadanie, router wybiera wykonawcę wg trasy,
+     poufności i kwot. Bez zrzutów, kluczy, adresów i nazw maszyn. Lewy górny róg pusty (etykieta kategorii).
+     Render: tools/okladki/render.py llm → public/img/projekty/llm-router-okladka.webp -->
+<style>.bg{background:radial-gradient(900px 560px at 50% 0%,#10303a 0,#030408 72%)}
+.col{top:30px;bottom:84px;width:340px}
+.col .m{flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;padding:0 22px;font-size:25px}
+.col .m small{margin:0;font-size:17px}
+.col.l .m b{font:600 25px JBM,monospace;color:#e3e9f2}
+.arr{top:30px;bottom:84px;width:56px}
+.core{left:456px;top:30px;bottom:84px;width:296px;flex-direction:column;gap:12px;font-size:38px}
+.core small{font:500 17px/1.4 JBM,monospace;color:#9fb3c8;text-align:center;letter-spacing:0;padding:0 18px}
+.acc{bottom:30px;font-size:19px;white-space:nowrap}
+.acc b{color:#b88bd0}
+@media (max-width:600px){.p .col.l .m b{font-size:21px}.p .core small{font-size:16px}.p .acc{font-size:16px}}</style></head><body><div class="bg">
+<div class="ph">jedno wejście · wiele modeli</div>
+<div class="p">
+ <div class="col l" style="left:40px"><h3>Zadanie</h3>
+  <div class="m"><b>score</b><small>ocena ofert</small></div>
+  <div class="m"><b>reply</b><small>odpowiedzi klientom</small></div>
+  <div class="m"><b>voice</b><small>asystent głosowy</small></div>
+  <div class="m"><b>digest</b><small>podsumowania</small></div>
+  <div class="m"><b>classify</b><small>sortowanie poczty</small></div>
+ </div>
+ <div class="arr" style="left:390px">→</div>
+ <div class="core"><span>router</span><small>trasa zadania · poufność · kwoty</small></div>
+ <div class="arr" style="left:762px">→</div>
+ <div class="col" style="left:828px"><h3>Wykonawca</h3>
+  <div class="m">Model lokalny<small>bez internetu, 0 zł</small></div>
+  <div class="m">Darmowe chmury<small>dzienne kwoty</small></div>
+  <div class="m">Subskrypcja Claude<small>progi zużycia</small></div>
+  <div class="m">Płatne API<small>dzienny limit kosztów</small></div>
+ </div>
+ <div class="acc"><span><b>●</b> kod prosi o zadanie</span><span><b>●</b> 20 % kwoty na ważne zadania</span><span><b>●</b> błąd → następny wykonawca</span></div>
+</div></div></body></html>

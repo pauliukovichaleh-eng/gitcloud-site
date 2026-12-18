@@ -589,6 +589,55 @@
       ]
     },
     {
+      "slug": "router-modeli-ai",
+      "category": "wlasne",
+      "title": "Router modeli AI: jedno wejście, wiele modeli",
+      "lead": "Kod prosi o zadanie (ocena, odpowiedź, głos), a router sam wybiera model, który je wykona: lokalny, darmowy w chmurze, z subskrypcji albo płatny, z filtrem poufności i dziennymi kwotami.",
+      "year": "2026",
+      "status": "Od 21.09.2026 na własnym serwerze",
+      "image": "/img/projekty/llm-router-okladka.webp",
+      "image_tel": "/img/projekty/llm-router-okladka-tel.webp",
+      "image_alt": "Pięć zadań (score, reply, voice, digest, classify) wchodzi do routera, który wybiera wykonawcę: model lokalny, darmowe chmury, subskrypcję Claude albo płatne API",
+      "gallery": [
+        {
+          "src": "/img/projekty/panel-modele.webp",
+          "tel": "/img/projekty/panel-modele-tel.webp",
+          "alt": "Panel modeli: salda kont, wywołania wg dni, udział modeli i ich wynik jakości"
+        },
+        {
+          "src": "/img/projekty/panel-modele-tel.webp",
+          "alt": "Strona modeli na telefonie"
+        }
+      ],
+      "gallery_note": "Zrzuty panelu uruchomionego na danych przykładowych: wymyślone wywołania modeli z kwotami, bez połączenia z bazą i siecią.",
+      "problem": "Skrypty i agenci wołali konkretne modele wprost: limit albo awaria jednego dostawcy zatrzymywały zadanie, koszty rosły bez kontroli, a dane prywatne mogły trafić do modelu, który uczy się na zapytaniach.",
+      "solution": "Biblioteka w Pythonie. Kod podaje nazwę zadania, nie modelu, a trasa zadania układa wykonawców od najtańszego i najszybszego do najmocniejszego: model lokalny, darmowe chmury, subskrypcja Claude, płatne API. W grupie obciążenie dzieli się według zużytej dziennej kwoty kont, a błąd lub limit przekłada wywołanie na następnego wykonawcę bez błędu dla kodu. Zadania masowe nie ruszają ostatnich 20 % kwoty, żeby starczyło dla ważnych. Poufność zadania (publiczne, wewnętrzne, prywatne, tajne) to twardy filtr trasy: dane tajne trafiają tylko do modelu lokalnego. Płatne modele mają dzienny limit kosztów, subskrypcja progi zużycia, a każde wywołanie trafia do dziennika.",
+      "stack": [
+        "Python",
+        "Ollama",
+        "Claude Agent SDK",
+        "PostgreSQL",
+        "SQLite",
+        "systemd"
+      ],
+      "role": "Projekt tras i zasad poufności, kod, testy, dziennik wywołań i strojenie kwot.",
+      "results": [
+        "23 zadania z własnymi trasami, jedno wejście dla wszystkich skryptów i agentów serwera",
+        "15 zadań oznaczonych jako prywatne nigdy nie trafia do darmowych modeli, które mogą uczyć się na zapytaniach",
+        "ok. 2900 linii kodu, ponad 90 testów, 181 commitów od 21.09.2026"
+      ],
+      "links": [
+        {
+          "href": "/projekty/panel-operacyjny/",
+          "label": "Panel operacyjny: strona modeli, salda i wynik jakości"
+        },
+        {
+          "href": "/projekty/agenci-ai/",
+          "label": "Agenci AI, którzy korzystają z routera"
+        }
+      ]
+    },
+    {
       "slug": "tarcza-gitcloud",
       "category": "wlasne",
       "title": "Tarcza GitCloud: ochrona poczty i czatów przed phishingiem",

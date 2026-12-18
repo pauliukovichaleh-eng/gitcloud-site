@@ -78,6 +78,31 @@
       "links_label": ["The AI agent team that asks these questions"],
       "gallery_alt": ["Answering an agent's question with one click: card details, a moment to undo, the result in the decision log, then the models page; screen recording, sample data", "Decision cards: agent questions with options, the recommended one starred, Claude limits and sessions alongside", "Card details, a Claude session with its task thread (a strip of steps, the current one highlighted) and the decision log with results", "Language models: account balances, calls by day, model shares and their quality scores", "Decision cards on a phone: answer with one tap", "The models page on a phone"]
     },
+    "router-modeli-ai": {
+      "title": "AI model router: one entry, many models",
+      "lead": "Code asks for a task (scoring, a reply, voice) and the router picks the model that runs it: local, free cloud, subscription or paid, with a privacy filter and daily quotas.",
+      "status": "On my own server since 21.09.2026",
+      "image_alt": "Five tasks (score, reply, voice, digest, classify) enter the router, which picks an executor: local model, free clouds, a Claude subscription or a paid API",
+      "problem": "Scripts and agents called specific models directly: one provider's limit or outage stopped the task, costs grew unchecked, and private data could end up in a model that trains on requests.",
+      "solution": "A Python library. Code names a task, not a model, and the task route lines up executors from the cheapest and fastest to the strongest: local model, free clouds, a Claude subscription, a paid API. Within a group the load is split by how much of each account's daily quota is used, and an error or limit moves the call to the next executor with no error for the calling code. Bulk tasks leave the last 20 % of quota alone so it lasts for important ones. A task's sensitivity (public, internal, private, secret) is a hard route filter: secret data only reaches a local model. Paid models have a daily cost cap, the subscription has usage thresholds, and every call goes into a log.",
+      "role": "Route and privacy design, code, tests, the call log and quota tuning.",
+      "results": [
+        "23 tasks with their own routes, one entry point for every script and agent on the server",
+        "15 tasks marked private never reach free models that may train on requests",
+        "about 2,900 lines of code, over 90 tests, 181 commits since 21.09.2026"
+      ],
+      "gallery_note": "Screenshots of the panel running on sample data: made-up model calls with amounts, no database or network connection.",
+      "links_label": [
+        "Operations panel: the models page, balances and quality score",
+        "AI agents that use the router"
+      ],
+      "gallery_alt": [
+        "The models panel: account balances, calls by day, model shares and their quality scores",
+        "The models page on a phone"
+      ],
+      "image": "/img/projekty/llm-router-okladka-en.webp",
+      "image_tel": "/img/projekty/llm-router-okladka-en-tel.webp"
+    },
     "pulpit-gitcloud": {
       "title": "GitCloud Desktop: a custom work environment with a console and files",
       "lead": "A Linux session built around the panel and the AI assistant: windows in a GitCloud frame, a live city background, console, files, photos and player in one style.",
@@ -315,6 +340,31 @@
       "gallery_note": "Запись и снимки панели, запущенной на примерных данных: вымышленные вопросы агентов и вымышленные вызовы моделей с суммами, без подключения к базе и сети; недостающие польские подписи переведены, личные элементы шапки скрыты.",
       "links_label": ["Команда AI-агентов, которая задаёт эти вопросы"],
       "gallery_alt": ["Ответ на вопрос агента одним кликом: подробности карточки, момент на отмену, итог в журнале решений, затем страница моделей; запись экрана, примерные данные", "Карточки решений: вопросы агентов с вариантами, рекомендуемый отмечен звёздочкой, рядом лимиты и сессии Claude", "Подробности карточки, сессия Claude с нитью дела (полоса шагов, текущий подсвечен) и журнал решений с итогами", "Языковые модели: балансы счетов, вызовы по дням, доли моделей и их оценки качества", "Карточки решений на телефоне: ответ одним касанием", "Страница моделей на телефоне"]
+    },
+    "router-modeli-ai": {
+      "title": "Роутер ИИ-моделей: один вход, много моделей",
+      "lead": "Код просит задачу (оценку, ответ, голос), а роутер сам выбирает модель, которая её выполнит: локальную, бесплатную облачную, по подписке или платную, с фильтром приватности и суточными квотами.",
+      "status": "С 21.09.2026 на собственном сервере",
+      "image_alt": "Пять задач (score, reply, voice, digest, classify) попадают в роутер, и он выбирает исполнителя: локальную модель, бесплатные облака, подписку Claude или платный API",
+      "problem": "Скрипты и агенты вызывали конкретные модели напрямую: лимит или сбой одного поставщика останавливали задачу, расходы росли без контроля, а личные данные могли попасть в модель, которая учится на запросах.",
+      "solution": "Библиотека на Python. Код называет задачу, а не модель, и маршрут задачи выстраивает исполнителей от самого дешёвого и быстрого к самому мощному: локальная модель, бесплатные облака, подписка Claude, платный API. Внутри группы нагрузка делится по доле израсходованной суточной квоты аккаунтов, а ошибка или лимит переводят вызов к следующему исполнителю без ошибки для кода. Массовые задачи не трогают последние 20 % квоты, чтобы хватило важным. Приватность задачи (публичная, внутренняя, личная, секретная): это жёсткий фильтр маршрута: секретные данные попадают только в локальную модель. У платных моделей суточный лимит затрат, у подписки пороги расхода, каждый вызов пишется в журнал.",
+      "role": "Проект маршрутов и правил приватности, код, тесты, журнал вызовов и настройка квот.",
+      "results": [
+        "23 задачи со своими маршрутами, один вход для всех скриптов и агентов сервера",
+        "15 задач, помеченных как личные, никогда не попадают в бесплатные модели, которые могут учиться на запросах",
+        "около 2900 строк кода, свыше 90 тестов, 181 коммит с 21.09.2026"
+      ],
+      "gallery_note": "Снимки панели, запущенной на примерных данных: выдуманные вызовы моделей с суммами, без подключения к базе и сети.",
+      "links_label": [
+        "Операционная панель: страница моделей, балансы и оценка качества",
+        "ИИ-агенты, которые пользуются роутером"
+      ],
+      "gallery_alt": [
+        "Панель моделей: балансы аккаунтов, вызовы по дням, доли моделей и их оценка качества",
+        "Страница моделей на телефоне"
+      ],
+      "image": "/img/projekty/llm-router-okladka-ru.webp",
+      "image_tel": "/img/projekty/llm-router-okladka-ru-tel.webp"
     },
     "pulpit-gitcloud": {
       "title": "Рабочий стол GitCloud: среда работы с консолью и файлами",
