@@ -91,14 +91,15 @@
         "15 tasks marked private never reach free models that may train on requests",
         "about 2,900 lines of code, over 90 tests, 181 commits since 21.09.2026"
       ],
-      "gallery_note": "Screenshots of the panel running on sample data: made-up model calls with amounts, no database or network connection.",
+      "gallery_note": "Screenshots of the panel running on sample data: made-up model calls with amounts, no database or network connection. The privacy filter diagram is drawn from the router documentation, with no keys or addresses.",
       "links_label": [
         "Operations panel: the models page, balances and quality score",
         "AI agents that use the router"
       ],
       "gallery_alt": [
         "The models panel: account balances, calls by day, model shares and their quality scores",
-        "The models page on a phone"
+        "The models page on a phone",
+        "Route privacy filter: public and internal tasks may go to any model, private ones to local and trusted (paid API, no training) models, secret ones only to local models"
       ],
       "image": "/img/projekty/llm-router-okladka-en.webp",
       "image_tel": "/img/projekty/llm-router-okladka-en-tel.webp"
@@ -354,14 +355,15 @@
         "15 задач, помеченных как личные, никогда не попадают в бесплатные модели, которые могут учиться на запросах",
         "около 2900 строк кода, свыше 90 тестов, 181 коммит с 21.09.2026"
       ],
-      "gallery_note": "Снимки панели, запущенной на примерных данных: выдуманные вызовы моделей с суммами, без подключения к базе и сети.",
+      "gallery_note": "Снимки панели, запущенной на примерных данных: выдуманные вызовы моделей с суммами, без подключения к базе и сети. Схема фильтра приватности нарисована по документации роутера, без ключей и адресов.",
       "links_label": [
         "Операционная панель: страница моделей, балансы и оценка качества",
         "ИИ-агенты, которые пользуются роутером"
       ],
       "gallery_alt": [
         "Панель моделей: балансы аккаунтов, вызовы по дням, доли моделей и их оценка качества",
-        "Страница моделей на телефоне"
+        "Страница моделей на телефоне",
+        "Фильтр приватности маршрута: публичные и внутренние задачи могут идти в любую модель, личные в локальные и доверенные (платное API без обучения), секретные только в локальные"
       ],
       "image": "/img/projekty/llm-router-okladka-ru.webp",
       "image_tel": "/img/projekty/llm-router-okladka-ru-tel.webp"

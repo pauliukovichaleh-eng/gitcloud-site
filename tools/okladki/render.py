@@ -21,7 +21,8 @@ GALERIA = {
 }
 # Schematy z okładką komputerową webp (zrzut 1280x720, q86) i PL/EN/RU: tylko render, galerii nie mają.
 WEBP = {"llm": [("llm-router", "llm-router-okladka"), ("llm-router-en", "llm-router-okladka-en"),
-                ("llm-router-ru", "llm-router-okladka-ru")]}
+                ("llm-router-ru", "llm-router-okladka-ru"),
+                ("llm-router-poufnosc", "llm-router-poufnosc")]}
 # Makiety zleceń i schematy narysowane ciemnym panelem mają wersję pionową dla telefonów (pole "tel" w galerii): ta sama strona w oknie
 # TEL px (układ z @media w tel.css), zrzut 2x → <nazwa>-tel.webp. platforma = tylko pion (okładka komputerowa jest webp).
 TEL = {

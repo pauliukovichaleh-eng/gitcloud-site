@@ -1,0 +1,36 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="schemat.css"><link rel="stylesheet" href="tel.css">
+<!-- Schemat do galerii projektu „Router modeli AI” (18.12.2026, karta #3863): twardy filtr poufności trasy.
+     Źródło: docs/AI.md routera (poziomy PRIVACY: local, trusted, open; wrażliwość public/internal, private, secret).
+     Bez kluczy, adresów i nazw maszyn. Render: tools/okladki/render.py llm → public/img/projekty/llm-router-poufnosc.webp (+ -tel) -->
+<style>.bg{background:radial-gradient(900px 560px at 50% 0%,#10303a 0,#030408 72%)}
+.g{position:absolute;left:40px;right:40px;top:34px;bottom:84px;display:grid;grid-template-columns:250px repeat(3,1fr);grid-template-rows:auto repeat(3,1fr);gap:12px}
+.g h3{margin:0;font:600 17px/1.35 JBM,monospace;letter-spacing:.1em;text-transform:uppercase;color:#7d8ba3;display:flex;flex-direction:column;justify-content:end}
+.g h3 small{font:500 15px JBM,monospace;letter-spacing:0;text-transform:none;color:#9fb3c8}
+.g .r{border-radius:14px;background:#0d1320;display:flex;flex-direction:column;justify-content:center;padding:0 20px;font-size:25px;font-weight:600}
+.g .r small{font:500 16px JBM,monospace;color:#7d8ba3;margin-top:2px}
+.g .c{border-radius:14px;display:flex;align-items:center;justify-content:center;gap:12px;font:600 24px JBM,monospace}
+.g .y{background:rgba(95,184,194,.16);color:#8fd6de}
+.g .n{background:#0a0e17;color:#4a566b}
+.acc{bottom:30px;font-size:19px;white-space:nowrap}
+.acc b{color:#b88bd0}
+@media (max-width:600px){
+ .p .g{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0}
+ .p .g h3{grid-column:1/-1;margin-top:6px!important}
+ .p .g h3.k{grid-column:auto;font-size:13px;text-align:center}
+ .p .g .r{grid-column:1/-1;min-height:0;padding:10px 14px;font-size:21px}
+ .p .g .c{min-height:44px;font-size:20px}
+ .p .g .e{display:none}
+ .p .acc{white-space:normal;font-size:16px}}</style></head><body><div class="bg">
+<div class="ph">filtr poufności trasy</div>
+<div class="p">
+ <div class="g">
+  <h3 class="e">Zadanie</h3>
+  <h3 class="k">Lokalny<small>Ollama, subskrypcja</small></h3>
+  <h3 class="k">Zaufany<small>płatne API, bez uczenia</small></h3>
+  <h3 class="k">Otwarty<small>darmowe chmury</small></h3>
+  <div class="r">publiczne, wewnętrzne<small>wszystkie modele</small></div><div class="c y">tak</div><div class="c y">tak</div><div class="c y">tak</div>
+  <div class="r">prywatne<small>15 zadań oznaczonych</small></div><div class="c y">tak</div><div class="c y">tak</div><div class="c n">nie</div>
+  <div class="r">tajne<small>tylko lokalnie</small></div><div class="c y">tak</div><div class="c n">nie</div><div class="c n">nie</div>
+ </div>
+ <div class="acc"><span><b>●</b> filtr jest twardy: kolejność tras go nie omija</span><span><b>●</b> dane prywatne nie uczą cudzych modeli</span></div>
+</div></div></body></html>

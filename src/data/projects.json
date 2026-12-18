@@ -607,9 +607,14 @@
         {
           "src": "/img/projekty/panel-modele-tel.webp",
           "alt": "Strona modeli na telefonie"
+        },
+        {
+          "src": "/img/projekty/llm-router-poufnosc.webp",
+          "tel": "/img/projekty/llm-router-poufnosc-tel.webp",
+          "alt": "Filtr poufności trasy: zadania publiczne i wewnętrzne mogą trafić do każdego modelu, prywatne do lokalnych i zaufanych (płatne API bez uczenia), tajne tylko do lokalnych"
         }
       ],
-      "gallery_note": "Zrzuty panelu uruchomionego na danych przykładowych: wymyślone wywołania modeli z kwotami, bez połączenia z bazą i siecią.",
+      "gallery_note": "Zrzuty panelu uruchomionego na danych przykładowych: wymyślone wywołania modeli z kwotami, bez połączenia z bazą i siecią. Schemat filtra poufności narysowany na podstawie dokumentacji routera, bez kluczy i adresów.",
       "problem": "Skrypty i agenci wołali konkretne modele wprost: limit albo awaria jednego dostawcy zatrzymywały zadanie, koszty rosły bez kontroli, a dane prywatne mogły trafić do modelu, który uczy się na zapytaniach.",
       "solution": "Biblioteka w Pythonie. Kod podaje nazwę zadania, nie modelu, a trasa zadania układa wykonawców od najtańszego i najszybszego do najmocniejszego: model lokalny, darmowe chmury, subskrypcja Claude, płatne API. W grupie obciążenie dzieli się według zużytej dziennej kwoty kont, a błąd lub limit przekłada wywołanie na następnego wykonawcę bez błędu dla kodu. Zadania masowe nie ruszają ostatnich 20 % kwoty, żeby starczyło dla ważnych. Poufność zadania (publiczne, wewnętrzne, prywatne, tajne) to twardy filtr trasy: dane tajne trafiają tylko do modelu lokalnego. Płatne modele mają dzienny limit kosztów, subskrypcja progi zużycia, a każde wywołanie trafia do dziennika.",
       "stack": [
