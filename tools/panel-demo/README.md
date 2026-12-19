@@ -55,8 +55,9 @@ Strona «Bezpieczeństwo» (`/bezopasnost`, projekt „Tarcza GitCloud”): `fak
 (fail2ban, AIDE, Lynis, kopie, aktualizacje), tarczę wiadomości (liczniki, listy phishingu) i dziennik złapanych wiadomości
 (nadawcy w domenach `.example`, numery ukryte); ochrona mieszkania bez zdarzeń i ukryta na zrzucie. Zrzuty:
 `DSF=2 python final.py http://my.gitcloud.pl:18932 <katalog> tarcza` (komputer, telefon, wycinek od «Tarcza wiadomości»).
-WebP (jakość 82): `tarcza-panel` (1440 px), `tarcza-tel`, `tarcza-listy`; okładka 16:9 = wycinek (232, 316, 2600×1463) z 2x
-zrzutu komputera → 1280×720. Potem `node tools/miniatury.mjs`.
+WebP (jakość 82): `tarcza-panel` (1440 px), `tarcza-tel`, `tarcza-listy` (1240 px) i `tarcza-listy-tel`; okładkę 16:9
+`tarcza-okladka.png` tryb robi sam (przy `DSF=2`). 19.12.2026: strona to incydenty, kontrole i dziennik; `fake_sec.py` zeruje
+kontrole czytające stan prawdziwego serwera (każdą nową w `overview.security_view` trzeba tam dopisać). Potem `node tools/miniatury.mjs`.
 
 Karta strażnika Claude (Face ID, 27.11.2026): panel z `DEMO_GUARD=1` dostaje na górze wymyśloną kartę „Claude prosi: …”
 (jak `guard_card.py`: polecenie, folder, „Zezwól” / „Odmów”). Zrzut karty w jasnym tonie:
@@ -75,10 +76,10 @@ na komputerze siatka dwóch kolumn zostawia lukę).
 błąd (kod 75) i 10 timerów hosta. Zrzut całej strony w jasnym tonie (post LinkedIn o systemd i LISTEN/NOTIFY):
 `python final.py http://my.gitcloud.pl:18932 <katalog> harmonogram` (komputer i telefon; telefon bez działu i czasu trwania, kadr do bloku nieudanych, ok. 4:5 pod lentę LinkedIn).
 
-Film „Tarcza GitCloud” (`/img/projekty/tarcza.mp4`, 1280×720, ok. 20 s): `python rolik_tarcza.py <katalog>`. Scenariusz: ocena
-i licznik tarczy → taśma zdarzeń (#2061) z rozwiniętym mailem „dopłata do przesyłki” i czatem „własny kurier” → tarcza wiadomości
-z listami phishingu. 23.11.2026: taśma zbiera też prawdziwe wejścia twarzą (`vhod`) i stan okna/kamery, więc `fake_sec.patch()`
-daje je puste i zdrowe; ochrona mieszkania i sekcja „Wejście i ochrona” ukryte w kadrze. Motyw panelu idzie z wyboru właściciela
+Film „Tarcza GitCloud” (`/img/projekty/tarcza.mp4`, 1280×720, ok. 37 s): `python rolik_tarcza.py <katalog> [adres panelu]`. Scenariusz
+od 19.12.2026: ocena i licznik tarczy → „Czeka na ciebie” z rozwiniętym mailem „dopłata do przesyłki” i czatem „własny kurier” →
+kontrole, tarcza wiadomości z listami phishingu → dziennik. 23.11.2026: taśma zbiera też prawdziwe wejścia twarzą (`vhod`) i stan okna/kamery, więc `fake_sec.patch()`
+daje je puste i zdrowe; ochrona mieszkania i klucz Face ID ukryte w kadrze. Motyw panelu idzie z wyboru właściciela
 na maszynie (`tone.get`), `run.py` go zeruje, żeby `DARK` dawał ciemne kadry. Bez cyrylicy i błędów w kadrze skrypt nie koduje.
 
 02.12.2026, wersje dla telefonu (pole `tel` w galerii): tryby domyślny, `decyzje` i `tarcza` robią też `*-tel.png`;

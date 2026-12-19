@@ -37,9 +37,16 @@ PL = [
     ["^пойман (\\d) из (\\d)$", "złapany $1 z $2"], ["^вылечена (\\d) из (\\d)$", "wyleczona $1 z $2"], ["^ещё не было$", "jeszcze nie było"],
     ["^прошёл щит$", "przeszedł tarczę"], ["^нашла слабость$", "znalazła lukę"], ["^рецидив$", "nawrót"],
     ["пойман 3 раза подряд — мутирует", "złapany 3 razy z rzędu — mutuje"], ["вылечена 3 раза подряд — мутирует", "wyleczona 3 razy z rzędu — mutuje"],
+    # 19.12.2026: «Bezpieczeństwo» jako incydenty (czeka na ciebie, kontrola, dziennik), jeszcze bez pl.json panelu
+    ["^Настройки$", "Ustawienia"], ["событий (\\d+)", "zdarzeń $1"], ["^новый$", "nowy"], ["^не в норме (\\d+)$", "nie w normie: $1"],
+    ["^опасных (\\d+)$", "groźnych $1"], ["Вход и охрана", "Wejście i ochrona"], ["^Лицо, окно подтверждения, охрана Claude$", "Twarz, okno potwierdzenia, strażnik Claude"],
+    ["^\\s*Зависимости", "Zależności"], ["^Уязвимых зависимостей нет$", "Brak podatnych zależności"], ["^Не угроза$", "To nie zagrożenie"],
+    ["^Разобрано$", "Załatwione"], ["^Разобрать с Claude$", "Rozpatrz z Claude"], ["^от (.+@|\\+48)", "od $1"],
     ["живых (\\d+)", "aktywnych $1"], ["побеждено (\\d+)", "pokonanych $1"], ["слабостей найдено (\\d+)", "znalezionych luk $1"],
     ["прививок (\\d+), рецидивов (\\d+)", "szczepień przypominających $1, nawrotów $2"], ["в жизни:", "w produkcji:"],
 ]
+# «Bezpieczeństwo»: ochrona mieszkania i klucz Face ID są prywatne, w kadrach tarczy ich nie ma
+TARCZA_CSS = "[data-key='guard:state'],[data-key='kontrol:faceid'],[data-pk-add]{display:none!important}"
 # Funkcje JS (tekst do page.evaluate albo do skryptu startowego).
 TR = """(pl) => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
   while ((n = w.nextNode())) { let t = n.nodeValue, o = t; for (const [a, b] of pl) t = t.replace(new RegExp(a, 'g'), b); if (t !== o) n.nodeValue = t; } }"""

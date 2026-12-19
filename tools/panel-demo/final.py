@@ -2,7 +2,7 @@
 import os, sys
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from rolik_common import PL, TR, HIDE, CYR, DARK
+from rolik_common import PL, TR, HIDE, CYR, DARK, TARCZA_CSS
 base, out = sys.argv[1], sys.argv[2]   # [modele]
 JEZYK = os.environ.get("JEZYK", "pl")   # 16.12.2026: okładki EN/RU; panel zna te języki, polskie zamiany tylko dla pl
 if JEZYK == "en":   # napisy, których panel jeszcze nie ma po angielsku
@@ -25,7 +25,7 @@ DECYZJE = [("panel-decyzje", "/", 1440, 1000, 0), ("panel-decyzje-szczegoly", "/
 # 18.11.2026: strona «Bezpieczeństwo» na fake_sec.py — ocena, tarcza wiadomości, dziennik złapanych
 TARCZA = [("tarcza-panel", "/bezopasnost", 1440, 1000, 1000), ("tarcza-tel", "/bezopasnost", 390, 844, 844),
           ("tarcza-listy", "/bezopasnost", 1440, 1000, -1),
-          ("tarcza-listy-tel", "/bezopasnost", 390, 844, -1)]   # -1: kadr od nagłówka grupy «Tarcza wiadomości» do końca strony
+          ("tarcza-listy-tel", "/bezopasnost", 390, 844, -1)]   # -1: kadr samej kontroli «Tarcza wiadomości» (listy phishingu)
 def okladka_tel(pg, tlo, path):
     """Kadr 2:1 (1280×640) karty na telefonie: klucz z legendą z lewej pod etykietą kategorii karty (ok. 21 % wysokości,
     po rosyjsku do 57 % szerokości), pierścień z prawej na całą wysokość."""
@@ -89,8 +89,11 @@ with sync_playwright() as p:
         pg.on("response", lambda r, n=name: r.status >= 400 and errs.append(f"{n}: {r.status} {r.url}"))
         pg.goto(base + path, wait_until="domcontentloaded"); pg.wait_for_timeout(3000)
         pg.evaluate(TR, PL); pg.wait_for_timeout(300); pg.evaluate(TR, PL); pg.evaluate(HIDE)
-        if mode == "tarcza":   # ochrona mieszkania to prywatna część domu, nie tarcza; zrzut bez niej
-            pg.add_style_tag(content="[data-key=guard]{display:none!important}")
+        if mode == "tarcza":   # 19.12.2026: dziennik tarczy albo kontrola z listami rozwinięte
+            pg.add_style_tag(content=TARCZA_CSS)
+            for k in (["kontrol:checks", "chk:Щит входящих"] if ch < 0 else ["vid:shield"]):
+                pg.evaluate("k => { document.querySelector(`details[data-key='${k}']`).open = true; }", k); pg.wait_for_timeout(900)
+            pg.evaluate(TR, PL)
         if w < 500 and ch != h:   # kadr inny niż cały ekran: bez przyklejonego paska zakładek
             pg.add_style_tag(content="#gc-tabbar{display:none!important}")
         hs = pg.evaluate("document.documentElement.scrollWidth > innerWidth")
@@ -164,7 +167,7 @@ with sync_playwright() as p:
             el = pg.locator('[data-key="decide"]').first
             if "szczegoly" in name:   # подробности первой карточки и журнал решений раскрыты
                 pg.evaluate("""() => { document.querySelector('[data-key=decide] .gc-dq-more').open = true;
-                                       document.querySelector('[data-key=clx-journal]').open = true; }""")
+                                       document.querySelector('[data-key=clx-journal]').open = true; }""")   # od 18.12.2026 dziennik stoi niżej, w bloku «razbor», poza kadrem
                 s1 = pg.locator('[data-key="cc:s1"]')   # 11.11.2026: rozwinięta sesja w toku — nić sprawy (fake_dec.PLANS)
                 if s1.count():
                     s1.first.click(); pg.wait_for_timeout(1200)
@@ -178,16 +181,10 @@ with sync_playwright() as p:
             cyr[name] = pg.evaluate(CYR, {"y": bb["y"], "h": bb["height"], "w": w})
             pg.screenshot(path=f"{out}/{name}.png", clip={"x": bb["x"] - 6, "y": top - 6, "width": bb["width"] + 12, "height": bb["height"] + 12}, full_page=True)
         elif ch < 0:
-            top = pg.evaluate("""() => { const e = [...document.querySelectorAll('*')].find(x => x.children.length === 0 && /^Tarcza wiadomości$/i.test(x.textContent.trim()));
-              return e ? e.getBoundingClientRect().top + scrollY - 24 : 0; }""")
-            hh = pg.evaluate("document.documentElement.scrollHeight") - top
-            if w < 500:   # telefon: sama tarcza wiadomości, do nagłówka następnej grupy
-                end = pg.evaluate("""() => { const e = [...document.querySelectorAll('*')].find(x => x.children.length === 0 && x.textContent.trim() === 'Вход и охрана');
-                  return e ? e.getBoundingClientRect().top + scrollY - 38 : 0; }""")
-                hh = end - top if end > top else hh
-            pg.evaluate(f"scrollTo(0, {top})"); pg.wait_for_timeout(300)
-            cyr[name] = pg.evaluate(CYR, {"y": top - pg.evaluate("scrollY"), "h": hh, "w": w})
-            pg.screenshot(path=f"{out}/{name}.png", clip={"x": 0, "y": top, "width": w, "height": hh}, full_page=True)
+            el = pg.locator("[data-key='chk:Щит входящих']"); el.scroll_into_view_if_needed(); pg.wait_for_timeout(300)
+            bb = el.bounding_box(); top = bb["y"] + pg.evaluate("scrollY")
+            cyr[name] = pg.evaluate(CYR, {"y": bb["y"], "h": bb["height"], "w": w})
+            pg.screenshot(path=f"{out}/{name}.png", clip={"x": bb["x"] - 12, "y": top - 4, "width": bb["width"] + 24, "height": bb["height"] + 4}, full_page=True)
         else:
             cyr[name] = pg.evaluate(CYR, {"y": 0, "h": ch, "w": w})
             pg.screenshot(path=f"{out}/{name}.png", clip={"x": 0, "y": 0, "width": w, "height": ch})
@@ -196,6 +193,9 @@ with sync_playwright() as p:
             k = Image.open(f"{out}/{name}.png").convert("RGB").crop((190, 156, 1470, 876))
             k.paste(k.crop((0, 152, 1280, 153)).resize((1280, 152)), (0, 0))
             k.save(f"{out}/panel-okladka.png")
+        if name == "tarcza-panel" and os.environ.get("DSF") == "2":   # okładka karty „Tarcza GitCloud” z tego zrzutu (README)
+            from PIL import Image
+            Image.open(f"{out}/{name}.png").convert("RGB").crop((184, 308, 2824, 1793)).resize((1280, 720), Image.LANCZOS).save(f"{out}/tarcza-okladka.png")
         print(name, "hscroll:", hs)
         ctx.close()
     b.close()

@@ -128,6 +128,11 @@ def patch():
     from gitcloud_core import bus, mozg
     bus.tail = _bus
     mozg.sutki = lambda *a, **k: {}   # bez zapisu pliku stanu prawdziwego panelu
+    # 19.12.2026: dziennik decyzji stoi w bloku „Do rozpatrzenia” (razbor); sprawy, listy i rachunki właściciela — puste
+    from gitcloud_ai import razbor
+    razbor._syrye = lambda: {k: [] for k in ("dela", "sboi", "pisma", "otkazy", "platezhi", "popolnit")} | {"goryat": set()}
+    razbor.samochuvstvie.moi = lambda *a, **k: []
+    razbor.yadro.zhurnal = lambda *a, **k: []
     claudecc.sessions = lambda *a, **k: [dict(s) for s in SESS]
     claudecc.usage = lambda: {"l5": 22, "r5": T + 2.6 * 3600, "lw": 34, "rw": T + 3.2 * 86400, "at": T - 120}
     try:   # nić sprawy: tylko wymyślone plany, bez git log i czatu mostu

@@ -58,7 +58,17 @@ def patch():
     from gitcloud_core import vhod
     vhod.health = lambda *a, **k: {"window": True, "camera": True, "face": True, "guard": True}
     vhod.view = lambda *a, **k: []
+    # 19.12.2026: centrum czyta też stan prawdziwego serwera (sekrety w git, integralność, przynęty, 2FA, wirusy tarczy, zależności
+    # repozytoriów, klucze Face ID, odhaczone incydenty); w demo nic z tego, inaczej do kadru trafia prawdziwy stan albo strona pada
+    from gitcloud_core import celost, dvafaktor, lovushki, passkey, utechki_git, virusy
+    for m in (celost, dvafaktor, lovushki, utechki_git, virusy):
+        m.nahodki = lambda *a, **k: []
+    lovushki.zhurnal = lambda *a, **k: []
+    passkey.keys = lambda *a, **k: []
     from gitcloud_ai import overview
+    overview.deps_rows = lambda: []
+    overview._sekrety = lambda: (None, None)
+    overview.razob = lambda: {}
     overview.presence_away = lambda: {"work"}
     from gitcloud_core import presence
     presence.place = lambda *a, **k: "work"
