@@ -257,7 +257,7 @@
         }
       ],
       "problem": "Potrzebny był fizyczny pilot do decyzji, alertów i szybkich akcji, bez sięgania po komputer czy telefon.",
-      "solution": "Firmware w C++ z szyfrowaną łącznością. Pilot pokazuje te same karty decyzji i powiadomienia co panel, bo bierze je z rdzenia GitCloud. Serwer wykonuje tylko polecenia z białej listy, ważne akcje wymagają PIN-u. Symulator kompiluje ten sam kod na komputerze i porównuje zrzuty ekranu przy każdym buildzie.",
+      "solution": "Firmware w C++ z szyfrowaną łącznością. Pilot pokazuje te same karty decyzji i powiadomienia co panel, bo bierze je z rdzenia GitCloud. Serwer wykonuje tylko polecenia z białej listy, ważne akcje wymagają PIN-u. Przytrzymanie pokrętła na ekranie głównym włącza dyktowanie: tekst trafia do aktywnego okna laptopa. Symulator kompiluje ten sam kod na komputerze i porównuje zrzuty ekranu przy każdym buildzie.",
       "stack": [
         "C++",
         "ESP32-S3",

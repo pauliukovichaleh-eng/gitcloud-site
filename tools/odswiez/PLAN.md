@@ -1,7 +1,7 @@
 # Plan prowadzenia strony (aktualizowany co noc)
 
-Ostatnia noc: 2026-12-19 (Tarcza przenagrana: 4 kadry, okładka i film ze strony z incydentami; głowy bez zmian, spojrzenie
-przy westchnieniu widać tylko w rozmowie; dziennik 3 wpisy: centrum bezpieczeństwa, tydzień Claude, kopia bazy w całości)
+Ostatnia noc: 2026-12-20 (pilot: 8 ekranów i okładka w grafitowej palecie, film był już aktualny; panel bez nagrań, zmiana
+poza kadrami strony; dziennik 3 wpisy: zrzuty pilota, dyktowanie, alarm dysku)
 
 ## Nieaktualne
 - Panel (nagrać razem, `faketime '<data> 13:35'`, `DARK`, bez pogody, port 18933): główna od 02-07.12 (Odporność,
@@ -15,8 +15,6 @@ przy westchnieniu widać tylko w rozmowie; dziennik 3 wpisy: centrum bezpieczeń
 - Pulpit: pulpit.mp4 nagrany ręcznie, przepisu brak; od 24.11 „Hasła”, okna plików i druku, od 01.12 kolumna Claude
   z organami, od 09.12 czaty kartami w konsoli i „Pod maską”, od 11.12 okna alertów jak dzwonek. Przenagrać dopiero
   z przepisem (profil demo pulpitu, wymyślone pliki; tryb i światło ukryć).
-- Pilot: zrzuty poza PIN mają paletę sprzed 01.12 (różnica 1-3 jednostek jasności, niewidoczna); przy następnej
-  widocznej zmianie ekranów przenagrać wszystkie razem.
 
 ## Do pokazania
 - Główna panelu: „Tydzień Claude” (od 18.12) i „Samopoczucie” z sercem w stylu ryciny (od 17.12): kadr dopiero, gdy
@@ -31,6 +29,8 @@ przy westchnieniu widać tylko w rozmowie; dziennik 3 wpisy: centrum bezpieczeń
   zamknięte i nie słuchają. Pomysł: klip rozmowy, jeśli head.js da w ?clip stan „słucha”/„mówi” bez dźwięku.
 - Jasny motyw: wpis „ten sam agent w dwóch motywach”; kadr pilota w jasnym motywie wymaga pola `thm` (pilot.h)
   w DEMO render.py (dziś motywu nie przełącza).
+- Pilot: okno dyktowania (od 19.12): kadr z wymyślonym zdaniem, wzór w sim/scenarios/hold_dict.txt pilota; napisy okna
+  dopisać do PL w render.py.
 - Pilot: twarze Tony i Buzz w oknie rozmowy (3.227.2); dodać kadr Buzza.
 - Nowy projekt w katalogu: kandydat GitCloud OS (instalator, kreator kont), PL/EN/RU.
 - Ćwiczenia na maszynie testowej (od 07-08.12): szczepy awarii, nawrót ze źródłem (timer systemd, cron), noc placebo
