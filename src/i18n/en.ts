@@ -104,7 +104,7 @@ const en: Dict = {
       ['Pay after acceptance', 'contract and invoice via Useme on request'],
     ],
     more: 'Completed orders: stages, results, tests',
-    useme: (n: number, z: number, s: number) => `Useme profile: ${n} contracts, ${z} completed, ${s} disputed`,
+    useme: (n: number, z?: number, s?: number) => `Useme profile: ${n} contracts` + (z === undefined ? '' : `, ${z} completed, ${s} disputed`),
   },
   exp: {
     idx: '05 / about',

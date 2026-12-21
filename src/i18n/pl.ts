@@ -104,7 +104,7 @@ export default {
       ['Płatność po odbiorze', 'umowa i faktura przez Useme na życzenie'],
     ],
     more: 'Zrealizowane zlecenia: etapy, wyniki, testy',
-    useme: (n: number, z: number, s: number) => `Profil na Useme: umowy ${n}, zakończone ${z}, sporne ${s}`,
+    useme: (n: number, z?: number, s?: number) => `Profil na Useme: umowy ${n}` + (z === undefined ? '' : `, zakończone ${z}, sporne ${s}`),
   },
   exp: {
     idx: '05 / o mnie',
