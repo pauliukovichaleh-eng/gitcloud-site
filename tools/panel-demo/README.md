@@ -100,6 +100,6 @@ mutacjach): `python final.py http://my.gitcloud.pl:18932 <katalog> szczepy` — 
 robi też `panel-okladka.png`). Pliki `*-okladka*-en.webp` / `-ru.webp`, pola `image` i `image_tel` w `projects.i18n.json`,
 potem `node tools/miniatury.mjs`.
 
-17.12.2026, kadry na telefon (`image_tel`, 2:1) z gotowych okładek 1280×720, po każdym przenagraniu wyciąć od nowa (WebP 82,
-potem `node tools/miniatury.mjs`): `panel-okladka-tel{,-en,-ru}` = wycinek (200,100)–(1100,550); `isp-okladka-tel` =
-wycinek (0,296)–(820,610) wklejony na tło 820×410 od y=96 (tło z piksela (5,100), etykieta karty nie zasłania alertów).
+Kadry na telefon (`image_tel`, 2:1; WebP 82, potem `node tools/miniatury.mjs`) nie są wycinkami okładek 16:9, tylko osobnymi
+zrzutami (21.12.2026): `panel-okladka-tel{,-en,-ru}` = jedna karta decyzji, `JEZYK=pl|en|ru python final.py
+http://my.gitcloud.pl:18932 <katalog> karta`; `isp-okladka-tel` = `python ../isp/shoot.py dashboard=/ <katalog> karta`.

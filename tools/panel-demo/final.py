@@ -26,6 +26,14 @@ DECYZJE = [("panel-decyzje", "/", 1440, 1000, 0), ("panel-decyzje-szczegoly", "/
 TARCZA = [("tarcza-panel", "/bezopasnost", 1440, 1000, 1000), ("tarcza-tel", "/bezopasnost", 390, 844, 844),
           ("tarcza-listy", "/bezopasnost", 1440, 1000, -1),
           ("tarcza-listy-tel", "/bezopasnost", 390, 844, -1)]   # -1: kadr samej kontroli «Tarcza wiadomości» (listy phishingu)
+# 21.12.2026 (#4031): karta „Panel operacyjny” na telefonie = jedna karta decyzji (pytanie agenta z wariantami), 2:1;
+# pytania z fake_dec.py są po polsku, więc dla EN/RU podmieniane na zrzucie
+KARTA_PYTANIE = {
+    "en": [["Migracja bazy demo na PostgreSQL 18\\?", "Move the demo database to PostgreSQL 18?"], ["Tak, w niedzielę", "Yes, on Sunday"],
+           ["Za tydzień", "In a week"], ["Nie teraz", "Not now"]],
+    "ru": [["Migracja bazy demo na PostgreSQL 18\\?", "Перевести демо-базу на PostgreSQL 18?"], ["Tak, w niedzielę", "Да, в воскресенье"],
+           ["Za tydzień", "Через неделю"], ["Nie teraz", "Не сейчас"]],
+}
 def okladka_tel(pg, tlo, path):
     """Kadr 2:1 (1280×640) karty na telefonie: klucz z legendą z lewej pod etykietą kategorii karty (ok. 21 % wysokości,
     po rosyjsku do 57 % szerokości), pierścień z prawej na całą wysokość."""
@@ -53,6 +61,8 @@ elif mode == "decyzje":
     SHOTS = DECYZJE
 elif mode == "tarcza":
     SHOTS = TARCZA
+elif mode == "karta":
+    SHOTS = [("panel-okladka-tel" + ("" if JEZYK == "pl" else f"-{JEZYK}"), "/", 390, 844, 0)]
 elif mode == "faceid":   # 27.11.2026: karta strażnika (panel z DEMO_GUARD=1), jasny motyw, szczegóły rozwinięte
     SHOTS = [("decyzje-faceid", "/", 1440, 1000, 0), ("decyzje-faceid-tel", "/", 390, 844, 0)]
 elif mode == "tony":   # 06.12.2026: karta Tony na telefonie (post LinkedIn o nocnych ćwiczeniach), ton przez JASNY=1
@@ -156,6 +166,18 @@ with sync_playwright() as p:
             el.scroll_into_view_if_needed(); pg.wait_for_timeout(300); bb = el.bounding_box()
             cyr[name] = pg.evaluate(CYR, {"y": bb["y"], "h": bb["height"], "w": w})
             pg.screenshot(path=f"{out}/{name}.png", clip={"x": bb["x"] - 12, "y": bb["y"] - 12, "width": bb["width"] + 24, "height": bb["height"] + 24})
+        elif mode == "karta":
+            pg.add_style_tag(content="#gc-tabbar{display:none!important}")
+            pg.evaluate(TR, KARTA_PYTANIE.get(JEZYK, [])); el = pg.locator('[data-dq-id="900"]').first
+            el.scroll_into_view_if_needed(); pg.wait_for_timeout(300); bb = el.bounding_box()
+            cyr[name] = pg.evaluate(CYR, {"y": bb["y"], "h": bb["height"], "w": w})
+            el.screenshot(path=f"{out}/{name}-karta.png")
+            from PIL import Image
+            karta = Image.open(f"{out}/{name}-karta.png").convert("RGB")
+            # pod etykietą kategorii karty (góra kadru) zostaje samo tło
+            kadr = Image.new("RGB", (karta.width + 40, (karta.width + 40) // 2), karta.getpixel((2, 2)))
+            kadr.paste(karta, (20, kadr.height - karta.height - 8))
+            kadr.resize((900, 450), Image.LANCZOS).save(f"{out}/{name}.png")
         elif mode == "faceid":
             el = pg.locator('[data-dq-id="900"]').first
             pg.evaluate("document.querySelector('[data-dq-id=\"900\"] .gc-dq-more').open = true"); pg.evaluate(TR, PL)
