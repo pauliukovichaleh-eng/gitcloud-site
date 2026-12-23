@@ -66,6 +66,12 @@ export const localize = (p: Project, lang: Lang): Project => {
   } as Project;
 };
 
+// Długi opis w projects.json: akapity rozdzielone pustą linią; pierwsza linia akapitu z kilku linii to podtytuł.
+export const akapity = (s: string) => s.split('\n\n').map((b) => {
+  const [head, ...rest] = b.split('\n');
+  return rest.length ? { head, text: rest.join(' ') } : { head: '', text: head };
+});
+
 // Adres strony projektu w danym języku: /projekty/<slug>/ (pl), /en/projekty/<slug>/, /ru/projekty/<slug>/.
 export const projectPath = (slug: string, lang: Lang = 'pl') => (lang === 'pl' ? `/projekty/${slug}/` : `/${lang}/projekty/${slug}/`);
 

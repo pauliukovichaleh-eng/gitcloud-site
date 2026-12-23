@@ -1,6 +1,6 @@
 ---
 // Treść projektu: wspólna dla okna na stronie głównej i osobnej strony projektu (ProjectPage, pl/en/ru).
-import { fixHref, has, resolve, projectPath, mini, plakat, srcset, type Project } from '../lib/data';
+import { fixHref, has, resolve, projectPath, mini, plakat, srcset, akapity, type Project } from '../lib/data';
 import { t, home, type Lang } from '../i18n';
 interface Props { p: Project; lang?: Lang; page?: boolean; hid: string }
 const { p, lang = 'pl', page = false, hid } = Astro.props;
@@ -22,6 +22,7 @@ const href = (h: string) => {
 };
 const H = page ? 'h1' : 'h2';
 const S = page ? 'h2' : 'h3'; // poziom nagłówków sekcji: na stronie po h1, w oknie po h2
+const H4 = page ? 'h3' : 'h4';
 ---
 <span class="card-cat mono">{categories[p.category]}{p.year ? ` · ${p.year}` : ''}</span>
 <H id={hid}>{p.title}</H>
@@ -81,7 +82,7 @@ const S = page ? 'h2' : 'h3'; // poziom nagłówków sekcji: na stronie po h1, w
 
 <div class="pd-grid">
   <section><S class="lbl">{p.stages ? D.clientsTask : D.task}</S><p>{p.problem}</p></section>
-  <section><S class="lbl">{p.stages ? D.clientsHow : D.solution}</S><p>{p.solution}</p></section>
+  <section><S class="lbl">{p.stages ? D.clientsHow : D.solution}</S>{akapity(p.solution).map((b) => <>{b.head && <H4 class="pd-sub">{b.head}</H4>}<p>{b.text}</p></>)}</section>
 </div>
 <div class="pd-grid">
   <section>

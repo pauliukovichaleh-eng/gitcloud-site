@@ -362,6 +362,9 @@ html:not(.cv-off) #kontakt{ content-visibility:auto; contain-intrinsic-size:auto
 .pd-grid .lbl{ color:var(--cc-t, var(--cc)); margin-bottom:10px; }
 .pd-grid section .lbl:not(:first-child){ margin-top:20px; }
 .pd-grid p{ color:var(--fg); font-size:14.5px; line-height:1.65; }
+.pd-grid p + p{ margin-top:10px; }
+.pd-sub{ font:600 14.5px/1.35 var(--sans); margin:18px 0 6px; }
+.pd-grid .lbl + .pd-sub{ margin-top:0; }
 .pd-res{ list-style:none; padding:0; margin:0; display:grid; gap:8px; }
 .pd-res li{ padding:11px 14px; border-radius:9px; background:var(--glass); font-size:14px; box-shadow:inset 2px 0 0 var(--ok); }
 .pd-links{ margin-top:28px; display:flex; flex-direction:column; gap:8px; }
