@@ -1,0 +1,14 @@
+# Dyktowanie do laptopa (firmware 3.236): przytrzymanie pokrętła na spokojnym ekranie głównym otwiera okno, tekst przykładowy.
+clock 2026-12-22 18:40:12
+msgs data-glos.jsonl
+msg {"t":"ql","o":0,"n":1,"r":[[1,"AI · 2 min","",0,""]]}
+wait 1000
+hold 700
+voice e
+voice st rec
+voice meter 60
+wait 600
+voice q Raport z nocy gotowy: kopie sprawdzone, jutro przegląd zapory i aktualizacja symulatora.
+voice st idle
+wait 1500
+shot dyktowanie

@@ -228,6 +228,10 @@
           "alt": "Ta sama rozmowa z Tonym: jego twarz i kolor, stan serwera w odpowiedzi"
         },
         {
+          "src": "/img/projekty/pilot-dyktowanie.png",
+          "alt": "Dyktowanie do laptopa: rozpoznany tekst w oknie, klik zaczyna następną frazę"
+        },
+        {
           "src": "/img/projekty/pilot-dzwiek.png",
           "alt": "Strona Dźwięk: głośność serwera, mikrofonu, muzyki i głosów agentów, na górze powód ciszy"
         },

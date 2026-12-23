@@ -1,7 +1,7 @@
 # Plan prowadzenia strony (aktualizowany co noc)
 
-Ostatnia noc: 2026-12-20 (pilot: 8 ekranów i okładka w grafitowej palecie, film był już aktualny; panel bez nagrań, zmiana
-poza kadrami strony; dziennik 3 wpisy: zrzuty pilota, dyktowanie, alarm dysku)
+Ostatnia noc: 2026-12-23 (panel bez nagrań, zmiany na ekranach spoza strony; nowy kadr pilota: dyktowanie;
+dziennik 3 wpisy: nocne zadania, drugie zapytanie routera, kolejność rdzeń i reszta)
 
 ## Nieaktualne
 - Panel (nagrać razem, `faketime '<data> 13:35'`, `DARK`, bez pogody, port 18933): główna od 02-07.12 (Odporność,
@@ -29,8 +29,8 @@ poza kadrami strony; dziennik 3 wpisy: zrzuty pilota, dyktowanie, alarm dysku)
   zamknięte i nie słuchają. Pomysł: klip rozmowy, jeśli head.js da w ?clip stan „słucha”/„mówi” bez dźwięku.
 - Jasny motyw: wpis „ten sam agent w dwóch motywach”; kadr pilota w jasnym motywie wymaga pola `thm` (pilot.h)
   w DEMO render.py (dziś motywu nie przełącza).
-- Pilot: okno dyktowania (od 19.12): kadr z wymyślonym zdaniem, wzór w sim/scenarios/hold_dict.txt pilota; napisy okna
-  dopisać do PL w render.py.
+- Panel: Ustawienia, „Noc” (od 20.12): lista nocnych zadań z trzema stanami; kadr razem z nagraniem Ustawień, wymyślone
+  zadania w `fake.py`.
 - Pilot: twarze Tony i Buzz w oknie rozmowy (3.227.2); dodać kadr Buzza.
 - Nowy projekt w katalogu: kandydat GitCloud OS (instalator, kreator kont), PL/EN/RU.
 - Ćwiczenia na maszynie testowej (od 07-08.12): szczepy awarii, nawrót ze źródłem (timer systemd, cron), noc placebo
@@ -39,8 +39,8 @@ poza kadrami strony; dziennik 3 wpisy: zrzuty pilota, dyktowanie, alarm dysku)
 ## Nie udało się / ograniczenia
 - Głowy: drobne zmiany z 12.12 (szyja Buzza, blik oka) niewidoczne na stronie; wejdą przy następnym pełnym nagraniu.
 
-## SEO (Marek, obchód 13.12, 60 stron; raport ważny do 21.12)
-- Nic otwartego: title głównej PL/EN/RU skrócony do 70 znaków 16.12, następny obchód to potwierdzi.
+## SEO (Marek, obchód 20.12, 66 stron; raport ważny do 28.12)
+- Nic otwartego: title RU strony „Odporność serwera” (72 znaki) skrócony 23.12, następny obchód to potwierdzi.
 
 ## Pomysły
 - Pulpit: okno „Samopoczucie” (od 14.12 linie słowami, trójkąty alarmów monitoringu, „napraw pierwsze, będzie N”)

@@ -6,8 +6,9 @@ Pilot na co dzień mówi po rosyjsku, a jego firmware się tu NIE zmienia. Skryp
 2. w kopii podmienia napisy widoczne na ekranach na polskie (PL niżej; brak trafienia = błąd),
 3. bierze dane wzorcowe symulatora (sim/fixtures/golden.jsonl, poza tym repo) i nadpisuje wszystko, co widać
    na zrzutach, danymi przykładowymi (DEMO niżej): wymyślone usługi, utwór, polecenie,
-4. buduje symulator, odgrywa scenariusz.txt i scenariusz-glos.txt (okno rozmowy z twarzą agenta, strona «Dźwięk»;
-   dane bez «nav» z danych wzorcowych, więc pilot bierze swój układ domyślny ze stroną Dźwięk) i zapisuje ekrany 320×170 powiększone 4× (piksel w piksel).
+4. buduje symulator, odgrywa scenariusz.txt, scenariusz-glos.txt (okno rozmowy z twarzą agenta, strona «Dźwięk»;
+   dane bez «nav» z danych wzorcowych, więc pilot bierze swój układ domyślny ze stroną Dźwięk) i scenariusz-dyktowanie.txt
+   (dyktowanie do laptopa z ekranu głównego), zapisuje ekrany 320×170 powiększone 4× (piksel w piksel).
 
 Uruchomienie: ~/job-hunter/.venv/bin/python -I tools/pilot/render.py   (Pillow; symulator: g++, zlib)
 """
@@ -26,7 +27,8 @@ SITE = HERE.parent.parent
 REMOTE = Path(os.environ.get("GC_REMOTE", Path.home() / "src/gitcloud-remote"))
 OUT = SITE / "public/img/projekty"
 SHOTS = {"scenariusz.txt": ["kafelki", "claude", "muzyka", "wykres", "maszyny", "pin"],
-         "scenariusz-glos.txt": ["dzwiek", "rozmowa", "tony"]}
+         "scenariusz-glos.txt": ["dzwiek", "rozmowa", "tony"],
+         "scenariusz-dyktowanie.txt": ["dyktowanie"]}
 OKLADKA = "rozmowa"  # okładka karty: ekran 4:1 (1280x680) na 1280x720, pasy w kolorze rogu ekranu
 
 # (plik, było, jest) : tylko kopia w katalogu tymczasowym
@@ -50,6 +52,8 @@ PL = [
     ("voice.h", '"СЛУШАЮ" : st == V_WAIT ? "ДУМАЮ" : st == V_PLAY ? "ГОВОРЮ" : st == V_ERR ? "ОШИБКА" : "ЖДУ"',
      '"SŁUCHAM" : st == V_WAIT ? "MYŚLĘ" : st == V_PLAY ? "MÓWIĘ" : st == V_ERR ? "BŁĄD" : "CZEKAM"'),
     ("voice.h", 'sally ? "РАЗГОВОР"', 'sally ? "ROZMOWA"'),
+    ("voice.h", 'dictMode ? "ДИКТОВКА"', 'dictMode ? "DYKTOWANIE"'),
+    ("voice.h", '"клик: диктовать ещё"', '"klik: dyktuj dalej"'),
     ("voice.h", '"клик: готово"', '"klik: gotowe"'),
     ("voice.h", '"клик: стоп"', '"klik: stop"'),
     ("voice.h", '"клик: ещё раз"', '"klik: jeszcze raz"'),
