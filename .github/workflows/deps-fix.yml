@@ -1,10 +1,16 @@
 # Automatyczna łatka zależności npm (24.11.2026, decyzja #2177). Uruchamia ją zadanie deps-fix serwera Sally
 # (gitcloud-automation/host/deps_fix.py), gdy Dependabot zgłasza podatność z poprawką w package-lock.json —
 # na serwerze nie ma node. npm audit fix tylko w lock, budowa jak w deploy.yml, commit do main, potem wdrożenie.
-# Błąd, gdy npm umiał coś naprawić, a nie naprawił (np. wymaga --force, czyli nowej wersji głównej) — wtedy ręcznie.
+# Błąd, gdy npm umiał coś naprawić, a nie naprawił (np. wymaga --force, czyli nowej wersji głównej) — wtedy deps_fix.py
+# uruchamia drugi raz z wejściem „wersje” (24.12.2026): zakresy wersji głównych trafiają do package.json, reszta bez zmian,
+# do main tylko po zielonej budowie.
 name: deps-fix
 on:
   workflow_dispatch:
+    inputs:
+      wersje:
+        description: 'JSON {"pakiet": "^wersja"} dla package.json (zależność bezpośrednia albo overrides)'
+        default: ""
 permissions:
   contents: write
   actions: write
@@ -21,6 +27,16 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - if: inputs.wersje != ''
+        env:
+          WERSJE: ${{ inputs.wersje }}
+        run: |
+          node -e 'const fs=require("fs"),p=JSON.parse(fs.readFileSync("package.json","utf8"));
+            for(const [n,v] of Object.entries(JSON.parse(process.env.WERSJE))){
+              if(!/^(@[a-z0-9._-]+\/)?[a-z0-9._-]+$/.test(n)||!/^\^\d+(\.\d+){0,2}$/.test(v))throw new Error("zła wersja: "+n+" "+v);
+              const d=["dependencies","devDependencies"].find(k=>p[k]&&p[k][n]);
+              if(d)p[d][n]=v;else (p.overrides=p.overrides||{})[n]=v}
+            fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n")'
       - run: npm audit fix --package-lock-only || true
       - name: zostało coś, co npm umie naprawić?
         run: |
@@ -45,7 +61,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -qm "Zależności: npm audit fix (deps-fix #2177)" -- package-lock.json
+          git commit -qm "Zależności: npm audit fix (deps-fix #2177)" -- package.json package-lock.json
           git push -q origin HEAD:main
           gh workflow run deploy.yml -R "$GITHUB_REPOSITORY"   # push z GITHUB_TOKEN nie uruchamia deploy.yml sam
         env:
