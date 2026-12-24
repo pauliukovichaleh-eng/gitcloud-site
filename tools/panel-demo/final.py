@@ -104,7 +104,7 @@ with sync_playwright() as p:
             for k in (["kontrol:checks", "chk:Щит входящих"] if ch < 0 else ["vid:shield"]):
                 pg.evaluate("k => { document.querySelector(`details[data-key='${k}']`).open = true; }", k); pg.wait_for_timeout(900)
             pg.evaluate(TR, PL)
-        if w < 500 and ch != h:   # kadr inny niż cały ekran: bez przyklejonego paska zakładek
+        if w < 500:   # telefon bez dolnego paska: pokazuje działy prywatne (24.12.2026)
             pg.add_style_tag(content="#gc-tabbar{display:none!important}")
         hs = pg.evaluate("document.documentElement.scrollWidth > innerWidth")
         if mode == "cwiczenia":   # kadr: wszystkie bloki zakładki (na komputerze dwie kolumny, bez pustej pracowni demo)

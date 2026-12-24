@@ -1,13 +1,16 @@
 # Plan prowadzenia strony (aktualizowany co noc)
 
-Ostatnia noc: 2026-12-23 (panel bez nagrań, zmiany na ekranach spoza strony; nowy kadr pilota: dyktowanie;
-dziennik 3 wpisy: nocne zadania, drugie zapytanie routera, kolejność rdzeń i reszta)
+Ostatnia noc: 2026-12-24 (strona agentów w panelu: nowe zrzuty na komputer i telefon; pilot przenagrany próbnie, kadry
+identyczne; dziennik 3 wpisy: ikony w dzienniku agentów, stare jądra i Tony, obce linki)
 
 ## Nieaktualne
 - Panel (nagrać razem, `faketime '<data> 13:35'`, `DARK`, bez pogody, port 18933): główna od 02-07.12 (Odporność,
   wątroba i tarcza, „Organizm”), Infra z przyciskami, Ustawienia jedną stroną, od 10.12 zakładka „Prawa”; panel.mp4
   (`rolik_panel.py`) z widżetem Claude sprzed 28.11, okładki i agenci.mp4 z wersalikami sprzed 20.11. Fake-dane:
   fake_dec.py / fake_sec.py. Grupa „panel” w host/site-refresh nie patrzy na gitcloud-core (static, gate): dopisać.
+- Panel, reszta zrzutów: demo działa (24.12), ale nie podmieniłem. Modele: wykresy są teraz w odcieniach szarości i serie
+  trudno odróżnić, najpierw kolory serii w rdzeniu. Sally: przycisk połączenia z drugim serwerem i prawdziwy harmonogram
+  w kadrze, ukryć w `HIDE`. Tony, Modele i Tarcza na telefonie mają jeszcze stary dolny pasek; `final.py` już go ukrywa.
 - Karty decyzji (panel-decyzje*, panel.mp4): od 18.12 wszystkie pytania na jednej stronie, dziennik decyzji przeszedł do
   bloku „Do rozpatrzenia” (razbor) niżej. Demo go już pokazuje (fake_dec.py), ale kadr „szczegóły” i rolik_panel.py szukają
   dziennika w widżecie; paski limitów w demo rysują się prawie puste, sprawdzić przed nagraniem.
@@ -31,7 +34,9 @@ dziennik 3 wpisy: nocne zadania, drugie zapytanie routera, kolejność rdzeń i 
   w DEMO render.py (dziś motywu nie przełącza).
 - Panel: Ustawienia, „Noc” (od 20.12): lista nocnych zadań z trzema stanami; kadr razem z nagraniem Ustawień, wymyślone
   zadania w `fake.py`.
-- Pilot: twarze Tony i Buzz w oknie rozmowy (3.227.2); dodać kadr Buzza.
+- Motyw „ocean” (od 23.12: panel, pulpit, pilot i przełącznik na tej stronie) i ciemniejszy, neutralny grafit: wpis
+  z kadrem strony w obu motywach; kadry pilota są w motywie podstawowym, więc ich nie pokazują.
+- Pilot: kadr Buzza w oknie rozmowy dopiero, gdy firmware podpisze go BUZZ (`WHO_NAME` w voice.h ma jeszcze starą nazwę).
 - Nowy projekt w katalogu: kandydat GitCloud OS (instalator, kreator kont), PL/EN/RU.
 - Ćwiczenia na maszynie testowej (od 07-08.12): szczepy awarii, nawrót ze źródłem (timer systemd, cron), noc placebo
   bez awarii; wpis techniczny na stronę Agentów lub Platformy danych.

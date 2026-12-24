@@ -106,7 +106,7 @@ def rows(sql, params=None):
         return _jobs(s, params)
     if "from agent_actions" not in s:
         return None
-    if s.startswith("select a.agent, a.kind, a.ok"):
+    if "select a.agent, a.kind, a.ok" in s:   # od 23.12.2026 zapytanie zaczyna się od WITH
         return [{**a, "solved": a["ok"] is False} for a in _since(24)]
     if "where agent = %s" in s:
         ag, days = params

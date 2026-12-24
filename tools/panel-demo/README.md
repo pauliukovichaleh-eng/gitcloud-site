@@ -103,3 +103,6 @@ potem `node tools/miniatury.mjs`.
 Kadry na telefon (`image_tel`, 2:1; WebP 82, potem `node tools/miniatury.mjs`) nie są wycinkami okładek 16:9, tylko osobnymi
 zrzutami (21.12.2026): `panel-okladka-tel{,-en,-ru}` = jedna karta decyzji, `JEZYK=pl|en|ru python final.py
 http://my.gitcloud.pl:18932 <katalog> karta`; `isp-okladka-tel` = `python ../isp/shoot.py dashboard=/ <katalog> karta`.
+
+24.12.2026: zrzuty telefonu zawsze bez dolnego paska (`#gc-tabbar`): pokazuje działy prywatne. `fake.py` rozpoznaje zapytanie
+o dobę agentów także z `WITH` na początku (bez tego pierścień pokazuje 0 działań).
