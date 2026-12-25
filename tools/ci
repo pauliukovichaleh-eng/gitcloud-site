@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# tools/ci — проверка сайта перед вливанием (25.12.2026, аудит gates-7: gc-wt finish вливал сайт без единой проверки).
+# Каркас — ядро tools/ci-lib.sh. Сборку Astro (npm run build) гоняет GitHub Actions: node на сервере нет.
+# Расхождение core.css с ядром сюда не входит: его чинит ночной home-sync, правка сайта в нём не виновата.
+set -uo pipefail
+CORE=${GC_CORE:-$HOME/src/gitcloud-core}
+. "$CORE/tools/ci-lib.sh" || { echo "BŁĄD  brak $CORE/tools/ci-lib.sh (GC_CORE=<katalog ядра>)"; exit 1; }
+dane() { local f; for f in src/data/*.json package.json; do python3 -m json.tool "$f" /dev/null || { echo "$f"; return 1; }; done; }
+ci_syntax
+step "ruff" uvx -q "ruff@$RUFF" check --no-cache .
+step "dane: JSON" dane
+step "pasek przewijania: standard rdzenia" python3 "$CORE/tools/scroll_check.py" "$PWD"
+ci_done

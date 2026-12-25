@@ -1,0 +1,7 @@
+# Kontrola (tools/ci) pilnuje tylko tego, co psuje działanie: błąd składni, nieznana nazwa, powtórzona definicja.
+# Styl nie jest bramką.
+target-version = "py313"
+line-length = 160
+
+[lint]
+select = ["E9", "F63", "F7", "F82", "F811"]
