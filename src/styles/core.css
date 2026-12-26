@@ -1,10 +1,10 @@
 /* Wygenerowane: tools/tokeny.py z gitcloud-core (palette.json + tokens.css), decyzja #692. Nie edytować ręcznie. */
 :root{
-  --gc-bg-deep:#111315; --gc-bg-deep-rgb:17,19,21;
-  --gc-fg:#d9dce0; --gc-fg-rgb:217,220,224;
-  --gc-muted:#9ea3aa; --gc-muted-rgb:158,163,170;
-  --gc-card:#1f2226; --gc-card-rgb:31,34,38;
-  --gc-edge:#30343a; --gc-edge-rgb:48,52,58;
+  --gc-bg-deep:#141311; --gc-bg-deep-rgb:20,19,17;
+  --gc-fg:#e5e5e1; --gc-fg-rgb:229,229,225;
+  --gc-muted:#a8a7a3; --gc-muted-rgb:168,167,163;
+  --gc-card:#232220; --gc-card-rgb:35,34,32;
+  --gc-edge:#353432; --gc-edge-rgb:53,52,50;
   --gc-neon:#74b1b8; --gc-neon-rgb:116,177,184;
   --gc-magenta:#ba9bca; --gc-magenta-rgb:186,155,202;
   --gc-c-ok:#7fbb9e; --gc-c-ok-rgb:127,187,158;
@@ -14,7 +14,7 @@
   --gc-c-crit:#e46e7f; --gc-c-crit-rgb:228,110,127;
   --gc-c-crit-t:#ed919d; --gc-c-crit-t-rgb:237,145,157;
   --gc-rim-top:linear-gradient(180deg, rgba(255,255,255,.07) 0 1px, transparent 1px);
-  --gc-well:linear-gradient(180deg, rgba(31,34,38,.94), rgba(31,34,38,.9));
+  --gc-well:linear-gradient(180deg, rgba(35,34,32,.94), rgba(35,34,32,.9));
   --gc-well-top:inset 0 2px 6px -3px rgba(0,0,0,.3);
   --gc-well-bot:inset 0 -1px 0 rgba(255,255,255,.05);
   --gc-bevel-face:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
@@ -22,7 +22,7 @@
   --gc-hi-1:inset 0 1px 0 rgba(255,255,255,.06);
   --gc-lift-btn:0 4px 10px -8px rgba(0,0,0,.55);
   --gc-lift-sel:0 6px 12px -8px rgba(0,0,0,.55);
-  --gc-panel-border:1px solid rgba(205,209,214,.09);
+  --gc-panel-border:1px solid rgba(210,209,205,.09);
   --gc-sb-size:6px;
   --gc-sb-inset:2px;
   --gc-sb-thumb-w:calc(var(--gc-sb-size) - 2 * var(--gc-sb-inset));
@@ -31,13 +31,13 @@
   --gc-sb-color:rgba(116,177,184,.3);
 }
 :root[data-tone="light"]{
-  --gc-bg-deep:#f3f3f3; --gc-bg-deep-rgb:243,243,243;
-  --gc-fg:#171717; --gc-fg-rgb:23,23,23;
-  --gc-muted:#555555; --gc-muted-rgb:85,85,85;
-  --gc-card:#f3f3f3; --gc-card-rgb:243,243,243;
-  --gc-edge:#e4e4e4; --gc-edge-rgb:228,228,228;
-  --gc-neon:#1f1f1f; --gc-neon-rgb:31,31,31;
-  --gc-magenta:#7a7a7a; --gc-magenta-rgb:122,122,122;
+  --gc-bg-deep:#f4f3ef; --gc-bg-deep-rgb:244,243,239;
+  --gc-fg:#181715; --gc-fg-rgb:24,23,21;
+  --gc-muted:#565552; --gc-muted-rgb:86,85,82;
+  --gc-card:#f4f3ef; --gc-card-rgb:244,243,239;
+  --gc-edge:#e5e5e1; --gc-edge-rgb:229,229,225;
+  --gc-neon:#201f1d; --gc-neon-rgb:32,31,29;
+  --gc-magenta:#7b7a77; --gc-magenta-rgb:123,122,119;
   --gc-c-ok:#4a7c59; --gc-c-ok-rgb:74,124,89;
   --gc-c-ok-t:#3b6948; --gc-c-ok-t-rgb:59,105,72;
   --gc-c-warn:#a87a32; --gc-c-warn-rgb:168,122,50;
@@ -45,7 +45,7 @@
   --gc-c-crit:#b3261e; --gc-c-crit-rgb:179,38,30;
   --gc-c-crit-t:#a1201a; --gc-c-crit-t-rgb:161,32,26;
   --gc-rim-top:linear-gradient(180deg, rgba(255,255,255,.95) 0 1px, transparent 1px);
-  --gc-well:linear-gradient(180deg, #ebebeb, #e4e4e4);
+  --gc-well:linear-gradient(180deg, #ecebe7, #e5e5e1);
   --gc-well-top:inset 0 3px 6px -3px rgba(0,0,0,.14);
   --gc-well-bot:inset 0 -1px 0 rgba(255,255,255,.9);
   --gc-bevel-face:linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.55));
@@ -53,13 +53,13 @@
   --gc-hi-1:inset 0 1px 0 rgba(255,255,255,.9);
   --gc-lift-btn:0 3px 8px -6px rgba(0,0,0,.18);
   --gc-lift-sel:0 4px 10px -6px rgba(0,0,0,.22);
-  --gc-panel-border:1px solid rgba(23,23,23,.08);
+  --gc-panel-border:1px solid rgba(24,23,21,.08);
   --gc-sb-size:6px;
   --gc-sb-inset:2px;
   --gc-sb-thumb-w:calc(var(--gc-sb-size) - 2 * var(--gc-sb-inset));
-  --gc-sb-thumb:linear-gradient(180deg, rgba(23,23,23,.28), rgba(23,23,23,.18));
-  --gc-sb-thumb-hover:linear-gradient(180deg, rgba(23,23,23,.5), rgba(23,23,23,.35));
-  --gc-sb-color:rgba(31,31,31,.3);
+  --gc-sb-thumb:linear-gradient(180deg, rgba(24,23,21,.28), rgba(24,23,21,.18));
+  --gc-sb-thumb-hover:linear-gradient(180deg, rgba(24,23,21,.5), rgba(24,23,21,.35));
+  --gc-sb-color:rgba(32,31,29,.3);
 }
 :root[data-tone="graphite"]{
   --gc-bg-deep:#0a0a0c; --gc-bg-deep-rgb:10,10,12;
