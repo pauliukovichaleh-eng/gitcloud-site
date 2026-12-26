@@ -9,8 +9,17 @@ def _guard(self, addr):
 socket.socket.connect = _guard
 socket.socket.connect_ex = lambda self, addr: 111
 import subprocess
+_run = subprocess.run
 def _nosub(*a, **k): raise FileNotFoundError("demo: no subprocess")
-subprocess.run = subprocess.Popen = subprocess.check_output = subprocess.call = _nosub
+def _esbuild(argv, *a, **k):   # 26.12.2026: ядро сжимает JS через esbuild; без него /static/*.js отвечают 500
+    if isinstance(argv, (list, tuple)) and os.path.basename(str(argv[0])) == "esbuild":
+        subprocess.Popen = _popen
+        try: return _run(argv, *a, **k)
+        finally: subprocess.Popen = _nosub
+    return _nosub()
+_popen = subprocess.Popen
+subprocess.Popen = subprocess.check_output = subprocess.call = _nosub
+subprocess.run = _esbuild
 class Zero(dict):
     def __missing__(self, k): return 0
 import fake, fake_llm, fake_dec, fake_sec

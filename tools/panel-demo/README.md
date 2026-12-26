@@ -106,3 +106,6 @@ http://my.gitcloud.pl:18932 <katalog> karta`; `isp-okladka-tel` = `python ../isp
 
 24.12.2026: zrzuty telefonu zawsze bez dolnego paska (`#gc-tabbar`): pokazuje działy prywatne. `fake.py` rozpoznaje zapytanie
 o dobę agentów także z `WITH` na początku (bez tego pierścień pokazuje 0 działań).
+
+26.12.2026: rdzeń zmniejsza skrypty przez `esbuild`, więc `run.py` przepuszcza ten jeden podproces (reszta nadal odcięta);
+bez niego `/static/*.js` odpowiadały 500, a zrzuty wychodziły bez paska stanu i z pustymi listami.

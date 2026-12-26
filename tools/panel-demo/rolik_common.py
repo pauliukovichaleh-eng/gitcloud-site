@@ -14,7 +14,7 @@ PL = [
     ["модернизатор, админ, аналитик, новостник, хранитель копий", "modernizacja, administracja, analiza, kopie"],
     [r"из (\d+) действий", "z $1 działań"], ["[hH][rR], бухгалтер и диктор", "korespondencja i terminy"],
     ["kadry · księgowość · lektor", "korespondencja i terminy"], ["кадры · бухгалтерия · диктор", "korespondencja i terminy"],
-    ["kadry, księgowość i lektor", "korespondencja i terminy"], ["^Не смогли", "Nieudane"], ["Вживую", "Na żywo"], ["Мастерская", "Warsztat"],
+    ["kadry, księgowość i lektor", "korespondencja i terminy"], ["[hH][rR], księgowy i lektor", "korespondencja i terminy"], ["^Не смогли", "Nieudane"], ["Вживую", "Na żywo"], ["Мастерская", "Warsztat"],
     ["меньше: ", "najmniej: "], ["ответов", "odpowiedzi"], ["сломано", "zepsute"], ["отказов", "odmów"], ["провал экзамена", "egzamin oblany"],
     ["категория", "kategoria"], ["аналитика", "analiza"], ["новости", "wiadomości"], ["Открыть", "Otwórz"], ["дольше всех", "najdłużej"],
     [" мин", " min"], ["(\\d) ч(?![а-я])", "$1 godz."], ["само: ", "automatycznie: "], ["Claude готовит", "Claude przygotowuje"], ["вопросы", "pytania"],
@@ -55,7 +55,7 @@ HIDE_SEL = "[data-key='hud-now'], [data-key='hud-cena'], .auth-user-chip, .gc-wx
 DARK = {"color_scheme": "dark"}
 # 10.11.2026: w kadrze bez „Dom (tylko odczyt)” w nagłówku, bez przycisku mostu „Sally ↔ Mark” (do 16.11 „Dom ↔ Praca”) i bez paska finansów (prywatne)
 HIDE = """() => { for (const e of document.querySelectorAll('body *')) { const t = (e.textContent || '').replace(/\\s+/g, ' ').trim();
-  if (/^Dom \\(tylko odczyt\\)$/.test(t) || /^Салли ↔ Марк$/.test(t)) e.style.visibility = 'hidden'; }
+  if (/^Dom \\(tylko odczyt\\)$/.test(t) || /^(Салли ↔ Марк|Sally ↔ Mark)$/.test(t)) e.style.visibility = 'hidden'; }
   for (const e of document.querySelectorAll(HIDE_SEL)) e.style.display = 'none'; }""".replace("HIDE_SEL", json.dumps(HIDE_SEL))
 # cyrylica w widocznym prostokącie r = {y, h, w} (bez r — cały ekran)
 CYR = """(r) => { r = r || {y: 0, h: innerHeight, w: innerWidth}; const bad = []; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;

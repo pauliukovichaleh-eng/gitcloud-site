@@ -1,16 +1,18 @@
 # Plan prowadzenia strony (aktualizowany co noc)
 
-Ostatnia noc: 2026-12-24 (strona agentów w panelu: nowe zrzuty na komputer i telefon; pilot przenagrany próbnie, kadry
-identyczne; dziennik 3 wpisy: ikony w dzienniku agentów, stare jądra i Tony, obce linki)
+Ostatnia noc: 2026-12-26 (Tarcza: zrzut telefonu bez dolnego paska; pilot przenagrany próbnie w cieplejszej szarości,
+różnica niewidoczna, stare kadry zostają; demo panelu znów ładuje skrypty; dziennik 3 wpisy: kopie, połączenia z bazą,
+obce strony)
 
 ## Nieaktualne
 - Panel (nagrać razem, `faketime '<data> 13:35'`, `DARK`, bez pogody, port 18933): główna od 02-07.12 (Odporność,
   wątroba i tarcza, „Organizm”), Infra z przyciskami, Ustawienia jedną stroną, od 10.12 zakładka „Prawa”; panel.mp4
   (`rolik_panel.py`) z widżetem Claude sprzed 28.11, okładki i agenci.mp4 z wersalikami sprzed 20.11. Fake-dane:
   fake_dec.py / fake_sec.py. Grupa „panel” w host/site-refresh nie patrzy na gitcloud-core (static, gate): dopisać.
-- Panel, reszta zrzutów: demo działa (24.12), ale nie podmieniłem. Modele: wykresy są teraz w odcieniach szarości i serie
-  trudno odróżnić, najpierw kolory serii w rdzeniu. Sally: przycisk połączenia z drugim serwerem i prawdziwy harmonogram
-  w kadrze, ukryć w `HIDE`. Tony, Modele i Tarcza na telefonie mają jeszcze stary dolny pasek; `final.py` już go ukrywa.
+- Panel, reszta zrzutów: demo działa (26.12), ale nie podmieniłem. Modele: wykresy są teraz w odcieniach szarości i serie
+  trudno odróżnić, najpierw kolory serii w rdzeniu; stary kadr telefonu ma jeszcze dolny pasek. Tony i Sally na telefonie:
+  nie ma już górnego rzędu zakładek, więc w kadr wchodzi prawdziwy harmonogram; skrócić kadr w `final.py`.
+- Od 24.12 szarości panelu, pilota i tej strony są cieplejsze; zrzuty panelu w chłodnej wymieniać przy okazji nagrań.
 - Karty decyzji (panel-decyzje*, panel.mp4): od 18.12 wszystkie pytania na jednej stronie, dziennik decyzji przeszedł do
   bloku „Do rozpatrzenia” (razbor) niżej. Demo go już pokazuje (fake_dec.py), ale kadr „szczegóły” i rolik_panel.py szukają
   dziennika w widżecie; paski limitów w demo rysują się prawie puste, sprawdzić przed nagraniem.
@@ -44,8 +46,8 @@ identyczne; dziennik 3 wpisy: ikony w dzienniku agentów, stare jądra i Tony, o
 ## Nie udało się / ograniczenia
 - Głowy: drobne zmiany z 12.12 (szyja Buzza, blik oka) niewidoczne na stronie; wejdą przy następnym pełnym nagraniu.
 
-## SEO (Marek, obchód 20.12, 66 stron; raport ważny do 28.12)
-- Nic otwartego: title RU strony „Odporność serwera” (72 znaki) skrócony 23.12, następny obchód to potwierdzi.
+## SEO (Marek, obchód 20.12, 66 stron)
+- Nic otwartego; title RU „Odporność serwera” skrócony 23.12, potwierdzi następny obchód.
 
 ## Pomysły
 - Pulpit: okno „Samopoczucie” (od 14.12 linie słowami, trójkąty alarmów monitoringu, „napraw pierwsze, będzie N”)
