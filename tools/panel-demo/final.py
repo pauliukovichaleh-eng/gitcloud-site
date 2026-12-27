@@ -15,8 +15,8 @@ SHOTS = [  # (имя, путь, ширина, высота, высота кад�
     ("panel-tony", "/agenty/tony", 1440, 900, 625),
     ("panel-sally", "/agenty/sally", 1440, 900, 640),
     ("panel-agenci-tel", "/agenty", 390, 844, 844),
-    ("panel-tony-tel", "/agenty/tony", 390, 844, 780),
-    ("panel-sally-tel", "/agenty/sally", 390, 844, 800),
+    ("panel-tony-tel", "/agenty/tony", 390, 844, 720),   # 27.12.2026: kadr kończy się nad harmonogramem (prawdziwe zadania)
+    ("panel-sally-tel", "/agenty/sally", 390, 844, 730),
 ]
 MODELE = [("panel-modele", "/ai-router", 1440, 1000, 985), ("panel-modele-tel", "/ai-router", 390, 844, 844)]
 # круг 19: пульт Claude на Главной — карточки «Решения» (fake_dec.py); кадр = сам виджет, ("sel", раскрыть, ширина)
