@@ -137,9 +137,9 @@ def patch():
     ts = NOW.timestamp()
     sources.timers = lambda: [{"scope": sc, "unit": u, "activates": a, "next": ts + n * 60, "last": ts - l * 60, "failed": False}
                               for u, a, sc, n, l in sorted(TIMERS, key=lambda t: t[3])]
-    from gitcloud_ai import app
-    app.now_important = lambda *a, **k: {"show": False, "items": []}
-    app.personal_line = lambda *a, **k: [{"lvl": "ok", "text": "✓ Всё спокойно", "href": "/", "kind": ""}]
+    from gitcloud_ai import nav, nowhud
+    nowhud.now_important = lambda *a, **k: {"show": False, "items": []}
+    nav.personal_line = lambda *a, **k: [{"lvl": "ok", "text": "✓ Всё спокойно", "href": "/", "kind": ""}]
     # 12.11.2026: warsztaty czytają prawdziwy stan z dysku (kręgi Claude, pomiary) — w demo ich nie ma
     from gitcloud_ai import workshop
     workshop.view = lambda *a, **k: None
