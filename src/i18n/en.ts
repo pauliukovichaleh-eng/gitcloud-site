@@ -59,6 +59,7 @@ const en: Dict = {
     filterAria: 'Project filter',
     categories: { wlasne: 'Own systems', platformy: 'Platforms', zlecenia: 'Client work' },
     deliveries: 'deliveries',
+    showAll: 'Show all',
   },
   console: {
     idx: '02 / interfaces',

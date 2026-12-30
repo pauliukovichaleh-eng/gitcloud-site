@@ -19,6 +19,8 @@ const EMAIL = 'pauliukovichaleh@gmail.com';
 const ordered = orderedPl.map((p) => localize(p, lang));
 const categories = T.mod.categories as Record<string, string>;
 const count = (c: string) => projects.filter((p) => p.category === c).length;
+// Na telefonie lista startuje skrócona: 3 pierwsze projekty i 3 zlecenia (ustawione przed resztą), reszta pod przyciskiem.
+const telFirst = new Set([...ordered.slice(0, 3), ...ordered.filter((p) => p.category === 'zlecenia').slice(0, 3)].map((p) => p.slug));
 const pj = (slug: string) => (has(slug) ? `#${anchor(slug)}` : '');
 // Interfejsy: prawdziwe ekrany na danych przykładowych (klucz, plik, szerokość, wysokość, projekt, adres w pasku, pikselowy).
 // ostatnie pole: pionowa wersja zrzutu dla telefonów (jak "tel" w galeriach); pilot czytelny bez niej
@@ -75,9 +77,10 @@ const jsonld = {
         <button type="button" class="is-on" data-f="all">{T.mod.all} <span class="mono">{projects.length}</span></button>
         {Object.entries(categories).map(([k, v]) => count(k) > 0 && <button type="button" data-f={k}>{v} <span class="mono">{count(k)}</span></button>)}
       </div>
-      <div class="bento">
-        {ordered.map((p, i) => <ProjectCard p={p} big={i < 3} lang={lang} />)}
+      <div class="bento is-short">
+        {ordered.map((p, i) => <ProjectCard p={p} big={i < 3} first={telFirst.has(p.slug)} lang={lang} />)}
       </div>
+      <button type="button" class="btn btn-g bento-more">{T.mod.showAll} <span class="mono">{projects.length}</span></button>
     </div>
   </section>
 
@@ -272,8 +275,13 @@ const jsonld = {
   openFromHash();
 
   // ── Filtr modułów
+  // Na telefonie „Wszystkie” pokazuje skróconą listę (.is-short), dopóki ktoś nie rozwinie jej przyciskiem.
+  let expanded = false;
+  const bento = $('.bento');
+  $('.bento-more')?.addEventListener('click', () => { expanded = true; bento?.classList.remove('is-short'); });
   $$<HTMLButtonElement>('.filters button').forEach((b) => b.addEventListener('click', () => {
     const f = b.dataset.f;
+    bento?.classList.toggle('is-short', f === 'all' && !expanded);
     $$('.filters button').forEach((x) => x.classList.toggle('is-on', x === b));
     $$<HTMLElement>('.bento .card').forEach((c) => { c.hidden = !(f === 'all' || c.dataset.cat === f); });
   }));
