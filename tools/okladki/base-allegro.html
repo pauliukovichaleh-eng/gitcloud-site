@@ -1,0 +1,40 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="tel.css">
+<style>
+.zam{font-size:15px;border-collapse:collapse;width:100%}
+.zam th{color:#5b6577;font-weight:600;font-size:13px;text-align:left;padding:9px 10px;background:#f1f3f6}
+.zam td{padding:17px 10px;border-bottom:1px solid #eef0f4}
+.zam small{display:block;color:#7a8496;font-size:13px;margin-top:2px}
+.st{display:inline-block;border-radius:6px;font-weight:600;font-size:13px;padding:4px 9px;white-space:nowrap}
+.nowe{background:#e8ecf3;color:#4b566a}.wys{background:#fbf0d2;color:#855a06}.nad{background:#d6f3e4;color:#11704a}
+.fv{color:#0d6e6e;font-weight:600;white-space:nowrap}.brak{color:#7a8496}
+@media (max-width:600px){.lista{padding:14px 10px!important}.zam{font-size:14px}.zam th,.zam td{padding:10px 5px}.st{padding:4px 6px}.zam .dost{display:none}}
+</style></head><body><div class="bg">
+<div class="win" style="left:40px;top:90px;width:750px;height:526px">
+ <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="url">Base · Zamówienia · Allegro</div></div>
+ <div class="lista" style="padding:20px 24px">
+  <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:16px"><div style="font-size:26px;font-weight:700">Zamówienia</div><div style="font-size:15px;color:#5b6577">osobny magazyn: Karty</div></div>
+  <table class="zam">
+   <tr><th>Produkt</th><th class="dost">Dostawa</th><th>Status</th><th>Faktura</th></tr>
+   <tr><td>Karta „Smok Demo”<small>zamówienie 1006</small></td><td class="dost">InPost</td><td><span class="st nowe">Nowe</span></td><td class="brak">po opłaceniu</td></tr>
+   <tr><td>Zestaw startowy „Przykład”<small>zamówienie 1005</small></td><td class="dost">DPD</td><td><span class="st wys">Do wysyłki</span></td><td class="fv">✓ InFakt</td></tr>
+   <tr><td>Karta „Rycerz Testowy”<small>zamówienie 1004</small></td><td class="dost">InPost</td><td><span class="st wys">Do wysyłki</span></td><td class="fv">✓ InFakt</td></tr>
+   <tr><td>Album na karty „Wzór”<small>zamówienie 1003</small></td><td class="dost">InPost</td><td><span class="st nad">Wysłane</span></td><td class="fv">✓ InFakt</td></tr>
+   <tr><td>Karta „Feniks Demo”<small>zamówienie 1002</small></td><td class="dost">DPD</td><td><span class="st nad">Wysłane</span></td><td class="fv">✓ InFakt</td></tr>
+  </table>
+ </div>
+</div>
+<div class="term" style="left:820px;top:145px;width:374px;height:380px">
+ <div class="h">Automatyczne akcje</div>
+ <div><span class="b">Allegro → Base</span></div>
+ <div>  zamówienia   co 10 min</div>
+ <div>  stany, ceny  co godzinę</div>
+ <div style="margin-top:12px"><span class="b">Zamówienie opłacone</span></div>
+ <div>  → status „Do wysyłki”</div>
+ <div>  → faktura w InFakt</div>
+ <div style="margin-top:12px"><span class="b">Paczka nadana</span></div>
+ <div>  → zmiana statusu</div>
+ <div class="ok" style="margin-top:14px">✓ połączenie z InFakt</div>
+ <div class="ok">✓ zamówienie testowe</div>
+ <div class="mut">  bez danych testowych</div>
+ <div class="mut">  w InFakt</div>
+</div><div class="tag">dane przykładowe · wymyślone produkty</div></div></body></html>

@@ -1077,6 +1077,43 @@
         "Oddane w terminie i przyjęte na Useme"
       ],
       "links": []
+    },
+    {
+      "slug": "wdrozenie-base-allegro-infakt",
+      "category": "zlecenia",
+      "badge": "Useme",
+      "title": "Wdrożenie Base.com pod sprzedaż na Allegro",
+      "lead": "Sprzedaż kart kolekcjonerskich na Allegro: Base.com (BaseLinker) z osobnym magazynem, wysyłką InPost i DPD oraz fakturami z InFakt.",
+      "year": "2026",
+      "status": "Zlecenie Useme, przyjęte",
+      "image": "/img/projekty/zl-base-allegro.jpg",
+      "image_alt": "Panel zamówień Base.com z osobnym magazynem i automatyczne akcje: status, wysyłka, faktura InFakt",
+      "gallery": [
+        {
+          "src": "/img/projekty/zl-base-allegro.jpg",
+          "tel": "/img/projekty/zl-base-allegro-tel.webp",
+          "alt": "Panel zamówień Base.com z osobnym magazynem i automatyczne akcje: status, wysyłka, faktura InFakt"
+        }
+      ],
+      "gallery_note": "Ilustracje na danych przykładowych (sklep.example, wymyślone produkty i firmy). Sklepy i firmy klientów, ich dane i adresy nie są pokazywane.",
+      "problem": "Spółka rozpoczynała sprzedaż kart kolekcjonerskich na Allegro. Potrzebny był magazyn oddzielony od głównej działalności firmy oraz połączona z nim obsługa zamówień, wysyłki i faktur.",
+      "solution": "Konfiguracja\nBase.com ustawiony jako osobny magazyn i połączony z Allegro: pobieranie zamówień co 10 minut, synchronizacja stanów i cen co godzinę, mapowanie statusów zamówień i zwrotów. Wysyłka InPost i DPD przez „Wysyłam z Allegro” bez osobnych umów, z etykietą A6 na drukarkę Zebra i cennikiem dostaw bez płatności za pobraniem. Automatyczne akcje zmieniają status po opłaceniu i nadaniu paczki, a InFakt wystawia fakturę dla każdego opłaconego zamówienia z Allegro i przekazuje ją kupującemu w zamówieniu.\n\nTesty i przekazanie\nSprawdzone połączenie z InFakt oraz zamówienie testowe, które po oznaczeniu jako opłacone samo przeszło do statusu „Do wysyłki”. Dane testowe nie trafiły do InFakt. Na koniec raport z instrukcją dodawania i wystawiania produktów.",
+      "stack": [
+        "Base.com (BaseLinker)",
+        "Allegro",
+        "InFakt",
+        "InPost",
+        "DPD",
+        "e-commerce",
+        "automatyzacja zamówień"
+      ],
+      "role": "Konfiguracja, testy i komunikacja z klientem.",
+      "results": [
+        "Zamówienia z Allegro pobierane co 10 minut, stany i ceny synchronizowane co godzinę",
+        "Faktura InFakt dla każdego opłaconego zamówienia z Allegro",
+        "Praca odebrana, z instrukcją dodawania i wystawiania produktów"
+      ],
+      "links": []
     }
   ],
   "retired": [

@@ -211,6 +211,19 @@
       "results": ["30 companies (19 NL, 11 BE) with potential scoring", "12 best fits selected for first contact", "Delivered on time and accepted on Useme"],
       "links_label": []
     },
+    "wdrozenie-base-allegro-infakt": {
+      "title": "Base.com setup for selling on Allegro",
+      "lead": "Collectible card sales on Allegro: Base.com (BaseLinker) with a separate warehouse, InPost and DPD shipping and InFakt invoices.",
+      "status": "Useme order, accepted",
+      "image_alt": "Base.com order panel with a separate warehouse and automatic actions: status, shipping, InFakt invoice",
+      "gallery_alt": ["Base.com order panel with a separate warehouse and automatic actions: status, shipping, InFakt invoice"],
+      "gallery_note": "Illustrations on sample data (sklep.example, fictional products and companies). Clients' stores and companies, their data and addresses are not shown.",
+      "problem": "The company was starting to sell collectible cards on Allegro. It needed a warehouse kept apart from its main business, with order handling, shipping and invoices connected to it.",
+      "solution": "Setup\nBase.com configured as a separate warehouse and connected to Allegro: orders fetched every 10 minutes, stock and prices synchronised hourly, order statuses and returns mapped. InPost and DPD shipping through “Wysyłam z Allegro” without separate contracts, with A6 labels for a Zebra printer and a delivery price list without cash on delivery. Automatic actions change the status when an order is paid and when a parcel is shipped, and InFakt issues an invoice for every paid Allegro order and forwards it to the buyer in the order.\n\nTests and handover\nThe InFakt connection was checked, and a test order moved to “Do wysyłki” (to send) on its own once marked as paid. No test data reached InFakt. The client received a report with instructions for adding and listing products.",
+      "role": "Setup, tests and client communication.",
+      "results": ["Allegro orders fetched every 10 minutes, stock and prices synchronised hourly", "An InFakt invoice for every paid Allegro order", "Work accepted, with instructions for adding and listing products"],
+      "links_label": []
+    },
     "platforma-dzialu-it": {
       "title": "Operations platform for an IT department in manufacturing",
       "lead": "An internal IT panel at my current employer: matters, accounts, domains and decisions in one place, on the GitCloud core.",
@@ -473,6 +486,19 @@
       "solution": "База собрана по данным сайтов компаний, с оценкой потенциала и отбором лучших. Плюс обзор конкурентов и черновики писем на английском (первый контакт и follow-up) с учётом ограничений клиентки по заявлениям о продукте. Всё в одной Google-таблице с вкладками компаний, писем и отчёта.",
       "role": "Диагностика, внедрение, тесты и общение с клиентом.",
       "results": ["30 компаний (19 NL, 11 BE) с оценкой потенциала", "12 лучших выбраны для первого контакта", "Сдано в срок и принято на Useme"],
+      "links_label": []
+    },
+    "wdrozenie-base-allegro-infakt": {
+      "title": "Настройка Base.com для продаж на Allegro",
+      "lead": "Продажа коллекционных карточек на Allegro: Base.com (BaseLinker) с отдельным складом, доставкой InPost и DPD и счетами из InFakt.",
+      "status": "Заказ Useme, принят",
+      "image_alt": "Панель заказов Base.com с отдельным складом и автоматические действия: статус, отправка, счёт InFakt",
+      "gallery_alt": ["Панель заказов Base.com с отдельным складом и автоматические действия: статус, отправка, счёт InFakt"],
+      "gallery_note": "Иллюстрации на примерных данных (sklep.example, вымышленные товары и компании). Магазины и компании клиентов, их данные и адреса не показаны.",
+      "problem": "Компания начинала продавать коллекционные карточки на Allegro. Ей был нужен склад отдельно от основной деятельности и связанная с ним обработка заказов, отправок и счетов.",
+      "solution": "Настройка\nBase.com настроен как отдельный склад и подключён к Allegro: заказы загружаются каждые 10 минут, остатки и цены синхронизируются раз в час, статусы заказов и возвраты сопоставлены. Доставка InPost и DPD через «Wysyłam z Allegro» без отдельных договоров, с этикеткой A6 для принтера Zebra и прайсом доставки без наложенного платежа. Автоматические действия меняют статус после оплаты и отправки посылки, а InFakt выставляет счёт на каждый оплаченный заказ с Allegro и передаёт его покупателю в заказе.\n\nПроверка и передача\nПроверены соединение с InFakt и тестовый заказ, который после отметки об оплате сам перешёл в статус «Do wysyłki» (к отправке). Тестовые данные в InFakt не попали. Клиент получил отчёт с инструкцией по добавлению и выставлению товаров.",
+      "role": "Настройка, тесты и общение с клиентом.",
+      "results": ["Заказы с Allegro загружаются каждые 10 минут, остатки и цены синхронизируются раз в час", "Счёт InFakt на каждый оплаченный заказ с Allegro", "Работа принята, с инструкцией по добавлению и выставлению товаров"],
       "links_label": []
     },
     "platforma-dzialu-it": {

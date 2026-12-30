@@ -13,6 +13,7 @@ NAMES = {
     "tlumaczenie": [("tlumaczenie", "zl-tlumaczenie"), ("tlumaczenie-przed", "zl-tlumaczenie-przed"),
                     ("tlumaczenie-frazy", "zl-tlumaczenie-frazy")],
     "b2b": [("b2b", "zl-baza-b2b"), ("b2b-raport", "zl-baza-b2b-raport"), ("b2b-wiadomosci", "zl-baza-b2b-wiadomosci")],
+    "base-allegro": [("base-allegro", "zl-base-allegro")],
 }
 GALERIA = {
     "rdzen": [("rdzen-serwis", "rdzen-serwis"), ("rdzen-tokeny", "rdzen-tokeny"), ("rdzen-szyna", "rdzen-szyna")],
