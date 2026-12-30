@@ -1,8 +1,8 @@
 # Plan prowadzenia strony (aktualizowany co noc)
 
-Ostatnia noc: 2026-12-27 (Tony i Sally na telefonie: nowe zrzuty bez górnego rzędu zakładek, kadr kończy się nad
-harmonogramem; zmiany panelu z tej doby niewidoczne na kadrach strony; dziennik 3 wpisy: karta agenta, CI rdzenia,
-zaufane certyfikaty)
+Ostatnia noc: 2026-12-30 (nowe zrzuty agentów, Tony'ego i Sally na komputerze: węższe menu, ciepły grafit, bez ikony
+działu prywatnego; w głowach zmieniły się tylko warstwy CSS, bez nagrania; dziennik 3 wpisy: karta agenta, panel wysyła
+tylko zmiany, liczby ze źródła w teście głosu)
 
 ## Nieaktualne
 - Panel (nagrać razem, `faketime '<data> 13:35'`, `DARK`, bez pogody, port 18933): główna od 02-07.12 (Odporność,
@@ -10,8 +10,8 @@ zaufane certyfikaty)
   (`rolik_panel.py`) z widżetem Claude sprzed 28.11, okładki i agenci.mp4 z wersalikami sprzed 20.11. Fake-dane:
   fake_dec.py / fake_sec.py. Grupa „panel” w host/site-refresh nie patrzy na gitcloud-core (static, gate): dopisać.
 - Panel, reszta zrzutów: demo działa (26.12), ale nie podmieniłem. Modele: wykresy są teraz w odcieniach szarości i serie
-  trudno odróżnić, najpierw kolory serii w rdzeniu; stary kadr telefonu ma jeszcze dolny pasek. Tony i Sally
-  na komputerze: układ ten sam, stary jest chłodny odcień; w bocznym menu doszła ikona działu prywatnego, najpierw ją ukryć.
+  trudno odróżnić, najpierw kolory serii w rdzeniu; stary kadr telefonu ma jeszcze dolny pasek.
+  Zrzut telefonu z listą agentów różni się tylko odcieniem.
 - Od 24.12 szarości panelu, pilota i tej strony są cieplejsze; zrzuty panelu w chłodnej wymieniać przy okazji nagrań.
 - Karty decyzji (panel-decyzje*, panel.mp4): od 18.12 wszystkie pytania na jednej stronie, dziennik decyzji przeszedł do
   bloku „Do rozpatrzenia” (razbor) niżej. Demo go już pokazuje (fake_dec.py), ale kadr „szczegóły” i rolik_panel.py szukają
@@ -22,6 +22,8 @@ zaufane certyfikaty)
   z przepisem (profil demo pulpitu, wymyślone pliki; tryb i światło ukryć).
 
 ## Do pokazania
+- CI pilnuje samych testów (od 29.12): scalenie nie przejdzie, gdy z kontroli znika krok, kod błędu jest połykany albo
+  rośnie lista wyjątków; wpis techniczny na stronę Rdzenia.
 - Główna panelu: „Tydzień Claude” (od 18.12) i „Samopoczucie” z sercem w stylu ryciny (od 17.12): kadr dopiero, gdy
   napisy widżetu tygodnia będą po polsku, a stan organów w demo wymyślony (dziś czyta prawdziwy serwer).
 - DNA (strona /dnk, od 06.12): trójwymiarowa spirala modułów rdzenia; kadr na stronę Panelu, gdy `fake.py` poda
@@ -48,8 +50,8 @@ zaufane certyfikaty)
 ## Nie udało się / ograniczenia
 - Głowy: drobne zmiany z 12.12 (szyja Buzza, blik oka) niewidoczne na stronie; wejdą przy następnym pełnym nagraniu.
 
-## SEO (Marek, obchód 20.12, 66 stron)
-- Nic otwartego; title RU „Odporność serwera” skrócony 23.12, potwierdzi następny obchód.
+## SEO (Marek, obchód 27.12, 66 stron)
+- Nic otwartego, zero uwag.
 
 ## Pomysły
 - Pulpit: okno „Samopoczucie” (od 14.12 linie słowami, trójkąty alarmów monitoringu, „napraw pierwsze, będzie N”)

@@ -109,3 +109,5 @@ o dobę agentów także z `WITH` na początku (bez tego pierścień pokazuje 0 d
 
 26.12.2026: rdzeń zmniejsza skrypty przez `esbuild`, więc `run.py` przepuszcza ten jeden podproces (reszta nadal odcięta);
 bez niego `/static/*.js` odpowiadały 500, a zrzuty wychodziły bez paska stanu i z pustymi listami.
+
+30.12.2026: `HIDE_SEL` ukrywa też ikonę działu prywatnego w bocznym menu (zrzuty na komputerze).

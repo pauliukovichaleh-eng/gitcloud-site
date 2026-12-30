@@ -50,7 +50,7 @@ TARCZA_CSS = "[data-key='guard:state'],[data-key='kontrol:faceid'],[data-pk-add]
 # Funkcje JS (tekst do page.evaluate albo do skryptu startowego).
 TR = """(pl) => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
   while ((n = w.nextNode())) { let t = n.nodeValue, o = t; for (const [a, b] of pl) t = t.replace(new RegExp(a, 'g'), b); if (t !== o) n.nodeValue = t; } }"""
-HIDE_SEL = "[data-key='hud-now'], [data-key='hud-cena'], .auth-user-chip, .gc-wx"   # pasek finansów, «Dom (tylko odczyt)», pogoda (21.11: prawdziwa, po rosyjsku)
+HIDE_SEL = "[data-key='hud-now'], [data-key='hud-cena'], .auth-user-chip, .gc-wx, .gc-side-item[data-key^='zdorovie']"   # pasek finansów, «Dom (tylko odczyt)», pogoda (21.11: prawdziwa, po rosyjsku), dział prywatny w menu (30.12)
 # 21.11.2026: panel idzie za motywem systemu, a headless Chrome prosi o jasny; strona pokazuje kadry ciemne
 DARK = {"color_scheme": "dark"}
 # 10.11.2026: w kadrze bez „Dom (tylko odczyt)” w nagłówku, bez przycisku mostu „Sally ↔ Mark” (do 16.11 „Dom ↔ Praca”) i bez paska finansów (prywatne)
