@@ -13,7 +13,7 @@ rsync -a --exclude 'kiosk-profile' --exclude 'token' --exclude 'port' --exclude 
   --exclude '__pycache__' "$SRC/" "$H/.config/gitcloud-desk/"
 C=$H/.config/gitcloud-desk
 python3 - "$C" "$PANEL" <<'PY'
-import json, re, sys
+import json, re, subprocess, sys
 c, panel = sys.argv[1], sys.argv[2]
 b = json.load(open(f"{c}/bar.json"))
 b.update(site_url=panel + "/", bell_url=panel + "/bell", site_nav_url=panel + "/", side_url=panel + "/stol",
@@ -24,9 +24,12 @@ s = json.load(open(f"{c}/shell/config.json"))
 s.update(url=panel + "/agenty", domain="127.0.0.1", auth_hosts=[])
 json.dump(s, open(f"{c}/shell/config.json", "w"), ensure_ascii=False)
 # sway: bez usług prawdziwej sesji (środowisko systemd i D-Bus użytkownika, klucze, bezczynność, ekrany, agenty)
-skip = re.compile(r"import-environment|dbus-update-activation|gnome-keyring|tmux -L claude|lxpolkit|easyeffects|desk-run swayidle"
+skip = re.compile(r"import-environment|dbus-update-activation|gnome-keyring|tmux -L claude|lxpolkit|easyeffects|desk-seans"
                   r"|desk-displays|desk-music-watch|kbd-watch|max_render_time|settings\.sway|xkb_layout|lock-session|^\s*bindswitch")
 out = ["output * resolution 1920x1080 scale 1\n"] + [l for l in open(f"{c}/sway.conf") if not skip.search(l)]
+# programy pulpitu trzyma systemd użytkownika (desk-seans) — jeden na komputer, więc w demo startują wprost ze sway
+out += [f"exec $bin/desk-run {n}\n" for n in subprocess.run([f"{c}/bin/desk-seans", "spisok"], capture_output=True, text=True, check=True).stdout.split()
+        if n != "swayidle"]
 out.append("exec sh -c 'echo \"$DBUS_SESSION_BUS_ADDRESS\" > \"$XDG_RUNTIME_DIR/pd-bus\"'   # magistrala sesji dla scenariusza\n")
 open(f"{c}/sway.conf", "w").writelines(out)
 PY
@@ -54,9 +57,7 @@ done
 sed -i 's/title="GitCloud Фото"/title="GitCloud Zdjęcia"/' "$C/bin/gitcloud-photos"
 sed -i 's/else "GitCloud Медиа")/else "GitCloud Media")/' "$C/bin/gitcloud-media"
 # podłoga: rytm syntetyczny (--demo, bez prawdziwego agenta muzyki), alarmy z demo-panelu
-sed -i 's#bin/gc-floor >>#bin/gc-floor --demo --state-port 18932 >>#' "$C/bin/desk-run"
-# desk-run nie uruchamia paska, podłogi i przyklejania, gdy działają w prawdziwej sesji (pgrep widzi wszystkie procesy) — w demo bez tej blokady
-sed -i "/if pgrep .*then sleep 5; continue; fi/d" "$C/bin/desk-run"
+sed -i 's#exec $bin/gc-floor #&--demo --state-port 18932 #' "$C/bin/desk-run"
 # kursor GitCloud i fonty użytkownika (dowiązania: bez kopii)
 mkdir -p "$H/.local/share/icons" "$H/.local/share"
 [ -d "$HOME/.local/share/icons/GitCloud" ] && ln -s "$HOME/.local/share/icons/GitCloud" "$H/.local/share/icons/GitCloud"
