@@ -553,7 +553,7 @@ html:not(.cv-off) #kontakt{ content-visibility:auto; contain-intrinsic-size:auto
 
 /* ekrany pilota (320×170 ×4): całe, bez przycinania, na tle ekranu */
 .card-media img[src*="/pilot-"], .pd img[src*="/pilot-"]{ object-fit:contain; background:var(--card2); }
-.card-media img[src*="/pilot-"]{ padding:6px; }
+.card-media img[src*="/pilot-"]{ background:#091010; }  /* róg ekranu pilota: boki bez jasnych pasów */
 
 /* 5 realizacji: duża karta tylko na dwie kolumny (bez drugiego rzędu), pod spodem trzy w rzędzie */
 @media (min-width:981px){

@@ -29,7 +29,7 @@ OUT = SITE / "public/img/projekty"
 SHOTS = {"scenariusz.txt": ["kafelki", "claude", "muzyka", "wykres", "maszyny", "pin"],
          "scenariusz-glos.txt": ["dzwiek", "rozmowa", "tony"],
          "scenariusz-dyktowanie.txt": ["dyktowanie"]}
-OKLADKA = "rozmowa"  # okładka karty: ekran 4:1 (1280x680) na 1280x720, pasy w kolorze rogu ekranu
+OKLADKA = "rozmowa"  # ekran okładki karty
 
 # (plik, było, jest) : tylko kopia w katalogu tymczasowym
 PL = [
@@ -119,6 +119,13 @@ def play(sim, scen_text, out):
     subprocess.run(["build/gc-sim", "pl.txt", out], cwd=sim, check=True, stdout=subprocess.DEVNULL)
 
 
+def okladka(ekran):
+    """Kadr 1280x720 w kolorze rogu ekranu: ekran w całości pod etykietą kategorii karty (górne 22 %)."""
+    card = Image.new("RGB", (1280, 720), ekran.getpixel((0, 0)))
+    card.paste(ekran.resize((1024, 544), Image.LANCZOS), (128, 158))
+    return card
+
+
 def main():
     if not (REMOTE / "sim/fixtures/golden.jsonl").exists():
         sys.exit(f"brak {REMOTE}/sim/fixtures/golden.jsonl")
@@ -136,10 +143,8 @@ def main():
             im.save(dst, optimize=True)
             print(dst.relative_to(SITE), dst.stat().st_size // 1024, "KB")
             if s == OKLADKA:
-                card = Image.new("RGB", (1280, 720), im.getpixel((0, 0)))
-                card.paste(im, (0, (720 - im.height) // 2))
                 dst = OUT / "pilot-okladka.webp"
-                card.save(dst, quality=86)
+                okladka(im).save(dst, quality=86)
                 print(dst.relative_to(SITE), dst.stat().st_size // 1024, "KB")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
