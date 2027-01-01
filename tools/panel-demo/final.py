@@ -174,10 +174,17 @@ with sync_playwright() as p:
             el.screenshot(path=f"{out}/{name}-karta.png")
             from PIL import Image
             karta = Image.open(f"{out}/{name}-karta.png").convert("RGB")
-            # pod etykietą kategorii karty (góra kadru) zostaje samo tło
-            kadr = Image.new("RGB", (karta.width + 40, (karta.width + 40) // 2), karta.getpixel((2, 2)))
+            tlo = karta.getpixel((2, 2))
+            # telefon (2:1): pytanie przy dolnej krawędzi, pod etykietą kategorii karty zostaje samo tło
+            kadr = Image.new("RGB", (karta.width + 40, (karta.width + 40) // 2), tlo)
             kadr.paste(karta, (20, kadr.height - karta.height - 8))
             kadr.resize((900, 450), Image.LANCZOS).save(f"{out}/{name}.png")
+            # komputer (16:9): ta sama karta w całości, pod etykietą (górne 22 % kadru)
+            k = min(1200 / karta.width, 530 / karta.height)
+            duza = karta.resize((round(karta.width * k), round(karta.height * k)), Image.LANCZOS)
+            kadr = Image.new("RGB", (1280, 720), tlo)
+            kadr.paste(duza, ((1280 - duza.width) // 2, 160 + (530 - duza.height) // 2))
+            kadr.save(f"{out}/{name.replace('-tel', '')}.png")
         elif mode == "faceid":
             el = pg.locator('[data-dq-id="900"]').first
             pg.evaluate("document.querySelector('[data-dq-id=\"900\"] .gc-dq-more').open = true"); pg.evaluate(TR, PL)
@@ -210,11 +217,6 @@ with sync_playwright() as p:
         else:
             cyr[name] = pg.evaluate(CYR, {"y": 0, "h": ch, "w": w})
             pg.screenshot(path=f"{out}/{name}.png", clip={"x": 0, "y": 0, "width": w, "height": ch})
-        if name == "panel-modele" and os.environ.get("DSF") == "2":   # okładka karty „Panel operacyjny” z tego zrzutu (README)
-            from PIL import Image
-            k = Image.open(f"{out}/{name}.png").convert("RGB").crop((190, 156, 1470, 876))
-            k.paste(k.crop((0, 152, 1280, 153)).resize((1280, 152)), (0, 0))
-            k.save(f"{out}/panel-okladka.png")
         if name == "tarcza-panel" and os.environ.get("DSF") == "2":   # okładka karty „Tarcza GitCloud” z tego zrzutu (README)
             from PIL import Image
             Image.open(f"{out}/{name}.png").convert("RGB").crop((184, 308, 2824, 1793)).resize((1280, 720), Image.LANCZOS).save(f"{out}/tarcza-okladka.png")

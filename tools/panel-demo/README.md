@@ -25,11 +25,6 @@ z wariantami, dziennik decyzji z wynikami, dwie sesje Claude i limity. Zrzuty sa
 `python final.py http://my.gitcloud.pl:18932 <katalog> decyzje` (komputer, komputer z rozwiniętymi szczegółami i dziennikiem, telefon).
 `JASNY=1` przed `python final.py` robi zrzut dowolnego trybu w jasnym tonie (do postów).
 
-Okładka karty „Panel operacyjny” (16:9): wycinek 1280×720 ze zrzutu `/ai-router` w 2x (`DSF=2 python final.py … modele`),
-od punktu (190, 192): saldo poniżej etykiety kategorii karty także na telefonie (karta 2:1 ucina górę). WebP (jakość 82) do `public/img/projekty/panel-okladka.webp`.
-20.11.2026: kadr przesunięty o 36 px w dół, górne 152 px wypełnione rozciągniętym wierszem y=152 (bez urwanej zakładki „Modele”),
-żeby „SALDO” nie stykało się z etykietą na telefonie; wersja karty 760×428 (`public/img/karta/`) z tego samego obrazu.
-
 Okładka karty „Agenci AI” (16:9, 02.12.2026, #2738): `DSF=2 python final.py http://my.gitcloud.pl:18932 <katalog> okladka`
 składa 1280×720: blok «Wg agentów» bez nagłówka, 800 px szerokości na środku, dookoła kolor bloku. Duża karta na komputerze
 pokazuje środek ok. 1.27:1 (`object-fit:cover`), więc stary kadr na całą szerokość ucinał legendę. WebP (jakość 82) do
@@ -96,13 +91,14 @@ z doby (po temacie na płat, `BUS`) i wyłącza zapis dobowego podsumowania pła
 szczepów z 08.12 po polsku (bez plików serwera i wzorów prawdziwych listów). Zrzut telefonu w jasnym tonie (post LinkedIn o szczepach i
 mutacjach): `python final.py http://my.gitcloud.pl:18932 <katalog> szczepy` — wirusy na stronie 2 (v6 i pokonane mutanty), choroby na stronie 1.
 
-16.12.2026, okładki EN/RU: `JEZYK=en` albo `JEZYK=ru` przed `DSF=2 python final.py … okladka` i `… modele` (ten drugi
-robi też `panel-okladka.png`). Pliki `*-okladka*-en.webp` / `-ru.webp`, pola `image` i `image_tel` w `projects.i18n.json`,
-potem `node tools/miniatury.mjs`.
+16.12.2026, okładki EN/RU: `JEZYK=en` albo `JEZYK=ru` przed `DSF=2 python final.py … okladka`. Pliki `*-okladka*-en.webp` /
+`-ru.webp`, pola `image` i `image_tel` w `projects.i18n.json`, potem `node tools/miniatury.mjs`.
 
-Kadry na telefon (`image_tel`, 2:1; WebP 82, potem `node tools/miniatury.mjs`) nie są wycinkami okładek 16:9, tylko osobnymi
-zrzutami (21.12.2026): `panel-okladka-tel{,-en,-ru}` = jedna karta decyzji, `JEZYK=pl|en|ru python final.py
-http://my.gitcloud.pl:18932 <katalog> karta`; `isp-okladka-tel` = `python ../isp/shoot.py dashboard=/ <katalog> karta`.
+Okładki „Panel operacyjny” (31.12.2026, #4616) = jedna karta decyzji w całości: `JEZYK=pl|en|ru python final.py
+http://my.gitcloud.pl:18932 <katalog> karta` daje `panel-okladka{,-en,-ru}.png` (16:9) i `panel-okladka-tel{…}.png` (2:1).
+
+Kadry na telefon (`image_tel`, 2:1; WebP 82, potem `node tools/miniatury.mjs`) nie są wycinkami okładek 16:9:
+`isp-okladka-tel` = `python ../isp/shoot.py dashboard=/ <katalog> karta`.
 
 24.12.2026: zrzuty telefonu zawsze bez dolnego paska (`#gc-tabbar`): pokazuje działy prywatne. `fake.py` rozpoznaje zapytanie
 o dobę agentów także z `WITH` na początku (bez tego pierścień pokazuje 0 działań).
