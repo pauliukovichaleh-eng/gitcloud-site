@@ -34,6 +34,9 @@ export default {
     h1b: 'od sieci po agentów AI',
     h1c: '.',
     lead: 'Systemy, sieci i agenci AI na jednym rdzeniu GitCloud. Szczegóły w każdym projekcie.',
+    // droga klienta z pierwszego ekranu: usługi i zlecenia (n = liczba zleceń)
+    uslugi: ['Usługi dla firm', 'sklepy, serwery, automatyzacja i AI'],
+    zlecenia: (n: number) => ['Zlecenia dla klientów', `opisane realizacje: ${n}`],
     cta1: 'Realizacje',
     cta2: 'Napisz do mnie',
   },

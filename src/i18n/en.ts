@@ -34,6 +34,9 @@ const en: Dict = {
     h1b: 'from networks to AI agents',
     h1c: '.',
     lead: 'Systems, networks and AI agents on one GitCloud core. Details inside each project.',
+    // droga klienta z pierwszego ekranu: usługi i zlecenia (n = liczba zleceń)
+    uslugi: ['Services for businesses', 'online stores, servers, automation and AI'],
+    zlecenia: (n: number) => ['Client projects', `written up: ${n}`],
     cta1: 'Work',
     cta2: 'Write to me',
   },

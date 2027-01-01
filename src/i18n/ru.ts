@@ -34,6 +34,9 @@ const ru: Dict = {
     h1b: 'от сети до AI-агентов',
     h1c: '.',
     lead: 'Системы, сети и AI-агенты на одном ядре GitCloud. Подробности внутри каждого проекта.',
+    // droga klienta z pierwszego ekranu: usługi i zlecenia (n = liczba zleceń)
+    uslugi: ['Услуги для бизнеса', 'интернет-магазины, серверы, автоматизация и AI'],
+    zlecenia: (n: number) => ['Заказы клиентов', `описанные работы: ${n}`],
     cta1: 'Кейсы',
     cta2: 'Написать мне',
   },
