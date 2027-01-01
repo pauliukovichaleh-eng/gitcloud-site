@@ -59,6 +59,7 @@ export default {
     filterAria: 'Filtr projektów',
     categories: { wlasne: 'Systemy własne', platformy: 'Platformy', zlecenia: 'Zlecenia dla klientów' },
     deliveries: 'realizacji',
+    showAll: 'Pokaż wszystkie',
   },
   console: {
     idx: '02 / interfejsy',

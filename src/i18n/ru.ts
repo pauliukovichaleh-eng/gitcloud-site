@@ -59,6 +59,7 @@ const ru: Dict = {
     filterAria: 'Фильтр проектов',
     categories: { wlasne: 'Собственные системы', platformy: 'Платформы', zlecenia: 'Заказы клиентов' },
     deliveries: 'реализаций',
+    showAll: 'Показать все',
   },
   console: {
     idx: '02 / интерфейсы',
