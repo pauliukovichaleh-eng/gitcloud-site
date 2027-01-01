@@ -28,6 +28,9 @@ const uiShots: [string, string, number, number, string, string, boolean, string?
   ['pilot', '/img/projekty/pilot-kafelki.png', 1280, 680, 'pilot-esp32', 'pilot esp32 · 320×170', true],
   ['isp', '/img/demo/dashboard.webp', 2000, 1250, 'platforma-isp', 'demo.gitcloud · dashboard', false, '/img/demo/dashboard-tel.webp'],
 ];
+// Droga klienta pod nagłówkiem: [adres, [tytuł, opis], filtr realizacji]
+const orders = count('zlecenia');
+const path: [string, string[], string?][] = [['#uslugi', T.hero.uslugi], ...(orders ? [['#moduly', T.hero.zlecenia(orders), 'zlecenia'] as [string, string[], string]] : [])];
 const agentMeta = [['Sally', 'sally', 'm'], ['Tony', 'tony', 'b'], ['Buzz', 'buzz', 'g']];
 const jsonld = {
   '@context': 'https://schema.org',
@@ -54,6 +57,9 @@ const jsonld = {
       <div class="hero-txt">
         <h1>{T.hero.h1a}<span class="hl">{T.hero.h1b}</span>{T.hero.h1c}</h1>
         <p class="lead">{T.hero.lead}</p>
+        <nav class="path" aria-label={T.ui.navAria}>
+          {path.map(([href, [title, text], filtr]) => <a class="tile" href={href} data-filtr={filtr}><b>{title} &rarr;</b><span class="sub">{text}</span></a>)}
+        </nav>
         <div class="actions">
           <a class="btn btn-p" href="#moduly">{T.hero.cta1}</a>
           <a class="btn btn-g" href="#kontakt">{T.hero.cta2}</a>
