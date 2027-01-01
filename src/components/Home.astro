@@ -32,7 +32,9 @@ const uiShots: [string, string, number, number, string, string, boolean, string?
 ];
 // Droga klienta pod nagłówkiem: [adres, [tytuł, opis], filtr realizacji]
 const orders = count('zlecenia');
-const path: [string, string[], string?][] = [['#uslugi', T.hero.uslugi], ...(orders ? [['#moduly', T.hero.zlecenia(orders), 'zlecenia'] as [string, string[], string]] : [])];
+const duty = DYZ[lang];
+const dutyPrice = `${duty.prices[0][0]} + ${duty.prices[1][0]}`;
+const path: [string, string[], string?][] = [['#uslugi', T.hero.uslugi], ...(orders ? [['#moduly', T.hero.zlecenia(orders), 'zlecenia'] as [string, string[], string]] : []), [dyzPath(lang), [duty.name, dutyPrice]]];
 const agentMeta = [['Sally', 'sally', 'm'], ['Tony', 'tony', 'b'], ['Buzz', 'buzz', 'g']];
 const jsonld = {
   '@context': 'https://schema.org',
@@ -173,7 +175,7 @@ const jsonld = {
         <MailButtons label={T.contact.btn} copyAria={T.contact.copyAria} subject={T.contact.subject} />
       </div>
       <div class="svc-links">
-        <a class="link-more" href={dyzPath(lang)}>{DYZ[lang].more}: {DYZ[lang].prices[0][0]} + {DYZ[lang].prices[1][0]}&nbsp;&rarr;</a>
+        <a class="link-more" href={dyzPath(lang)}>{duty.more}: {dutyPrice}&nbsp;&rarr;</a>
         {count('zlecenia') > 0 && <a class="link-more" href="#moduly" data-filtr="zlecenia">{T.svc.more}&nbsp;&rarr;</a>}
         <a class="link-more" href={stats.useme.url} rel="noopener">{T.svc.useme(stats.useme.contracts, (stats.useme as { done?: number }).done, (stats.useme as { disputed?: number }).disputed)}&nbsp;&rarr;</a>
       </div>
