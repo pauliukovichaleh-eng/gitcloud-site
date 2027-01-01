@@ -274,6 +274,10 @@ html:not(.cv-off) #kontakt{ content-visibility:auto; contain-intrinsic-size:auto
 .svc{ display:grid; grid-template-columns:1fr; gap:12px; margin-top:12px; }
 .prices{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
 .price .val{ color:var(--hi); }
+.svc-cta{ margin-top:22px; }
+.svc-cta p{ color:var(--muted); font-size:15px; }
+.svc-cta .mail{ margin-top:12px; }
+.svc-links{ display:flex; flex-wrap:wrap; column-gap:28px; }
 .steps{ list-style:none; margin:0; padding:18px 20px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; border-radius:var(--r-m); background:var(--panel-bg); border:var(--panel-bd); position:relative; }
 .steps li{ display:flex; flex-direction:column; gap:10px; position:relative; }
 .step-n{ width:30px; height:30px; display:grid; place-items:center; border-radius:50%; font-size:13px; color:var(--neon2); background:var(--well); box-shadow:var(--well-sh); }
@@ -412,13 +416,13 @@ html:not(.cv-off) #kontakt{ content-visibility:auto; contain-intrinsic-size:auto
   .toast{ bottom:calc(84px + env(safe-area-inset-bottom)); }
 
   /* karuzele zamiast długich kolumn: następna karta wystaje, przewijanie palcem */
-  .agents, .areas{ display:flex !important; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain;
+  .agents{ display:flex !important; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain;
     margin-inline:calc(-1 * var(--pad)); padding-inline:var(--pad); scroll-padding-inline:var(--pad); gap:10px; }
-  :is(.agents, .areas)::-webkit-scrollbar{ display:none; }
-  :is(.agents, .areas) > *{ flex:0 0 min(78%, 320px); scroll-snap-align:start; }
+  .agents::-webkit-scrollbar{ display:none; }
+  .agents > *{ flex:0 0 min(78%, 320px); scroll-snap-align:start; }
   .agents .agent{ display:block; }
   /* prawy brzeg karuzeli gaśnie, żeby ucięta karta czytała się jako „dalej”; na końcu przewijania znika */
-  :is(.agents, .areas):not(.is-end){ -webkit-mask-image:linear-gradient(to right, #000 calc(100% - 64px), transparent); mask-image:linear-gradient(to right, #000 calc(100% - 64px), transparent); }
+  .agents:not(.is-end){ -webkit-mask-image:linear-gradient(to right, #000 calc(100% - 64px), transparent); mask-image:linear-gradient(to right, #000 calc(100% - 64px), transparent); }
 }
 @media (max-width:620px){
   :root{ --pad:16px; }

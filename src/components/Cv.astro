@@ -2,14 +2,13 @@
 // CV na jednej stronie A4 (PL /cv/, EN /en/cv/). Dane wyłącznie z sekcji "Doświadczenie i kompetencje" (src/i18n).
 // PDF robi tools/render.mjs (Chrome headless --print-to-pdf) po astro build: /cv/aleh-pauliukovich-cv-{pl,en}.pdf
 import '../styles/fonts.css'; // lekkie podzbiory, tools/fonty.py
-import { t, home, type Lang } from '../i18n';
+import { t, home, type Lang, EMAIL } from '../i18n';
 import { build } from '../lib/build';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const T: any = t(lang);
 const C = T.cv, E = T.exp;
-const EMAIL = 'pauliukovichaleh@gmail.com';
 const self = lang === 'pl' ? '/cv/' : `/${lang}/cv/`;
 const other = lang === 'pl' ? '/en/cv/' : '/cv/';
 ---

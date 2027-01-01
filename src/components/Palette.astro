@@ -2,14 +2,13 @@
 // Paleta poleceń (Ctrl+K lub "/", na telefonie przycisk lupy w nagłówku): sekcje, realizacje, polecenia, języki.
 // Lista budowana przy buildzie, wyszukiwanie po stronie przeglądarki bez zewnętrznych skryptów.
 import { ordered, localize } from '../lib/data';
-import { t, home, LANGS, type Lang } from '../i18n';
+import { t, home, LANGS, type Lang, EMAIL } from '../i18n';
 
 interface Props { lang: Lang; altPaths?: Partial<Record<Lang, string>> }
 const { lang, altPaths } = Astro.props;
 const T: any = t(lang);
 const P = T.pal;
 const base = home(lang);
-const EMAIL = 'pauliukovichaleh@gmail.com';
 const LNAME: Record<Lang, string> = { pl: 'Polski', en: 'English', ru: 'Русский' };
 type Item = { g: string; t: string; s?: string; href?: string; act?: string; k?: string };
 const items: Item[] = [

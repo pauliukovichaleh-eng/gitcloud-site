@@ -1,0 +1,10 @@
+---
+// Para „napisz / skopiuj adres”: Kontakt i Usługi na stronie głównej oraz strona dyżurnego. Kopiowanie obsługuje strona ([data-copy]).
+import { EMAIL } from '../i18n';
+interface Props { label: string; copyAria: string; subject: string; class?: string }
+const { label, copyAria, subject, class: extra } = Astro.props;
+---
+<div class:list={['mail', extra]}>
+  <a class="btn btn-p btn-lg" href={`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`}>{label} &rarr;</a>
+  <button type="button" class="btn btn-g mono copy" data-copy={EMAIL} aria-label={copyAria}>{EMAIL}</button>
+</div>

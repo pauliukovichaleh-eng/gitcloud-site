@@ -3,19 +3,19 @@ import { DYZ, dyzPath } from '../i18n/dyzurny';
 // Strona główna w jednym z trzech języków (pl /, en /en/, ru /ru/). Teksty: src/i18n/*.ts, projekty: lib/data localize().
 import Base from '../layouts/Base.astro';
 import EcoMap from './EcoMap.astro';
+import MailButtons from './MailButtons.astro';
 import ProjectCard from './ProjectCard.astro';
 import ProjectDialog from './ProjectDialog.astro';
 import { ordered as orderedPl, projects, anchor, has, localize, projectPath } from '../lib/data';
 import stats from '../data/stats.json';
 import { zmiany, zmianyPath } from '../lib/zmiany';
-import { t, home, type Lang } from '../i18n';
+import { t, home, type Lang, EMAIL } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const T: any = t(lang);
 const SITE = 'https://gitcloud.pl';
 const URL0 = `${SITE}${home(lang)}`;
-const EMAIL = 'pauliukovichaleh@gmail.com';
 const ordered = orderedPl.map((p) => localize(p, lang));
 const categories = T.mod.categories as Record<string, string>;
 const count = (c: string) => projects.filter((p) => p.category === c).length;
@@ -168,9 +168,15 @@ const jsonld = {
           {T.svc.prices.map(([pt, ps]) => <div class="tile deal"><b>{pt}</b><span class="sub">{ps}</span></div>)}
         </div>
       </div>
-      <a class="link-more" href={dyzPath(lang)}>{DYZ[lang].more}: {DYZ[lang].prices[0][0]} + {DYZ[lang].prices[1][0]} &rarr;</a>
-      {count('zlecenia') > 0 && <a class="link-more" href="#moduly" data-filtr="zlecenia">{T.svc.more} &rarr;</a>}
-      <a class="link-more" href={stats.useme.url} rel="noopener">{T.svc.useme(stats.useme.contracts, (stats.useme as { done?: number }).done, (stats.useme as { disputed?: number }).disputed)} &rarr;</a>
+      <div class="svc-cta">
+        <p>{T.contact.p}</p>
+        <MailButtons label={T.contact.btn} copyAria={T.contact.copyAria} subject={T.contact.subject} />
+      </div>
+      <div class="svc-links">
+        <a class="link-more" href={dyzPath(lang)}>{DYZ[lang].more}: {DYZ[lang].prices[0][0]} + {DYZ[lang].prices[1][0]}&nbsp;&rarr;</a>
+        {count('zlecenia') > 0 && <a class="link-more" href="#moduly" data-filtr="zlecenia">{T.svc.more}&nbsp;&rarr;</a>}
+        <a class="link-more" href={stats.useme.url} rel="noopener">{T.svc.useme(stats.useme.contracts, (stats.useme as { done?: number }).done, (stats.useme as { disputed?: number }).disputed)}&nbsp;&rarr;</a>
+      </div>
     </div>
   </section>
 
@@ -210,10 +216,7 @@ const jsonld = {
         <span class="idx mono">{T.contact.idx}</span>
         <h2>{T.contact.h2}</h2>
         <p>{T.contact.p}</p>
-        <div class="mail">
-          <a class="btn btn-p btn-lg" href={`mailto:${EMAIL}`}>{T.contact.btn} &rarr;</a>
-          <button type="button" class="btn btn-g mono copy" data-copy={EMAIL} aria-label={T.contact.copyAria}>{EMAIL}</button>
-        </div>
+        <MailButtons label={T.contact.btn} copyAria={T.contact.copyAria} subject={T.contact.subject} />
       </div>
       <div class="faq">
         {T.faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
@@ -297,7 +300,7 @@ const jsonld = {
   }));
 
   // ── Karuzele na telefonie: klasa is-end, gdy nie ma już nic dalej (zdejmuje wygaszenie prawego brzegu)
-  $$<HTMLElement>('.agents, .areas').forEach((c) => {
+  $$<HTMLElement>('.agents').forEach((c) => {
     const end = () => c.classList.toggle('is-end', c.scrollLeft + c.clientWidth >= c.scrollWidth - 4);
     c.addEventListener('scroll', end, { passive: true }); addEventListener('resize', end); end();
   });
@@ -339,7 +342,7 @@ const jsonld = {
   // ── Pojawianie się bloków
   if (!reduce) {
     const rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: 0.12 });
-    $$('.sec-h, .bento .card, .console, .agent, .areas, .svc, .who > *, .contact > *').forEach((el) => { el.classList.add('rv'); rio.observe(el); });
+    $$('.sec-h, .bento .card, .console, .agent, .areas, .svc, .svc-cta, .who > *, .contact > *').forEach((el) => { el.classList.add('rv'); rio.observe(el); });
   }
 
   // ── Mapa ekosystemu: najechany węzeł podświetla swoją ścieżkę do rdzenia

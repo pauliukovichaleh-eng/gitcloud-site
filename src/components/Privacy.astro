@@ -1,11 +1,10 @@
 ---
 // Polityka prywatności w trzech językach: /privacy.html, /en/privacy.html, /ru/privacy.html.
 import Base from '../layouts/Base.astro';
-import { home, type Lang } from '../i18n';
+import { home, type Lang, EMAIL } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const EMAIL = 'pauliukovichaleh@gmail.com';
 const paths: Record<Lang, string> = { pl: '/privacy.html', en: '/en/privacy.html', ru: '/ru/privacy.html' };
 const TX = {
   pl: {

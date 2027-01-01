@@ -140,6 +140,7 @@ export default {
     h2: 'Kontakt',
     p: 'Napisz, co nie działa albo co ma powstać. Odpowiadam zwykle tego samego dnia.',
     btn: 'Napisz wiadomość',
+    subject: 'Zapytanie z gitcloud.pl',
     copyAria: 'Skopiuj adres e-mail',
   },
   faq: [

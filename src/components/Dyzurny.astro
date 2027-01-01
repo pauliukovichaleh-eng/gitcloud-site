@@ -2,13 +2,13 @@
 // Strona usługi „Dyżurny admin” (/dyzurny/, /en/dyzurny/, /ru/dyzurny/), decyzje #902-#904.
 // Wygląd jak strona projektu (ProjectPage): ta sama karta szkła, nisze dla liczb, schemat jako HTML (tłumaczy się i nie rozmywa).
 import Base from '../layouts/Base.astro';
-import { home, LANGS, type Lang } from '../i18n';
+import MailButtons from './MailButtons.astro';
+import { home, LANGS, type Lang, EMAIL } from '../i18n';
 import { DYZ, DYZ_REPORT, dyzPath } from '../i18n/dyzurny';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const S = DYZ[lang];
 const SITE = 'https://gitcloud.pl';
-const EMAIL = 'pauliukovichaleh@gmail.com';
 const base = home(lang);
 const path = dyzPath(lang);
 const altPaths = Object.fromEntries(LANGS.map((l) => [l, dyzPath(l)])) as Record<Lang, string>;
@@ -54,6 +54,8 @@ const icons = [
         <h1 id="dz-t">{S.name}<span class="dz-kw">{S.kw}</span></h1>
         <p class="pd-lead">{S.lead}</p>
         <div class="pd-status mono"><span class="dot ok pulse"></span>{S.status}</div>
+        <p class="dz-top">{S.prices.slice(0, 2).map(([v, n]) => <span><b>{v}</b> {n}</span>)}</p>
+        <MailButtons class="dz-mail" label={S.btn} copyAria={S.copyAria} subject={S.name} />
 
         <h2 class="lbl dz-h">{S.howH}</h2>
         <div class="dz-flow" role="img" aria-label={S.flowAria}>
@@ -112,10 +114,7 @@ const icons = [
         <ol class="steps dz-steps">
           {S.steps.map(([st, ss], i) => <li><span class="mono step-n">{i + 1}</span><div><b>{st}</b><span>{ss}</span></div></li>)}
         </ol>
-        <div class="mail dz-mail">
-          <a class="btn btn-p btn-lg" href={`mailto:${EMAIL}?subject=${encodeURIComponent(S.name)}`}>{S.btn} &rarr;</a>
-          <button type="button" class="btn btn-g mono copy" data-copy={EMAIL} aria-label={S.copyAria}>{EMAIL}</button>
-        </div>
+        <MailButtons class="dz-mail" label={S.btn} copyAria={S.copyAria} subject={S.name} />
 
         <h2 class="lbl dz-h">{S.faqH}</h2>
         <div class="faq dz-faq">
@@ -160,7 +159,8 @@ const icons = [
   .dz-never b{ color:var(--warn-t); }
   .dz-rule ul{ margin:0; padding-left:18px; display:grid; gap:6px; font-size:13.5px; color:var(--muted); }
   .dz-report{ margin:0; padding:18px 20px; border-radius:var(--r-m); background:var(--well); box-shadow:var(--well-sh); font-size:12.5px; line-height:1.6; color:var(--muted); white-space:pre-wrap; overflow-wrap:anywhere; }
-  .dz-mail{ margin-bottom:8px; }
+  .dz-top{ display:flex; flex-wrap:wrap; gap:4px 22px; margin-top:18px; color:var(--muted); font-size:14px; }
+  .dz-top b{ color:var(--hi); font-size:20px; }
   .dz-next{ margin-top:12px; font-size:13.5px; }
   .dz-ex{ font-size:14.5px; }
   .dz-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 0; }
@@ -172,7 +172,7 @@ const icons = [
   .dz-price{ display:flex; flex-direction:column; gap:8px; }
   .dz-price b{ font-size:clamp(24px,3vw,30px); color:var(--hi); font-weight:800; }
   .dz-price .sub{ font-size:13.5px; color:var(--muted); }
-  .dz-mail{ display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
+  .pp-body :global(.dz-mail){ margin-top:16px; }
   .dz-faq{ display:grid; gap:10px; }
   @media (max-width: 1100px){ .dz-rules{ grid-template-columns:1fr 1fr; } }
   @media (max-width: 860px){

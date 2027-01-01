@@ -140,6 +140,7 @@ const en: Dict = {
     h2: 'Contact',
     p: 'Write what is broken or what should be built. I usually reply the same day.',
     btn: 'Send a message',
+    subject: 'Enquiry from gitcloud.pl',
     copyAria: 'Copy e-mail address',
   },
   faq: [
